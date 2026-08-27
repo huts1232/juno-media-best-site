@@ -15,6 +15,8 @@ import {
 import { AgencyIcon } from "@/components/ui/AgencyIcon";
 import { FlowDiagram } from "@/components/ui/FlowDiagram";
 import { branches, configurator, type AgentTask, type Branche } from "@/content/agency";
+import { positioning } from "@/content/positioning";
+import { PRODUCT_EVENT, PRODUCT_PARAM } from "@/hooks/useConfiguratorCta";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { calculateAgentPlan, clampVolume } from "@/lib/agent-model";
 import { isValidEmail, normalizeEmail } from "@/lib/email";
@@ -34,6 +36,12 @@ type FlowState = {
   taskSlug: string | null;
   volume: number;
 };
+
+/** Naam van het voorgevulde product, of null als er geen gekozen is. */
+function productName(slug: string | null): string | null {
+  if (!slug) return null;
+  return positioning.products.items.find((item) => item.slug === slug)?.name ?? null;
+}
 
 export function AgentConfigurator() {
   return (
@@ -64,6 +72,19 @@ function ConfiguratorFlow() {
   const reducedMotion = useReducedMotion();
   const [state, setState] = useState<FlowState>(() => seedFromParams(params));
   const [copied, setCopied] = useState(false);
+  const [product, setProduct] = useState<string | null>(() => params.get(PRODUCT_PARAM));
+
+  // Een klik op een productkaart wisselt de URL met replaceState; useSearchParams
+  // merkt dat niet op, want er is geen navigatie. Het event wel.
+  useEffect(() => {
+    const onPick = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (typeof detail === "string") setProduct(detail);
+    };
+
+    window.addEventListener(PRODUCT_EVENT, onPick);
+    return () => window.removeEventListener(PRODUCT_EVENT, onPick);
+  }, []);
 
   const branche = useMemo(
     () => branches.find((item) => item.slug === state.brancheSlug) ?? null,
@@ -146,8 +167,15 @@ function ConfiguratorFlow() {
   const activeStep = clampStep(state, branche, task);
   const current = steps[activeStep];
 
+  const chosenProduct = productName(product);
+
   return (
     <div className="agent-configurator__panel">
+      {chosenProduct ? (
+        <p className="agent-configurator__product" aria-live="polite">
+          {configurator.productLabel.replace("{naam}", chosenProduct)}
+        </p>
+      ) : null}
       <div className="agent-configurator__bar">
         <ol className="agent-configurator__progress" aria-hidden="true">
           {configurator.steps.map((step, index) => (

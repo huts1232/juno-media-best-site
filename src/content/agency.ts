@@ -567,6 +567,8 @@ export const configurator = {
   intro:
     "Kies je branche, de taak die het meeste tijd kost en het volume. Je krijgt direct een indicatie, zonder gesprek vooraf.",
   progressLabel: "Stap {current} van {total}",
+  /** Staat boven de stappen zodra er via een productkaart is binnengekomen. */
+  productLabel: "Je configureert: {naam}",
   steps: [
     {
       id: "branche",

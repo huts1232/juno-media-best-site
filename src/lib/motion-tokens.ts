@@ -332,6 +332,27 @@ export const statsCardsMotion = {
   },
 } as const;
 
+/**
+ * Kaartreveal van ProductTrio, in lijn met StatsCards: op mobiel alleen y en
+ * autoAlpha, want schuin invliegen zet de kaart daar deels buiten beeld.
+ */
+export const productTrioMotion = {
+  desktopQuery: "(min-width: 900px)",
+  mobileQuery: "(max-width: 899px)",
+  triggerStart: "top 85%",
+  stagger: 0.1,
+  desktop: {
+    y: 60,
+    duration: 1,
+    ease: "expo.out",
+  },
+  mobile: {
+    y: 40,
+    duration: 0.8,
+    ease: "expo.out",
+  },
+} as const;
+
 export const servicesBentoMotion = {
   triggerStart: "top 85%",
   card: {

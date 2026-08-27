@@ -7,6 +7,7 @@ import { DigestSignup } from "@/components/sections/DigestSignup";
 import { ExpandingShowreel } from "@/components/sections/ExpandingShowreel";
 import { LiveCounters } from "@/components/sections/LiveCounters";
 import { MissionHero } from "@/components/sections/MissionHero";
+import { ProductTrio } from "@/components/sections/ProductTrio";
 import { RoiCalculator } from "@/components/sections/RoiCalculator";
 import { UseCasePreview } from "@/components/sections/UseCasePreview";
 import { cases, casesSection } from "@/content/cases";
@@ -28,6 +29,7 @@ export default function Home() {
       <MissionHero content={site.pages.home.hero} />
       <LiveCounters />
       <ExpandingShowreel content={site.pages.home.showreel} />
+      <ProductTrio />
       <BeforeAfter />
       <AgentConfigurator />
       <RoiCalculator />

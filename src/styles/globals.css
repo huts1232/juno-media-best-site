@@ -6858,3 +6858,149 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
     font-size: var(--fs-h4);
   }
 }
+
+/* ------------------------------------------------------------------ *
+ * ProductTrio — drie producten met een naam en een prijs
+ * ------------------------------------------------------------------ */
+
+.product-trio {
+  padding-block: var(--space-11);
+  background: var(--color-bg);
+}
+
+.product-trio__heading {
+  max-width: 22ch;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+}
+
+.product-trio__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-trio__cell {
+  display: flex;
+  min-width: 0;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt);
+}
+
+.product-card[data-featured="true"] {
+  border-color: var(--brand-light);
+}
+
+.product-card__domain {
+  margin: 0;
+  color: var(--brand-light);
+}
+
+.product-card__name {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+}
+
+.product-card__line {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+}
+
+.product-card__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.product-card__bullet dt {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.product-card__bullet dd {
+  margin: .3rem 0 0;
+  color: var(--color-ink);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+}
+
+.product-card__price {
+  margin-top: auto;
+  padding-top: var(--space-5);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-tight);
+}
+
+.product-card__price-suffix {
+  margin-left: .4rem;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+}
+
+.product-card__cta {
+  align-self: flex-start;
+}
+
+/* Onder 900px een snap-carousel: drie kaarten naast elkaar wordt daar te smal
+   om de bullets nog te kunnen lezen. */
+@media (max-width: 899px) {
+  .product-trio__grid {
+    display: flex;
+    gap: var(--space-4);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .product-trio__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-trio__cell {
+    flex: 0 0 min(20rem, 82vw);
+    scroll-snap-align: start;
+  }
+
+  .product-trio__heading {
+    font-size: var(--fs-h3);
+  }
+}
+
+.agent-configurator__product {
+  margin-bottom: var(--space-4);
+  padding: .5rem .9rem;
+  align-self: flex-start;
+  display: inline-block;
+  border: 1px solid var(--brand-light);
+  border-radius: var(--radius-pill);
+  color: var(--brand-light);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-tight);
+}
