@@ -9,7 +9,9 @@ import { FactoryStatus } from "@/components/sections/FactoryStatus";
 import { LiveCounters } from "@/components/sections/LiveCounters";
 import { MissionHero } from "@/components/sections/MissionHero";
 import { NotDoing } from "@/components/sections/NotDoing";
+import { ProblemStatement } from "@/components/sections/ProblemStatement";
 import { ProductTrio } from "@/components/sections/ProductTrio";
+import { Reckoning } from "@/components/sections/Reckoning";
 import { RoiCalculator } from "@/components/sections/RoiCalculator";
 import { UseCasePreview } from "@/components/sections/UseCasePreview";
 import { cases, casesSection } from "@/content/cases";
@@ -17,7 +19,8 @@ import { site } from "@/content/site";
 
 /**
  * De homepage verkoopt een missie met bewijs, niet een dienstenlijst. De
- * volgorde is daarom vast: missie, bewijs, product, rekensom, eigen productie.
+ * volgorde is daarom vast: missie, probleem, rekensom, bewijs, product,
+ * configurator met direct daarna de calculator, eigen productie.
  *
  * Van de pagina af sinds de herpositionering: ScrollStatement, StatsCards,
  * Stages, ServicesBento, LogoMarquee, Testimonials, Awards, News en Faq. De
@@ -29,6 +32,8 @@ export default function Home() {
     <main>
       <IntroOverlay />
       <MissionHero content={site.pages.home.hero} />
+      <ProblemStatement />
+      <Reckoning />
       <LiveCounters />
       <ExpandingShowreel content={site.pages.home.showreel} />
       <ProductTrio />

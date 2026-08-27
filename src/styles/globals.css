@@ -6684,10 +6684,28 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   text-align: center;
 }
 
+/* Drie korte feiten naast elkaar; op smalle schermen lopen ze door. */
 .mission-hero__line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35em .9em;
   color: var(--color-ink);
   font-size: var(--fs-body-lg);
   line-height: var(--lh-tight);
+}
+
+.mission-hero__fact {
+  white-space: nowrap;
+}
+
+/* Onder 992px staan de floaters dicht op de tekst; naast elkaar liepen de
+   feiten tot onder de kaart rechts. Onder elkaar blijven ze in de vrije band. */
+@media (max-width: 991px) {
+  .mission-hero__line {
+    flex-direction: column;
+    gap: .3em;
+  }
 }
 
 .mission-hero__mechanism {
@@ -7330,7 +7348,8 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
    de missiezin viel er onderuit. Nu groeit hij mee met zijn inhoud. */
 .hero-tag-wrap {
   width: max-content;
-  max-width: min(42rem, calc(100vw - 2.5rem));
+  /* 50rem: de missiezin als eyebrow past dan op één regel vanaf 1280px. */
+  max-width: min(50rem, calc(100vw - 2.5rem));
   height: auto;
 }
 
@@ -7367,5 +7386,297 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   /* De showreel kwam over de fysica-claim heen te liggen. */
   .hero-heading:has(.mission-hero__sub) + .show-wrap {
     margin-top: 13rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * ProblemStatement — waar het mkb op vastloopt
+ * ------------------------------------------------------------------ */
+
+/* Afwijkende achtergrond, zodat het blok tussen hero en rekensom apart staat. */
+.problem {
+  padding-block: var(--space-11);
+  border-block: 1px solid var(--color-line);
+  background: var(--color-bg-alt);
+}
+
+.problem__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--space-9);
+  align-items: start;
+}
+
+/* Rechterkolom alleen als er een stat met bron overblijft. */
+.problem__top[data-has-stats="true"] {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.problem__heading {
+  max-width: 14ch;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 7vw, var(--fs-h2));
+  line-height: var(--lh-tight);
+  overflow-wrap: break-word;
+}
+
+.problem__lead {
+  max-width: 30ch;
+}
+
+.problem__stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.problem__stat {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.problem__stat-value {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+}
+
+.problem__stat-label {
+  margin: 0;
+  max-width: 28ch;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+}
+
+.problem__stat-source {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-tight);
+  opacity: .72;
+}
+
+.problem__stat-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: .2em;
+  transition: color var(--dur-fast) var(--ease-out-expo);
+}
+
+.problem__stat-source a:hover {
+  color: var(--color-ink);
+}
+
+/* Geen text-wrap: balance hier: die knijpt een regel van twee tot een smal
+   blokje van drie. De maximale breedte staat op de regels zelf, in hun eigen
+   ch — op de container rekent ch met het basisfont en wordt 40ch 415px. */
+.problem__lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55em;
+  margin-top: var(--space-9);
+}
+
+.problem__line {
+  max-width: 40ch;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.problem__close {
+  max-width: 32ch;
+  margin-top: var(--space-6);
+  color: var(--brand-light);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.75rem);
+  line-height: 1.12;
+}
+
+@media (max-width: 899px) {
+  .problem {
+    padding-block: var(--space-9);
+  }
+
+  .problem__top[data-has-stats="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .problem__lines {
+    margin-top: var(--space-8);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Reckoning — de rekensom
+ * ------------------------------------------------------------------ */
+
+.reckoning {
+  padding-block: var(--space-11);
+  background: var(--color-bg);
+}
+
+.reckoning__heading {
+  max-width: 20ch;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 7vw, var(--fs-h2));
+  line-height: var(--lh-tight);
+}
+
+/* Twee gelijke kolommen met de lijn als eigen spoor ertussen. */
+.reckoning__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: 0 var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.reckoning__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.reckoning__divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--color-line);
+  transform-origin: top center;
+}
+
+.reckoning__label {
+  margin: 0;
+}
+
+.reckoning__price {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.5vw, var(--fs-h2));
+  line-height: var(--lh-tight);
+  overflow-wrap: break-word;
+}
+
+.reckoning__unit {
+  margin-top: -.4rem;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-tight);
+}
+
+.reckoning__notes {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.reckoning__note {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--color-ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+}
+
+.reckoning__note-icon {
+  width: .9rem;
+  height: .9rem;
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.reckoning__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.reckoning__footnote {
+  max-width: 40ch;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+}
+
+/* Zelfde pil als ConfigureCta, maar als omlijnde knop: de configurator blijft
+   de enige primaire bestemming van de site. */
+.reckoning__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .95rem 1.6rem;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--fs-eyebrow);
+  line-height: var(--lh-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background var(--dur-fast) var(--ease-out-expo),
+    color var(--dur-fast) var(--ease-out-expo);
+}
+
+.reckoning__cta:hover {
+  background: var(--color-ink);
+  color: #080808;
+}
+
+.reckoning__cta-arrow {
+  width: .75rem;
+  height: .75rem;
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.reckoning__cta:hover .reckoning__cta-arrow {
+  transform: translateY(.2rem);
+}
+
+@media (max-width: 899px) {
+  .reckoning {
+    padding-block: var(--space-9);
+  }
+
+  .reckoning__columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6) 0;
+  }
+
+  /* De lijn ligt horizontaal en groeit van links naar rechts. */
+  .reckoning__divider {
+    width: 100%;
+    height: 1px;
+    align-self: auto;
+    transform-origin: left center;
+  }
+
+  .reckoning__foot {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

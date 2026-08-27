@@ -1,4 +1,4 @@
-import { positioning } from "@/content/positioning";
+import { mission, missionSub, positioning } from "@/content/positioning";
 
 /**
  * De lijsten die nu leeg zijn houden hun vorm, zodat de pagina's blijven
@@ -59,14 +59,15 @@ export const site = {
   ],
   pages: {
     home: {
-      eyebrow: positioning.mission.eyebrow,
-      title: positioning.mission.heading,
-      intro: positioning.mission.line,
+      eyebrow: mission.eyebrow,
+      title: mission.heading,
+      intro: mission.full,
       hero: {
-        eyebrow: positioning.mission.eyebrow,
-        /** De missiezin, per regel gesplitst voor de woordreveal. */
-        titleLines: ["In 2030 draait elk Nederlands", "bedrijf op AI-medewerkers."],
-        line: positioning.mission.line,
+        eyebrow: mission.eyebrow,
+        /** De kop, per regel gesplitst voor de woordreveal. */
+        titleLines: mission.headingLines,
+        /** Drie korte regels onder de kop; de prijsregel valt weg zolang de prijs null is. */
+        sub: missionSub,
         video: {
           ariaLabel: "Beeld van een agent die een melding afhandelt",
           poster: "/assets/hero-showreel-poster.svg",
@@ -139,8 +140,8 @@ export const site = {
         items: [] as readonly Article[],
       },
       ctaBanner: {
-        statement: positioning.mission.heading,
-        support: positioning.mission.line,
+        statement: mission.full,
+        support: missionSub.join(" "),
         primary: { label: positioning.cta.label, href: positioning.cta.href },
       },
     },
@@ -181,7 +182,7 @@ export const site = {
       },
       mission: {
         eyebrow: "Missie",
-        heading: positioning.mission.heading,
+        heading: mission.full,
         body: "Elk proces dat regels volgt, kan vandaag een agent doen. Wij bouwen die agents voor het Nederlandse mkb, in veertien dagen, op onze eigen infrastructuur.",
       },
       values: {

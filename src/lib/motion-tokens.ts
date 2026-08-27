@@ -353,6 +353,29 @@ export const productTrioMotion = {
   },
 } as const;
 
+/** ProblemStatement: observaties en slotregel schuiven van onderen in. */
+export const problemMotion = {
+  triggerStart: "top 82%",
+  /** De tellers in de rechterkolom, zelfde start als LiveCounters. */
+  countStart: "top 80%",
+  y: 24,
+  duration: 0.8,
+  ease: "expo.out",
+  stagger: 0.1,
+} as const;
+
+/**
+ * Reckoning: de scheidingslijn groeit van boven naar beneden; onder 900px
+ * ligt hij horizontaal en groeit hij van links naar rechts.
+ */
+export const reckoningMotion = {
+  wideQuery: "(min-width: 900px)",
+  narrowQuery: "(max-width: 899px)",
+  triggerStart: "top 80%",
+  duration: 0.8,
+  ease: "expo.out",
+} as const;
+
 /** NotDoing: drie regels die van onderen inschuiven. */
 export const notDoingMotion = {
   triggerStart: "top 80%",

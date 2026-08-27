@@ -19,8 +19,8 @@ import { formatEuro } from "@/lib/format";
 type MissionHeroContent = {
   eyebrow: string;
   titleLines: readonly string[];
-  /** Losse regel onder de missiezin. */
-  line: string;
+  /** Korte regels onder de kop, naast elkaar; leeg = geen regel. */
+  sub: readonly string[];
   video: {
     ariaLabel: string;
     poster: string;
@@ -441,9 +441,15 @@ export function MissionHero({ content }: MissionHeroProps) {
             </div>
 
             <div ref={subRef} className="mission-hero__sub">
-              <p data-hero-sub className="mission-hero__line">
-                {content.line}
-              </p>
+              {content.sub.length > 0 ? (
+                <p data-hero-sub className="mission-hero__line">
+                  {content.sub.map((line) => (
+                    <span key={line} className="mission-hero__fact">
+                      {line}
+                    </span>
+                  ))}
+                </p>
+              ) : null}
 
               {/* Rendert niet zolang de productprijs ontbreekt: een halve
                   vergelijking is geen vergelijking. */}

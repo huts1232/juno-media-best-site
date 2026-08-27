@@ -8,10 +8,20 @@
  */
 
 import { roi } from "@/content/agency";
+import { formatEuro } from "@/lib/format";
+import { resolveSubLines, withSource } from "@/lib/positioning-rules";
 import { WEEKS_PER_MONTH } from "@/lib/roi-model";
 
 /** Anker van de AgentConfigurator; de enige CTA-bestemming op de site. */
 export const CONFIGURATOR_ID = "configurator";
+
+/**
+ * Maandprijs van een AI-medewerker. Eén getal op drie plekken: de missieregel
+ * "Vanaf {prijs} per maand", de mechanisme-regel in de hero en de linkerkolom
+ * van de rekensom. Blijft null tot de prijs vaststaat; alles wat eraan hangt
+ * rendert dan zonder bedrag.
+ */
+const agentPerMonth: number | null = null;
 
 /**
  * Maandkosten van een mens die hetzelfde werk doet, afgeleid van het
@@ -23,12 +33,145 @@ const humanPerMonth = Math.round(
   roi.fields.hours.default * WEEKS_PER_MONTH * roi.fields.rate.default,
 );
 
+/**
+ * De missie. Eyebrow en kop staan in de hero, `full` is de kop van de
+ * CtaBanner en de missieregel op /over-ons.
+ */
+export const mission = {
+  /** Eyebrow boven de H1. Kort, uppercase in de UI. */
+  eyebrow: "Werk dat regels volgt, wordt goedkoper door een agent gedaan.",
+  /** Volledige missiezin. Ook de kop van CtaBanner. */
+  full: "Werk dat regels volgt, wordt goedkoper door een agent gedaan. In 2030 draait elk Nederlands bedrijf erop. Wij bouwen ze nu.",
+  heading: "AI-medewerkers voor het Nederlandse mkb.",
+  /** Dezelfde kop, per regel gesplitst voor de woordreveal in de hero. */
+  headingLines: ["AI-medewerkers voor", "het Nederlandse mkb."],
+  /**
+   * Drie korte regels onder de kop. `{prijs}` is de maandprijs van een agent;
+   * zolang die null is valt die regel weg (zie `missionSub`).
+   */
+  sub: ["Live in 14 dagen.", "Vanaf {prijs} per maand.", "Op onze eigen infrastructuur."],
+  physics:
+    "Elk proces dat regels volgt, kan vandaag een agent doen. De enige vraag is hoe snel jij het bouwt.",
+  cta: "Configureer je medewerker",
+} as const;
+
+/** De missieregels zoals ze renderen: {prijs} ingevuld, of de regel weg. */
+export const missionSub: readonly string[] = resolveSubLines(mission.sub, agentPerMonth, formatEuro);
+
+/** Eén cijfer in de probleemstelling, met de bron die het draagt. */
+export type ProblemStat = {
+  value: number | null;
+  /** Achtervoegsel dat meetelt in de weergave, bijvoorbeeld "%". */
+  suffix: string;
+  label: string;
+  /** Bron-URL. Zonder bron rendert de regel niet. */
+  source: string | null;
+  /** Naam van de bron zoals hij onder het cijfer staat: "CBS". */
+  sourceLabel: string;
+  /** Peildatum, leesbaar: "juni 2026". Zonder peildatum rendert de regel niet. */
+  asOf: string | null;
+  /** De exacte reeks en de berekening, voor wie de bron opent. */
+  note: string;
+};
+
+/**
+ * Waar het mkb op vastloopt. Drie cijfers rechts, vier observaties eronder.
+ *
+ * REGEL: elke stat heeft een bron-URL en een peildatum. Zonder source rendert
+ * de regel niet. Verzin geen cijfers. De cijfers hieronder zijn op 27
+ * augustus 2026 uit CBS StatLine gelezen; de `note` zegt precies welke reeks.
+ */
+export const problem = {
+  heading: "Waar het mkb op vastloopt",
+  lead: "Niet op techniek. Op uren en op mensen die er niet zijn.",
+  /** Voorvoegsel van de bronregel onder elk cijfer: "bron: CBS, juni 2026". */
+  sourcePrefix: "bron",
+  stats: [
+    {
+      /* 57,4 + 92,7 duizend: de twee CBS-klassen onder de 100 werkzame
+         personen. CBS kent geen grens op 250, dus dit is de ondergrens van
+         het mkb, en het label zegt dat ook. */
+      value: 150100,
+      suffix: "",
+      label: "openstaande vacatures bij bedrijven tot 100 medewerkers",
+      source: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/80472ned/table",
+      sourceLabel: "CBS",
+      asOf: "juni 2026",
+      note: "CBS StatLine 80472ned: openstaande vacatures aan het einde van het 2e kwartaal 2026, bedrijfsgrootte 0 tot 10 (57,4 duizend) plus 10 tot 100 werkzame personen (92,7 duizend), alle economische activiteiten, niet seizoengecorrigeerd, definitief.",
+    },
+    {
+      /* Index juli 2026 130,9 tegen jaargemiddelde 2022 105,7 (2020=100):
+         plus 23,8 procent, afgerond op hele procenten. */
+      value: 24,
+      suffix: "%",
+      label: "stijging loonkosten sinds 2022",
+      source: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85663NED/table",
+      sourceLabel: "CBS",
+      asOf: "juli 2026",
+      note: "CBS StatLine 85663NED: contractuele loonkosten per uur, totaal cao-sectoren, alle economische activiteiten. Index juli 2026 (voorlopig) 130,9 tegenover jaargemiddelde 2022 105,7, basis 2020=100: plus 23,8 procent.",
+    },
+    {
+      /* Geen CBS- of UWV-reeks meet dit. Blijft null tot er een bron is. */
+      value: null,
+      suffix: "%",
+      label: "van de werkweek gaat op aan werk dat regels volgt",
+      source: null,
+      sourceLabel: "",
+      asOf: null,
+      note: "Geen CBS- of UWV-reeks meet dit; de regel rendert niet zolang er geen bron is.",
+    },
+  ] as readonly ProblemStat[],
+  /** Deze vier hebben geen cijfer nodig — het zijn observaties, geen claims. */
+  observations: [
+    "Het werk dat blijft liggen is het werk dat niemand wil doen.",
+    "Een extra medewerker aannemen duurt maanden en is de duurste oplossing.",
+    "De software om dit op te lossen bestaat al. Niemand bouwt het voor een bedrijf van twaalf man.",
+    "Een IT-afdeling die dit kan, heeft het mkb niet.",
+  ],
+  close:
+    "Daarom bouwen wij AI-medewerkers. Geen tool die je zelf moet leren, maar een collega die het werk doet.",
+} as const;
+
+/** De stats die renderen: waarde, bron en peildatum alle drie aanwezig. */
+export const problemStats = withSource(problem.stats);
+
+/**
+ * De rekensom: agent links, mens rechts, in dezelfde typografie. Zolang een
+ * prijs null is staat er `priceFallback` op de plek van het bedrag — geen €—,
+ * geen €0. `human.price` wacht op een bron; de modelwaarde uit
+ * `mechanism.humanPerMonth` is een som, geen meting.
+ */
+export const reckoning = {
+  heading: "De rekensom",
+  priceFallback: "Reken het door",
+  agent: {
+    label: "AI-medewerker",
+    price: agentPerMonth,
+    unit: "per maand",
+    notes: ["24/7 beschikbaar", "geen verloop", "schaalt binnen een dag"],
+  },
+  human: {
+    label: "Mens voor hetzelfde werk",
+    price: null as number | null,
+    unit: "per maand",
+    notes: ["40 uur per week", "inwerktijd en verloop", "werven duurt maanden"],
+    source: null as string | null,
+  },
+  footnote: "Bedragen zijn indicatief. Reken het door met je eigen cijfers.",
+  cta: "Reken het zelf uit",
+  /** Anker van de RoiCalculator; de knop scrollt daarheen. */
+  ctaTargetId: roi.id,
+} as const;
+
 export const positioning = {
-  /** De missie. Staat als H1 in de hero en als kop boven de CtaBanner. */
+  /**
+   * De missie, in de oude vorm voor bestaande afnemers. Afgeleid van
+   * `mission` hierboven, zodat er één bron blijft.
+   */
   mission: {
-    eyebrow: "AI-medewerkers voor het Nederlandse mkb",
-    heading: "In 2030 draait elk Nederlands bedrijf op AI-medewerkers.",
-    line: "Wij bouwen ze.",
+    eyebrow: mission.eyebrow,
+    heading: mission.heading,
+    line: mission.full,
   },
 
   /**
@@ -38,7 +181,7 @@ export const positioning = {
    * geen vergelijking.
    */
   mechanism: {
-    agentPerMonth: null as number | null,
+    agentPerMonth,
     humanPerMonth,
     agentTemplate: "Een AI-medewerker: {price} per maand.",
     humanTemplate: "Een mens voor hetzelfde werk: {price}.",
@@ -46,12 +189,11 @@ export const positioning = {
   },
 
   /** Fysica-claim onder de knop in de hero. */
-  physics:
-    "Elk proces dat regels volgt, kan vandaag een agent doen. De enige vraag is hoe snel jij het bouwt.",
+  physics: mission.physics,
 
   /** Eén CTA op de hele site: nav, hero, sticky pill, kaarten en banner. */
   cta: {
-    label: "Configureer je medewerker",
+    label: mission.cta,
     /** Onder 1024px past het volledige label niet in de nav-shell. */
     shortLabel: "Configureer",
     href: `/#${CONFIGURATOR_ID}`,
