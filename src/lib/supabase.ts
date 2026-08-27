@@ -20,5 +20,25 @@ export function getSupabaseClient(): SupabaseClient | null {
   return client;
 }
 
+let serviceClient: SupabaseClient | null = null;
+
+/**
+ * Client met de service role, die RLS omzeilt. Alleen aanroepen vanuit
+ * server-code: de sleutel heeft geen NEXT_PUBLIC_-prefix en mag de browser
+ * nooit bereiken. Levert null zolang de sleutel niet gezet is.
+ */
+export function getSupabaseServiceClient(): SupabaseClient | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!url || !key) return null;
+
+  serviceClient ??= createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  return serviceClient;
+}
+
 /** Postgres-code voor een unieke sleutel die al bestaat. */
 export const UNIQUE_VIOLATION = "23505";

@@ -1,5 +1,7 @@
 -- Leads uit de AgentConfigurator. De site schrijft met de anon key, dus RLS
--- staat aan en er is alleen een insert-policy: anon mag toevoegen, niet lezen.
+-- staat aan en er is alleen een insert-policy: anon mag toevoegen, niet lezen,
+-- wijzigen of verwijderen. Uitlezen gebeurt met de service role of vanuit het
+-- Supabase-dashboard.
 create table if not exists public.agent_leads (
   id uuid primary key default gen_random_uuid(),
   email text not null,
@@ -13,6 +15,8 @@ alter table public.agent_leads enable row level security;
 
 drop policy if exists "agent_leads_anon_insert" on public.agent_leads;
 
+-- Alleen INSERT. Zonder select-, update- of delete-policy blokkeert RLS die
+-- drie voor anon, ook al staan de table-grants van Supabase standaard ruimer.
 create policy "agent_leads_anon_insert"
   on public.agent_leads
   for insert

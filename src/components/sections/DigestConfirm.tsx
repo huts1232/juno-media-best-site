@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { digest } from "@/content/agency";
-import { getSupabaseClient } from "@/lib/supabase";
 
 type ConfirmState = keyof typeof digest.confirm.heading;
 
 /**
- * Zet `confirmed` op true via de security definer functie uit de migratie.
- * Anon heeft daardoor geen update-rechten op de tabel nodig.
+ * Laat /api/digest/confirm de rij bevestigen. Die route gebruikt de service
+ * role; de browser heeft alleen de anon key en die mag op deze tabel niets
+ * anders dan inserten.
  */
 export function DigestConfirm() {
   const params = useSearchParams();
@@ -23,27 +23,31 @@ export function DigestConfirm() {
       return;
     }
 
-    const supabase = getSupabaseClient();
-    if (!supabase) {
-      setState("error");
-      return;
-    }
+    const controller = new AbortController();
 
-    let cancelled = false;
-
-    void supabase
-      .rpc("confirm_digest_subscriber", { p_token: token })
-      .then(({ data, error }) => {
-        if (cancelled) return;
-        if (error) {
+    void fetch("/api/digest/confirm", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token }),
+      signal: controller.signal,
+    })
+      .then((response) => response.json())
+      .then((result: { status?: string }) => {
+        if (result.status === "confirmed" || result.status === "already") {
+          setState("success");
+        } else if (result.status === "invalid") {
+          setState("invalid");
+        } else {
           setState("error");
-          return;
         }
-        setState(data === "confirmed" || data === "already" ? "success" : "invalid");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setState("error");
       });
 
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [token]);
 
