@@ -7213,3 +7213,45 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
     grid-template-columns: 1fr;
   }
 }
+
+/* ------------------------------------------------------------------ *
+ * NotDoing — drie regels, alleen typografie
+ * ------------------------------------------------------------------ */
+
+.not-doing {
+  padding-block: var(--space-11);
+  background: var(--brand-dark);
+}
+
+.not-doing__lines {
+  display: flex;
+  flex-direction: column;
+  gap: .2em;
+  max-width: 20ch;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+}
+
+.not-doing__line {
+  display: block;
+}
+
+.not-doing__support {
+  max-width: 46ch;
+  margin-top: var(--space-7);
+  color: #cfe6f2;
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+}
+
+@media (max-width: 767px) {
+  .not-doing {
+    padding-block: var(--space-9);
+  }
+
+  .not-doing__lines {
+    font-size: var(--fs-h3);
+  }
+}

@@ -8,6 +8,7 @@ import { ExpandingShowreel } from "@/components/sections/ExpandingShowreel";
 import { FactoryStatus } from "@/components/sections/FactoryStatus";
 import { LiveCounters } from "@/components/sections/LiveCounters";
 import { MissionHero } from "@/components/sections/MissionHero";
+import { NotDoing } from "@/components/sections/NotDoing";
 import { ProductTrio } from "@/components/sections/ProductTrio";
 import { RoiCalculator } from "@/components/sections/RoiCalculator";
 import { UseCasePreview } from "@/components/sections/UseCasePreview";
@@ -35,6 +36,7 @@ export default function Home() {
       <AgentConfigurator />
       <RoiCalculator />
       <FactoryStatus />
+      <NotDoing />
       <UseCasePreview />
       <CasesGrid content={casesSection} items={cases} />
       <DigestSignup />

@@ -353,6 +353,15 @@ export const productTrioMotion = {
   },
 } as const;
 
+/** NotDoing: drie regels die van onderen inschuiven. */
+export const notDoingMotion = {
+  triggerStart: "top 80%",
+  y: 30,
+  duration: 0.8,
+  ease: "expo.out",
+  stagger: 0.12,
+} as const;
+
 export const servicesBentoMotion = {
   triggerStart: "top 85%",
   card: {
