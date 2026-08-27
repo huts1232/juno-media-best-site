@@ -9,12 +9,12 @@ import { gsap } from "@/lib/gsap";
 import { certificationBarMotion } from "@/lib/motion-tokens";
 
 /**
- * Smalle signaalregel: certificering links, tooling rechts. Bewust geen
- * sectiekop en maximaal 120px hoog, het is een signaal en geen sectie. Bij
- * reduced motion staat alles al in ruststand (CSS).
+ * Smalle signaalregel onderaan de footer: certificering links, tooling rechts.
+ * Bewust geen sectie en geen kop — het is een signaal. Bij reduced motion
+ * staat alles al in ruststand (CSS).
  */
 export function CertificationBar() {
-  const rootRef = useRef<HTMLElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotion();
 
   useIsomorphicLayoutEffect(() => {
@@ -40,8 +40,8 @@ export function CertificationBar() {
   }, [reducedMotion]);
 
   return (
-    <section ref={rootRef} className="certification-bar" aria-label={certificationBar.claim.label}>
-      <div className="site-container certification-bar__inner">
+    <div ref={rootRef} className="certification-bar" aria-label={certificationBar.claim.label}>
+      <div className="certification-bar__inner">
         <p className="certification-bar__claim" data-certification-item>
           <AgencyIcon name={certificationBar.claim.icon} className="certification-bar__icon" />
           <span>
@@ -56,6 +56,6 @@ export function CertificationBar() {
           ))}
         </ul>
       </div>
-    </section>
+    </div>
   );
 }

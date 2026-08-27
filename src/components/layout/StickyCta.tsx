@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { stickyCta } from "@/content/agency";
+import { positioning } from "@/content/positioning";
+import { useConfiguratorCta } from "@/hooks/useConfiguratorCta";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { useMagnetic } from "@/hooks/useMagnetic";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -10,7 +12,8 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { stickyCtaMotion } from "@/lib/motion-tokens";
 
 /**
- * Vaste CTA-pill rechtsonder die per sectie van tekst wisselt.
+ * Vaste CTA-pill rechtsonder die per sectie van tekst wisselt. De bestemming
+ * wisselt niet mee: die is overal de configurator.
  *
  * Staat bewust direct in layout.tsx: binnen een gepinde sectie zou
  * position: fixed meebewegen met de pin. De entree zit op de wrapper en de
@@ -19,6 +22,7 @@ import { stickyCtaMotion } from "@/lib/motion-tokens";
  */
 export function StickyCta() {
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const { href, onClick } = useConfiguratorCta();
   const pillRef = useMagnetic<HTMLAnchorElement>();
   const labelRef = useRef<HTMLSpanElement | null>(null);
   const currentLabel = useRef<string>(stickyCta.default);
@@ -135,7 +139,13 @@ export function StickyCta() {
 
   return (
     <div ref={wrapRef} className="sticky-cta">
-      <Link ref={pillRef} href={stickyCta.href} className="sticky-cta__pill" aria-label={stickyCta.ariaLabel}>
+      <Link
+        ref={pillRef}
+        href={href}
+        onClick={onClick}
+        className="sticky-cta__pill"
+        aria-label={positioning.cta.ariaLabel}
+      >
         <span ref={labelRef} className="sticky-cta__label">
           {stickyCta.default}
         </span>

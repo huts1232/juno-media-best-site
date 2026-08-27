@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import LogoMark from "@/components/brand/LogoMark";
-import { Button } from "@/components/ui/Button";
+import { ConfigureCta } from "@/components/ui/ConfigureCta";
+import { positioning } from "@/content/positioning";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -354,27 +355,14 @@ export function Nav({ brand, links, cta, email, labels, socialLinks }: NavProps)
               );
             })}
           </div>
-          <div className="hidden h-full w-[8.75rem] items-center justify-end overflow-hidden md:flex">
-            <Button
-              href={cta.href}
-              className="site-nav-cta group/button h-full min-w-[8.33rem] whitespace-nowrap rounded-[.5rem] bg-brand px-[1.46rem] pb-[.8rem] pt-[1.01rem] text-[.97222rem] leading-none"
-            >
-              <span>{cta.label}</span>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 16 16"
-                className="ml-2 size-3 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/button:translate-x-1"
-              >
-                <path
-                  d="M3 8h9M8.5 3.5 13 8l-4.5 4.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.8"
-                />
-              </svg>
-            </Button>
+          {/* Onder 1024px is het volledige label te breed voor de shell; dan
+              staat er "Configureer". Beide wijzen naar de configurator. */}
+          <div className="site-nav-cta-slot hidden h-full items-center justify-end overflow-hidden md:flex">
+            <ConfigureCta label={cta.label} className="site-nav-cta site-nav-cta--long" />
+            <ConfigureCta
+              label={positioning.cta.shortLabel}
+              className="site-nav-cta site-nav-cta--short"
+            />
           </div>
           <button
             ref={burgerRef}
@@ -445,12 +433,7 @@ export function Nav({ brand, links, cta, email, labels, socialLinks }: NavProps)
                   </a>
                 ))}
               </div>
-              <Button
-                href={cta.href}
-                className="site-nav-cta h-12 rounded-[.5rem] bg-brand px-5 text-[.97222rem] leading-none"
-              >
-                {cta.label}
-              </Button>
+              <ConfigureCta label={cta.label} className="site-nav-cta site-nav-cta--mobile" />
             </div>
           </div>
         </div>

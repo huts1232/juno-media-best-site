@@ -789,18 +789,21 @@ export const digest = {
  * STAP 8 — StickyCta
  * ------------------------------------------------------------------ */
 
+/**
+ * De pill wisselt van tekst per sectie, maar de bestemming is overal de
+ * configurator. De href staat daarom niet meer hier: die komt uit
+ * positioning.cta, zodat er maar één plek is die hem kan wijzigen.
+ */
 export const stickyCta = {
-  href: "/contact",
-  ariaLabel: "Contact opnemen",
   /** Wordt zichtbaar zodra de bezoeker voorbij deze hoogte is. */
   showAfterVh: 0.9,
-  default: "Plan een call",
+  default: "Configureer je medewerker",
   sections: [
-    { selector: "[data-cta-zone='hero']", label: "Plan een call" },
-    { selector: "[data-cta-zone='before-after']", label: "Wat levert dit jou op?" },
-    { selector: "[data-cta-zone='configurator']", label: "Bespreek jouw agent" },
-    { selector: "[data-cta-zone='roi']", label: "Laat het doorrekenen" },
-    { selector: "[data-cta-zone='cases']", label: "Bespreek jouw case" },
+    { selector: "[data-cta-zone='hero']", label: "Configureer je medewerker" },
+    { selector: "[data-cta-zone='before-after']", label: "Reken het door" },
+    { selector: "[data-cta-zone='configurator']", label: "Stel er een samen" },
+    { selector: "[data-cta-zone='roi']", label: "Configureer je medewerker" },
+    { selector: "[data-cta-zone='cases']", label: "Configureer je medewerker" },
   ],
   hideSelector: "[data-cta-zone='footer']",
 } as const;

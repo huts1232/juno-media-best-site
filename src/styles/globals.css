@@ -7263,3 +7263,55 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   font-size: var(--fs-body);
   line-height: var(--lh-normal);
 }
+
+/* ------------------------------------------------------------------ *
+ * Nav-CTA — één bestemming, twee labelbreedtes
+ * ------------------------------------------------------------------ */
+
+.site-nav-cta {
+  height: 100%;
+  padding-block: .85rem;
+  border-radius: .5rem;
+  font-size: .97222rem;
+  line-height: var(--lh-tight);
+}
+
+.site-nav-cta--short {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .site-nav-cta--long {
+    display: none;
+  }
+
+  .site-nav-cta--short {
+    display: inline-flex;
+  }
+}
+
+.site-nav-cta--mobile {
+  height: 3rem;
+  padding-block: 0;
+}
+
+/* De certificeringsregel staat nu in de footer, onder de bottom-regel. */
+.site-footer .certification-bar {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.site-footer .certification-bar__inner {
+  padding-inline: 0;
+}
+
+/* Een hash-link uit een andere pagina landt anders onder de vaste nav. */
+#configurator,
+#roi {
+  scroll-margin-top: var(--nav-height);
+}
+
+.roi__bridge-cta {
+  align-self: flex-start;
+}

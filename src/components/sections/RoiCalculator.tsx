@@ -3,11 +3,10 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
+import { ConfigureCta } from "@/components/ui/ConfigureCta";
 import { roi } from "@/content/agency";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { formatDecimal, formatEuro, formatEuroCompact, formatNumber } from "@/lib/format";
 import { ScrollTrigger } from "@/lib/gsap";
-import { getActiveLenis } from "@/lib/lenis";
 import { calculateRoi, MONTHS_IN_CHART, type RoiInput } from "@/lib/roi-model";
 import { buildShareUrl, syncParams } from "@/lib/share-url";
 
@@ -43,7 +42,6 @@ export function RoiCalculator() {
 
 function RoiPanel() {
   const params = useSearchParams();
-  const reducedMotion = useReducedMotion();
   const [values, setValues] = useState<RoiInput>(() => seedFromParams(params));
   const [copied, setCopied] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
@@ -98,15 +96,6 @@ function RoiPanel() {
     if (!shareUrl) return;
     void navigator.clipboard?.writeText(shareUrl).then(() => setCopied(true));
   }, [shareUrl]);
-
-  const jumpToConfigurator = useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
-    const target = document.querySelector<HTMLElement>(roi.bridge.href);
-    if (!target) return;
-    event.preventDefault();
-    const lenis = getActiveLenis();
-    if (lenis) lenis.scrollTo(target);
-    else target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-  }, [reducedMotion]);
 
   const current: Record<FieldKey, number> = {
     hours: values.hoursPerWeek,
@@ -187,9 +176,7 @@ function RoiPanel() {
         <div className="roi__bridge">
           <p className="roi__bridge-question">{roi.bridge.question}</p>
           <p className="roi__bridge-body">{roi.bridge.body}</p>
-          <a className="agent-button" href={roi.bridge.href} onClick={jumpToConfigurator}>
-            {roi.bridge.cta}
-          </a>
+          <ConfigureCta label={roi.bridge.cta} className="roi__bridge-cta" />
         </div>
         <button type="button" className="agent-share" onClick={copyShareUrl} disabled={!shareUrl}>
           {copied ? roi.share.copied : roi.share.copy}

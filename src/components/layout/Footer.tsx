@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import LogoMark from "@/components/brand/LogoMark";
+import { CertificationBar } from "@/components/sections/CertificationBar";
 import { useMagnetic } from "@/hooks/useMagnetic";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
@@ -127,6 +128,10 @@ export function Footer({ content, brandName, socialLabel, socialLinks }: FooterP
           <p>{content.copyright}</p>
           <p>{content.location}</p>
         </div>
+
+        {/* Signaalregel, geen sectie: stond eerst als eigen blok op de
+            homepage en hoort thuis waar de rest van de kleine lettertjes staat. */}
+        <CertificationBar />
       </div>
     </footer>
   );
