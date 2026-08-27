@@ -72,6 +72,19 @@ export const heroLoad = {
     duration: 0.9,
     ease: "expo.out",
   },
+  /**
+   * Regel, mechanisme, knop en fysica-claim onder de kop. Hangt achteraan de
+   * timeline met een negatieve positie, zodat de reveal van kop, video en
+   * floaters exact blijft zoals hij was.
+   */
+  sub: {
+    opacity: 0,
+    y: 20,
+    duration: 0.7,
+    ease: "expo.out",
+    stagger: 0.08,
+    position: "-=1.05",
+  },
   scrollIndicator: {
     opacity: 0,
     duration: 0.28,

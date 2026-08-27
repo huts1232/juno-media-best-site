@@ -12,10 +12,15 @@ import {
   heroScrollIndicator,
 } from "@/lib/motion-tokens";
 import { heroFloaters } from "@/components/hero/heroFloaters";
+import { ConfigureCta } from "@/components/ui/ConfigureCta";
+import { positioning } from "@/content/positioning";
+import { formatEuro } from "@/lib/format";
 
-type HeroContent = {
+type MissionHeroContent = {
   eyebrow: string;
   titleLines: readonly string[];
+  /** Losse regel onder de missiezin. */
+  line: string;
   video: {
     ariaLabel: string;
     poster: string;
@@ -24,25 +29,47 @@ type HeroContent = {
   scrollLabel: string;
 };
 
-type HeroProps = {
-  content: HeroContent;
+type MissionHeroProps = {
+  content: MissionHeroContent;
 };
+
+/**
+ * Het mechanisme als cijfer. Beide bedragen of geen van beide: een halve
+ * vergelijking bewijst niets, dus zolang de productprijs ontbreekt rendert de
+ * regel niet. Zie src/content/positioning.ts.
+ */
+function useMechanism() {
+  const { agentPerMonth, humanPerMonth, agentTemplate, humanTemplate, source } =
+    positioning.mechanism;
+
+  return useMemo(() => {
+    if (agentPerMonth === null) return null;
+
+    return {
+      agent: agentTemplate.replace("{price}", formatEuro(agentPerMonth)),
+      human: humanTemplate.replace("{price}", formatEuro(humanPerMonth)),
+      source,
+    };
+  }, [agentPerMonth, agentTemplate, humanPerMonth, humanTemplate, source]);
+}
 
 const heroPosterSvg =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="#101010"/><path d="M0 7 16 2v7H0z" fill="#080808"/><circle cx="10" cy="4" r="4" fill="#43b1d6" opacity=".28"/><circle cx="6" cy="5" r="3" fill="#1f7fb8" opacity=".28"/></svg>';
 const heroPosterDataUri = `data:image/svg+xml,${encodeURIComponent(heroPosterSvg)}`;
 
-export function Hero({ content }: HeroProps) {
+export function MissionHero({ content }: MissionHeroProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const eyebrowRef = useRef<HTMLDivElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const subRef = useRef<HTMLDivElement | null>(null);
   const showWrapRef = useRef<HTMLDivElement | null>(null);
   const videoFrameRef = useRef<HTMLDivElement | null>(null);
   const laptopBgRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotion();
+  const mechanism = useMechanism();
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   const titleWords = useMemo(
@@ -108,9 +135,10 @@ export function Hero({ content }: HeroProps) {
       const eyebrow = eyebrowRef.current;
       const videoFrame = videoFrameRef.current;
       const scrollIndicator = scrollIndicatorRef.current;
+      const subItems = gsap.utils.toArray<HTMLElement>("[data-hero-sub]");
 
       if (reducedMotion) {
-        gsap.set([eyebrow, videoFrame, scrollIndicator, ...floaters], {
+        gsap.set([eyebrow, videoFrame, scrollIndicator, ...floaters, ...subItems], {
           opacity: 1,
           y: 0,
           scale: 1,
@@ -132,6 +160,7 @@ export function Hero({ content }: HeroProps) {
         y: heroLoad.layer.y,
         scale: heroLoad.layer.scale,
       });
+      gsap.set(subItems, { opacity: heroLoad.sub.opacity, y: heroLoad.sub.y });
       gsap.set(scrollIndicator, { opacity: heroLoad.scrollIndicator.opacity });
 
       const timeline = gsap
@@ -181,6 +210,20 @@ export function Hero({ content }: HeroProps) {
             ease: heroLoad.scrollIndicator.ease,
           },
           "-=0.2",
+        )
+        // Als laatste ingehaakt, met een negatieve offset zodat het subblok
+        // gelijk met de floaters binnenkomt. Een tween achteraan verschuift
+        // niets van wat ervoor staat; ertussen zetten wel.
+        .to(
+          subItems,
+          {
+            opacity: 1,
+            y: 0,
+            duration: heroLoad.sub.duration,
+            ease: heroLoad.sub.ease,
+            stagger: heroLoad.sub.stagger,
+          },
+          heroLoad.sub.position,
         );
 
       play = () => {
@@ -395,6 +438,30 @@ export function Hero({ content }: HeroProps) {
                   </span>
                 ))}
               </h1>
+            </div>
+
+            <div ref={subRef} className="mission-hero__sub">
+              <p data-hero-sub className="mission-hero__line">
+                {content.line}
+              </p>
+
+              {/* Rendert niet zolang de productprijs ontbreekt: een halve
+                  vergelijking is geen vergelijking. */}
+              {mechanism ? (
+                <p data-hero-sub className="mission-hero__mechanism">
+                  <span className="mission-hero__mechanism-row">{mechanism.agent}</span>
+                  <span className="mission-hero__mechanism-row">{mechanism.human}</span>
+                  <span className="mission-hero__mechanism-source">{mechanism.source}</span>
+                </p>
+              ) : null}
+
+              <div data-hero-sub className="mission-hero__actions">
+                <ConfigureCta className="mission-hero__cta" withGuarantee />
+              </div>
+
+              <p data-hero-sub className="mission-hero__physics">
+                {positioning.physics}
+              </p>
             </div>
           </div>
 

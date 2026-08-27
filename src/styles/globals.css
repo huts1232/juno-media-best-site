@@ -6667,3 +6667,137 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
     gap: var(--space-4);
   }
 }
+
+/* ------------------------------------------------------------------ *
+ * MissionHero — regel, mechanisme, knop en fysica-claim onder de kop
+ * ------------------------------------------------------------------ */
+
+.mission-hero__sub {
+  z-index: 5;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 34rem;
+  margin: var(--space-5) auto 0;
+  text-align: center;
+}
+
+.mission-hero__line {
+  color: var(--color-ink);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-tight);
+}
+
+.mission-hero__mechanism {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+}
+
+.mission-hero__mechanism-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.mission-hero__mechanism-row:first-child {
+  color: var(--color-ink);
+}
+
+.mission-hero__mechanism-source {
+  margin-top: .35rem;
+  font-size: var(--fs-caption);
+  opacity: .72;
+}
+
+.mission-hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+}
+
+.mission-hero__physics {
+  max-width: 30rem;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+  opacity: .8;
+}
+
+/* Het subblok kost verticale ruimte; de showreel schuift mee omhoog zodat de
+   sticky hero binnen de viewport blijft passen. */
+.hero-heading:has(.mission-hero__sub) + .show-wrap {
+  margin-top: 3vw;
+}
+
+@media (max-width: 767px) {
+  .mission-hero__sub {
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-inline: var(--gutter);
+  }
+
+  .mission-hero__line {
+    font-size: var(--fs-body);
+  }
+
+  .mission-hero__mechanism {
+    font-size: var(--fs-caption);
+  }
+
+  .hero-heading:has(.mission-hero__sub) + .show-wrap {
+    margin-top: 8rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * ConfigureCta — de enige knop van de site
+ * ------------------------------------------------------------------ */
+
+.configure-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .95rem 1.6rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--brand-light);
+  color: #080808;
+  font-size: var(--fs-eyebrow);
+  line-height: var(--lh-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-out-expo);
+}
+
+.configure-cta:hover {
+  background: #6cc6e4;
+}
+
+.configure-cta__arrow {
+  width: .75rem;
+  height: .75rem;
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.configure-cta:hover .configure-cta__arrow {
+  transform: translateX(.25rem);
+}
+
+.configure-cta__wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+}
+
+.guarantee-note {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-tight);
+}
