@@ -1,13 +1,16 @@
 /**
  * Hero-floater: donkere kaart met weekstaafdiagram. Twee staven in accentkleur
- * met een tooltip-waarde erboven. Inline SVG, 320x230 viewBox.
+ * met een gemarkeerde waarde erboven. Inline SVG, 320x230 viewBox.
+ *
+ * De kaart toont geen cijfers meer. Wat er stond ("Installs 12.480", "1.9k", "2.4k")
+ * kwam uit geen enkele bron en las als bewijs. Vorm, kleur, compositie en
+ * parallax zijn ongewijzigd; op de plek van de tekst staan nu neutrale
+ * balkjes, zodat het kaartje een dashboard suggereert zonder iets te beweren.
  */
 const DAYS = ["ma", "di", "wo", "do", "vr", "za", "zo"] as const;
 const HEIGHTS = [46, 62, 38, 78, 54, 96, 70] as const;
-const HIGHLIGHTS = new Map<number, string>([
-  [3, "1.9k"],
-  [5, "2.4k"],
-]);
+/** Welke staven de accentkleur en een markering krijgen. */
+const HIGHLIGHTS = new Set<number>([3, 5]);
 
 const BASELINE = 198;
 const BAR_W = 22;
@@ -28,16 +31,12 @@ export function InstallsCard() {
         strokeWidth="1.5"
       />
 
-      <text x="24" y="34" className="hf-label">
-        Installs
-      </text>
-      <text x="24" y="66" className="hf-value">
-        12.480
-      </text>
+      <rect x="24" y="24" width="64" height="10" rx="5" fill="#ffffff2e" />
+      <rect x="24" y="46" width="112" height="24" rx="8" fill="#ffffff1a" />
 
       {HEIGHTS.map((height, index) => {
         const x = ORIGIN_X + index * STEP;
-        const tooltip = HIGHLIGHTS.get(index);
+        const marked = HIGHLIGHTS.has(index);
         const y = BASELINE - height;
 
         return (
@@ -48,30 +47,20 @@ export function InstallsCard() {
               width={BAR_W}
               height={height}
               rx="8"
-              fill={tooltip ? "var(--color-accent)" : "#ffffff1f"}
+              fill={marked ? "var(--color-accent)" : "#ffffff1f"}
             />
             <text x={x + BAR_W / 2} y="220" textAnchor="middle" className="hf-axis">
               {DAYS[index]}
             </text>
-            {tooltip ? (
-              <g>
-                <rect
-                  x={x + BAR_W / 2 - 21}
-                  y={y - 30}
-                  width="42"
-                  height="22"
-                  rx="11"
-                  fill="var(--color-ink)"
-                />
-                <text
-                  x={x + BAR_W / 2}
-                  y={y - 15}
-                  textAnchor="middle"
-                  className="hf-tooltip"
-                >
-                  {tooltip}
-                </text>
-              </g>
+            {marked ? (
+              <rect
+                x={x + BAR_W / 2 - 21}
+                y={y - 30}
+                width="42"
+                height="22"
+                rx="11"
+                fill="var(--color-ink)"
+              />
             ) : null}
           </g>
         );

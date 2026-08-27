@@ -3,6 +3,11 @@
  * Volledig inline SVG met een 340x200 viewBox, zodat de kaart proportioneel
  * meeschaalt met de vw-breedte die .hero-floater zet. Decoratief (aria-hidden
  * staat op de container in Hero).
+ *
+ * De kaart toont geen cijfers meer. Wat er stond ("Revenue €128,4k", "+58%")
+ * kwam uit geen enkele bron en las als bewijs. Vorm, kleur, compositie en
+ * parallax zijn ongewijzigd; op de plek van de tekst staan nu neutrale
+ * balkjes, zodat het kaartje een dashboard suggereert zonder iets te beweren.
  */
 const POINTS = [
   [24, 148],
@@ -36,12 +41,8 @@ export function RevenueCard() {
         strokeWidth="1.5"
       />
 
-      <text x="24" y="36" className="hf-label">
-        Revenue
-      </text>
-      <text x="24" y="70" className="hf-value">
-        €128,4k
-      </text>
+      <rect x="24" y="26" width="72" height="10" rx="5" fill="#ffffff2e" />
+      <rect x="24" y="48" width="128" height="24" rx="8" fill="#ffffff1a" />
 
       <path d={AREA} fill="url(#hf-revenue-fill)" />
       <polyline
@@ -65,9 +66,7 @@ export function RevenueCard() {
       ))}
 
       <rect x="236" y="150" width="80" height="30" rx="15" fill="var(--color-accent)" />
-      <text x="276" y="170" textAnchor="middle" className="hf-badge">
-        +58%
-      </text>
+      <rect x="256" y="161" width="40" height="8" rx="4" fill="#08080899" />
     </svg>
   );
 }

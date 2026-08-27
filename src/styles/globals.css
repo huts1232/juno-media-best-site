@@ -7107,8 +7107,10 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   line-height: var(--lh-normal);
 }
 
+/* inline-block, anders telt de marge niet en plakt de link tegen de stack. */
 .factory-status__link {
-  margin-top: var(--space-6);
+  display: inline-block;
+  margin-top: var(--space-7);
 }
 
 @media (max-width: 767px) {
@@ -7223,15 +7225,18 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   background: var(--brand-dark);
 }
 
+/* Drie regels horen elk op één regel te staan; 20ch brak ze doormidden. De
+   clamp houdt ze ook op smallere schermen binnen de kolom. */
 .not-doing__lines {
   display: flex;
   flex-direction: column;
-  gap: .2em;
-  max-width: 20ch;
+  gap: .22em;
+  max-width: 38ch;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: var(--fs-h2);
+  font-size: clamp(1.6rem, 3.4vw, 4rem);
   line-height: var(--lh-tight);
+  text-wrap: balance;
 }
 
 .not-doing__line {
@@ -7252,7 +7257,7 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   }
 
   .not-doing__lines {
-    font-size: var(--fs-h3);
+    max-width: none;
   }
 }
 
@@ -7314,4 +7319,53 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
 
 .roi__bridge-cta {
   align-self: flex-start;
+  margin-top: var(--space-3);
+}
+
+/* ------------------------------------------------------------------ *
+ * Hero-correcties na de herpositionering
+ * ------------------------------------------------------------------ */
+
+/* De pil was op een korter label gemeten en had een vaste breedte en hoogte;
+   de missiezin viel er onderuit. Nu groeit hij mee met zijn inhoud. */
+.hero-tag-wrap {
+  width: max-content;
+  max-width: min(42rem, calc(100vw - 2.5rem));
+  height: auto;
+}
+
+/* relative, niet static: z-index telt alleen op een positioned element, en
+   zonder dat legt de gradient zich over de tekst heen. */
+.hero-tag {
+  position: relative;
+  inset: auto;
+  padding: .62rem 1.5rem .5rem;
+  text-align: center;
+}
+
+/* De wrapper op 42rem knikkerde de langere missiezin naar vier regels. */
+.hero-home-heading-wrap {
+  max-width: 56rem;
+}
+
+.heading-hero {
+  max-width: 56rem;
+  font-size: clamp(2.05rem, 4vw, 4.44rem);
+}
+
+@media (max-width: 767px) {
+  .hero-tag-wrap {
+    width: max-content;
+    max-width: calc(100vw - 2.5rem);
+    height: auto;
+  }
+
+  .hero-tag {
+    padding: .5rem 1.1rem .4rem;
+  }
+
+  /* De showreel kwam over de fysica-claim heen te liggen. */
+  .hero-heading:has(.mission-hero__sub) + .show-wrap {
+    margin-top: 13rem;
+  }
 }

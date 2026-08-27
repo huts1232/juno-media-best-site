@@ -385,8 +385,8 @@ export const navShrink = {
   start: 400,
   duration: 0.4,
   ease: "power2.out",
-  /** Ontwerpbreedte van de nav-shell in ruststand. */
-  shellWidth: "41.25rem",
+  /** Ontwerpbreedte van de nav-shell in ruststand; gemeten op het CTA-label. */
+  shellWidth: "50rem",
 } as const;
 
 export const stickyCtaMotion = {
