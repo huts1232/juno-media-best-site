@@ -55,67 +55,72 @@ export default function FactoryPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <PageHero
-        id="factory-hero"
-        content={{
-          eyebrow: positioning.factoryStatus.eyebrow,
-          title: page.title,
-          intro: page.intro,
-        }}
-      />
+      <main>
+        <PageHero
+          id="factory-hero"
+          content={{
+            eyebrow: positioning.factoryStatus.eyebrow,
+            title: page.title,
+            intro: page.intro,
+          }}
+        />
 
-      <section className="factory-page" aria-labelledby="factory-agents-title">
-        <div className="site-container">
-          <h2 id="factory-agents-title" className="factory-page__heading">
-            {page.sections.agents}
-          </h2>
+        <section
+          className="factory-page"
+          aria-labelledby="factory-agents-title"
+        >
+          <div className="site-container">
+            <h2 id="factory-agents-title" className="factory-page__heading">
+              {page.sections.agents}
+            </h2>
 
-          {page.agents.length === 0 ? (
-            /* Eerlijke lege staat. De log per agent komt uit onze eigen
+            {page.agents.length === 0 ? (
+              /* Eerlijke lege staat. De log per agent komt uit onze eigen
                productie en die is nog niet vastgelegd; hier iets neerzetten
                zou precies de mislukking zijn die deze pagina moet tonen. */
-            <p className="factory-page__empty">{page.empty}</p>
-          ) : (
-            <ul className="factory-page__agents">
-              {page.agents.map((agent) => (
-                <li key={agent.name} className="factory-agent">
-                  <h3 className="factory-agent__name">{agent.name}</h3>
-                  <dl className="factory-agent__fields">
-                    <div>
-                      <dt>{page.fields.does}</dt>
-                      <dd>{agent.does}</dd>
-                    </div>
-                    <div>
-                      <dt>{page.fields.cadence}</dt>
-                      <dd>{agent.cadence}</dd>
-                    </div>
-                    <div>
-                      <dt>{page.fields.failed}</dt>
-                      <dd>{agent.failed}</dd>
-                    </div>
-                    <div>
-                      <dt>{page.fields.result}</dt>
-                      <dd>{agent.result}</dd>
-                    </div>
-                  </dl>
+              <p className="factory-page__empty">{page.empty}</p>
+            ) : (
+              <ul className="factory-page__agents">
+                {page.agents.map((agent) => (
+                  <li key={agent.name} className="factory-agent">
+                    <h3 className="factory-agent__name">{agent.name}</h3>
+                    <dl className="factory-agent__fields">
+                      <div>
+                        <dt>{page.fields.does}</dt>
+                        <dd>{agent.does}</dd>
+                      </div>
+                      <div>
+                        <dt>{page.fields.cadence}</dt>
+                        <dd>{agent.cadence}</dd>
+                      </div>
+                      <div>
+                        <dt>{page.fields.failed}</dt>
+                        <dd>{agent.failed}</dd>
+                      </div>
+                      <div>
+                        <dt>{page.fields.result}</dt>
+                        <dd>{agent.result}</dd>
+                      </div>
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <h2 className="factory-page__heading factory-page__heading--stack">
+              {page.sections.stack}
+            </h2>
+            <ul className="factory-page__stack">
+              {stack.map((item) => (
+                <li key={item.name} className="factory-page__stack-item">
+                  <span className="factory-page__stack-name">{item.name}</span>
+                  <span className="factory-page__stack-line">{item.line}</span>
                 </li>
               ))}
             </ul>
-          )}
-
-          <h2 className="factory-page__heading factory-page__heading--stack">
-            {page.sections.stack}
-          </h2>
-          <ul className="factory-page__stack">
-            {stack.map((item) => (
-              <li key={item.name} className="factory-page__stack-item">
-                <span className="factory-page__stack-name">{item.name}</span>
-                <span className="factory-page__stack-line">{item.line}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+          </div>
+        </section>
+      </main>
     </>
   );
 }
