@@ -7,6 +7,8 @@ import { statsMotion } from "@/lib/motion-tokens";
 
 type CountUpProps = {
   value: string;
+  /** Afwijkende ScrollTrigger-start; standaard die van de stats-secties. */
+  start?: string;
 };
 
 type ParsedValue = {
@@ -16,7 +18,7 @@ type ParsedValue = {
   decimals: number;
 };
 
-export function CountUp({ value }: CountUpProps) {
+export function CountUp({ value, start = statsMotion.triggerStart }: CountUpProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const reducedMotion = useReducedMotion();
   const parsed = useMemo(() => parseValue(value), [value]);
@@ -55,7 +57,7 @@ export function CountUp({ value }: CountUpProps) {
 
     const trigger = ScrollTrigger.create({
       trigger: anchor,
-      start: statsMotion.triggerStart,
+      start,
       once: true,
       onEnter: () => tween.play(0),
     });
@@ -68,7 +70,7 @@ export function CountUp({ value }: CountUpProps) {
       trigger.kill();
       tween.kill();
     };
-  }, [parsed, reducedMotion, value]);
+  }, [parsed, reducedMotion, start, value]);
 
   return (
     <span ref={ref} className="tabular-nums">

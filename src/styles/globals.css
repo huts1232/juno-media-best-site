@@ -6801,3 +6801,60 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   font-size: var(--fs-caption);
   line-height: var(--lh-tight);
 }
+
+/* ------------------------------------------------------------------ *
+ * LiveCounters — smalle bewijsband onder de hero
+ * ------------------------------------------------------------------ */
+
+.live-counters {
+  border-block: 1px solid var(--color-line);
+  background: var(--color-bg);
+  padding-block: var(--space-6);
+}
+
+.live-counters__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: 0;
+}
+
+.live-counters__item {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  text-align: center;
+}
+
+.live-counters__value {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+}
+
+.live-counters__label {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+}
+
+.live-counters__age {
+  margin-top: var(--space-3);
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  text-align: center;
+  opacity: .7;
+}
+
+@media (max-width: 767px) {
+  .live-counters__list {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .live-counters__value {
+    font-size: var(--fs-h4);
+  }
+}

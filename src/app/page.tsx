@@ -5,6 +5,7 @@ import { CasesGrid } from "@/components/sections/CasesGrid";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { DigestSignup } from "@/components/sections/DigestSignup";
 import { ExpandingShowreel } from "@/components/sections/ExpandingShowreel";
+import { LiveCounters } from "@/components/sections/LiveCounters";
 import { MissionHero } from "@/components/sections/MissionHero";
 import { RoiCalculator } from "@/components/sections/RoiCalculator";
 import { UseCasePreview } from "@/components/sections/UseCasePreview";
@@ -25,6 +26,7 @@ export default function Home() {
     <main>
       <IntroOverlay />
       <MissionHero content={site.pages.home.hero} />
+      <LiveCounters />
       <ExpandingShowreel content={site.pages.home.showreel} />
       <BeforeAfter />
       <AgentConfigurator />
