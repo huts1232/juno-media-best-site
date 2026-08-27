@@ -9,9 +9,9 @@ import { gsap } from "@/lib/gsap";
 import { certificationBarMotion } from "@/lib/motion-tokens";
 
 /**
- * Smalle signaalbalk onder het statement: certificering links, partners rechts.
- * Bewust geen sectiekop en maximaal 120px hoog, het is een signaal en geen
- * sectie. Bij reduced motion staat alles al in ruststand (CSS).
+ * Smalle signaalregel: certificering links, tooling rechts. Bewust geen
+ * sectiekop en maximaal 120px hoog, het is een signaal en geen sectie. Bij
+ * reduced motion staat alles al in ruststand (CSS).
  */
 export function CertificationBar() {
   const rootRef = useRef<HTMLElement | null>(null);

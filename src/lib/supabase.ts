@@ -40,5 +40,5 @@ export function getSupabaseServiceClient(): SupabaseClient | null {
   return serviceClient;
 }
 
-/** Postgres-code voor een unieke sleutel die al bestaat. */
+/** Postgres-code voor een sleutel die al bestaat. */
 export const UNIQUE_VIOLATION = "23505";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Button } from "@/components/ui/Button";
+import { ConfigureCta } from "@/components/ui/ConfigureCta";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
 import { ctaMotion } from "@/lib/motion-tokens";
@@ -11,10 +11,6 @@ type CtaBannerProps = {
     statement: string;
     support: string;
     primary: {
-      label: string;
-      href: string;
-    };
-    secondary: {
       label: string;
       href: string;
     };
@@ -104,14 +100,11 @@ export function CtaBanner({ content }: CtaBannerProps) {
           </h2>
           <p className="cta-banner__support">{content.support}</p>
           <div className="cta-banner__actions">
-            <Button href={content.primary.href} className="cta-banner__button cta-banner__button--primary">
-              <span>{content.primary.label}</span>
-              <ArrowIcon />
-            </Button>
-            <Button href={content.secondary.href} variant="secondary" className="cta-banner__button cta-banner__button--secondary">
-              <span>{content.secondary.label}</span>
-              <ArrowIcon />
-            </Button>
+            <ConfigureCta
+              label={content.primary.label}
+              className="cta-banner__button cta-banner__button--primary"
+              withGuarantee
+            />
           </div>
         </div>
 
@@ -120,21 +113,6 @@ export function CtaBanner({ content }: CtaBannerProps) {
         </div>
       </div>
     </section>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg className="cta-banner__arrow" aria-hidden="true" viewBox="0 0 16 16" focusable="false">
-      <path
-        d="M3 8h9M8.5 3.5 13 8l-4.5 4.5"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.8"
-      />
-    </svg>
   );
 }
 

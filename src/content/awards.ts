@@ -1,3 +1,9 @@
+/**
+ * NIET RENDEREN — de awards, projecten en datums hieronder zijn verzonnen.
+ * Awards staat sinds de herpositionering niet meer op de homepage en wordt
+ * nergens anders gebruikt. Zet dit pas terug met prijzen die echt gewonnen
+ * zijn, met een link naar de bron.
+ */
 export const awards = {
   eyebrow: "Awards",
   heading: "Recognition for launch systems",

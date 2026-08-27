@@ -1,10 +1,37 @@
+import { positioning } from "@/content/positioning";
+
+/**
+ * De lijsten die nu leeg zijn houden hun vorm, zodat de pagina's blijven
+ * bouwen en er alleen inhoud bij hoeft zodra die er is. Een lege array is een
+ * eerlijke lege staat; een gevulde array met verzonnen waarden is dat niet.
+ */
+type Article = {
+  title: string;
+  category: string;
+  date: string;
+  href: string;
+  accent: string;
+};
+
+type StatItem = {
+  value: string;
+  label: string;
+  badge:
+    | { kind: "pill"; label: string }
+    | { kind: "trend"; label: string }
+    | { kind: "avatars"; label: string; initials: readonly string[] };
+};
+
+type NumberItem = { value: string; label: string };
+
 export const site = {
   locale: "nl",
   /** Basis voor sitemap en canonieke URL's. Zet NEXT_PUBLIC_SITE_URL in de omgeving. */
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://junomedia.nl",
   metadata: {
-    title: "Juno Media Best Site",
-    description: "A motion-led digital studio site for Juno Media.",
+    title: "JUNO Media — AI-medewerkers voor het Nederlandse mkb",
+    description:
+      "We bouwen AI-medewerkers die inbound, outbound en backoffice overnemen. Stel er zelf een samen en zie wat het kost.",
   },
   brand: {
     name: "Juno Media",
@@ -22,7 +49,7 @@ export const site = {
     { label: "Blog", href: "/blog" },
     { label: "Over ons", href: "/over-ons" },
   ],
-  primaryCta: { label: "Plan een call", href: "/contact" },
+  primaryCta: { label: positioning.cta.label, href: positioning.cta.href },
   socialLinks: [
     { label: "Dribbble", href: "https://dribbble.com/" },
     { label: "Behance", href: "https://www.behance.net/" },
@@ -32,227 +59,164 @@ export const site = {
   ],
   pages: {
     home: {
-      eyebrow: "Juno Media",
-      title: "Digital launches with startup velocity",
-      intro: "A placeholder homepage shell for the phased replica build.",
+      eyebrow: positioning.mission.eyebrow,
+      title: positioning.mission.heading,
+      intro: positioning.mission.line,
       hero: {
-        eyebrow: "Juno Media studio",
-        titleLines: ["Digital launches", "startup velocity"],
+        eyebrow: positioning.mission.eyebrow,
+        /** De missiezin, per regel gesplitst voor de woordreveal. */
+        titleLines: ["In 2030 draait elk Nederlands", "bedrijf op AI-medewerkers."],
+        line: positioning.mission.line,
         video: {
-          ariaLabel: "Abstract Juno Media showreel placeholder",
+          ariaLabel: "Beeld van een agent die een melding afhandelt",
           poster: "/assets/hero-showreel-poster.svg",
           src: "",
         },
         scrollLabel: "Scroll",
       },
       showreel: {
-        ariaLabel: "Juno Media showreel",
+        ariaLabel: "JUNO Media showreel",
         poster: "/assets/showreel-poster.svg",
         src: "",
         lockup: {
-          eyebrow: "Showreel 2026",
-          title: "Launches die blijven groeien",
+          eyebrow: "Showreel",
+          title: "Agents die vandaag draaien",
         },
       },
       statement: {
-        text: "We turn messy growth goals into focused digital systems that launch fast and keep compounding.",
+        text: "We nemen één proces per keer over, bouwen het in veertien dagen en laten het op je eigen data draaien.",
       },
+      /**
+       * NIET RENDEREN — de waarden hieronder komen uit geen enkele bron.
+       * StatsCards staat sinds de herpositionering niet meer op de homepage.
+       * Zet deze sectie pas terug als elk cijfer een meting heeft.
+       */
       stats: {
         heading: "Studio stats",
-        items: [
-          {
-            value: "48+",
-            label: "Launch systems shipped",
-            badge: { kind: "pill", label: "Since 2019" },
-          },
-          {
-            value: "96%",
-            label: "Retention across active partners",
-            badge: { kind: "avatars", label: "4 partner squads", initials: ["AB", "MK", "JD", "RS"] },
-          },
-          {
-            value: "$12M",
-            label: "Pipeline influenced by launches",
-            badge: { kind: "trend", label: "+34% YoY" },
-          },
-          {
-            value: "7+",
-            label: "Focused launch squads",
-            badge: { kind: "pill", label: "3 timezones" },
-          },
-        ],
+        items: [] as readonly StatItem[],
       },
       stages: {
-        heading: "Project phases",
+        heading: "Zo loopt een traject",
         items: [
           {
-            title: "Map",
-            body: "Clarify the launch goal, audience, funnel, constraints and signal we need before design starts.",
-            result: "Output: launch brief and conversion map",
+            title: "Kiezen",
+            body: "We kiezen één proces met vaste stappen en veel herhaling, en leggen vast wat de agent moet kunnen.",
+            result: "Uitkomst: één afgebakend proces",
             link: { label: "Bekijk details", href: "/services" },
           },
           {
-            title: "Shape",
-            body: "Turn the brief into interface direction, content rhythm, visual rules and a production-ready page system.",
-            result: "Output: responsive design system",
+            title: "Bouwen",
+            body: "We bouwen de flow, koppelen de systemen en laten hem meelopen naast de mens die het werk nu doet.",
+            result: "Uitkomst: werkende flow op eigen data",
             link: { label: "Bekijk details", href: "/services" },
           },
           {
-            title: "Ship",
-            body: "Build the site, wire motion, tune performance, connect analytics and prepare the next iteration loop.",
-            result: "Output: live launch and sprint backlog",
+            title: "Live",
+            body: "De agent draait zelf, wij meten wat hij afhandelt en wat hij teruglegt, en sturen daarop bij.",
+            result: "Uitkomst: live agent en een meetpunt",
             link: { label: "Bekijk details", href: "/services" },
           },
         ],
       },
+      /**
+       * NIET RENDEREN — dit zijn verzonnen bedrijfsnamen. LogoMarquee staat
+       * sinds de herpositionering niet meer op de homepage.
+       */
       logoMarquee: {
-        ariaLabel: "Selected client placeholders",
-        items: [
-          { name: "Northline" },
-          { name: "Forma Lab" },
-          { name: "Atlas Grid" },
-          { name: "Signal One" },
-          { name: "Nova Works" },
-          { name: "Brightpath" },
-          { name: "Coredesk" },
-          { name: "Field & Flow" },
-        ],
+        ariaLabel: "Klanten",
+        items: [] as readonly { name: string }[],
       },
+      /**
+       * NIET RENDEREN — verzonnen artikelen met verzonnen datums. News staat
+       * sinds de herpositionering niet meer op de homepage; de build-log is
+       * de plek waar dit echt gaat komen.
+       */
       news: {
-        eyebrow: "News",
-        heading: "Notes from the studio",
+        eyebrow: "Build-log",
+        heading: "Wat we deze week bouwden",
         viewMore: { label: "Bekijk meer", href: "/blog" },
-        ariaLabel: "Latest articles",
-        items: [
-          {
-            title: "How launch teams can make product value easier to scan",
-            category: "Strategy",
-            date: "18 Aug 2026",
-            href: "/blog",
-            accent: "var(--brand-light)",
-          },
-          {
-            title: "A practical motion checklist for conversion-focused websites",
-            category: "Motion",
-            date: "04 Aug 2026",
-            href: "/blog",
-            accent: "#1f7fb8",
-          },
-          {
-            title: "What to decide before a homepage build enters production",
-            category: "Build",
-            date: "21 Jul 2026",
-            href: "/blog",
-            accent: "#ffffff",
-          },
-        ],
+        ariaLabel: "Laatste berichten",
+        items: [] as readonly Article[],
       },
       ctaBanner: {
-        statement: "Ready to launch a sharper digital system?",
-        support: "Bring a product, campaign or repositioning brief and we will shape the next focused move.",
-        primary: { label: "Start een project", href: "/contact" },
-        secondary: { label: "Plan een call", href: "/contact" },
+        statement: positioning.mission.heading,
+        support: positioning.mission.line,
+        primary: { label: positioning.cta.label, href: positioning.cta.href },
       },
     },
     cases: {
       eyebrow: "Cases",
-      title: "Work that earns its next launch",
-      intro:
-        "Six systems that went from brief to measurable growth. Every case opens with the number it moved.",
+      title: "Werk dat draait",
+      intro: "Elke case opent met het cijfer dat hij verzette.",
       scrollLabel: "Scroll",
     },
     services: {
       eyebrow: "Services",
-      title: "Strategy, product and launch craft",
-      intro: "Placeholder service copy keeps this setup phase content-driven.",
+      title: "Wat we bouwen",
+      intro: "Drie AI-medewerkers en het werk eromheen om ze te laten draaien.",
     },
     blog: {
-      eyebrow: "Blog",
-      title: "Notes from the studio",
-      intro: "Placeholder editorial intro for the later blog page build.",
-      articlesLabel: "Studio articles",
-      readLabel: "Read note",
-      articles: [
-        {
-          title: "How launch teams can make product value easier to scan",
-          category: "Strategy",
-          date: "18 Aug 2026",
-          href: "/blog",
-          accent: "var(--brand-light)",
-        },
-        {
-          title: "A practical motion checklist for conversion-focused websites",
-          category: "Motion",
-          date: "04 Aug 2026",
-          href: "/blog",
-          accent: "#1f7fb8",
-        },
-        {
-          title: "What to decide before a homepage build enters production",
-          category: "Build",
-          date: "21 Jul 2026",
-          href: "/blog",
-          accent: "#ffffff",
-        },
-      ],
+      eyebrow: "Build-log",
+      title: "Wat live ging, wat brak",
+      intro: "Elke week wat we bouwden, wat er misging en wat dat opleverde.",
+      articlesLabel: "Berichten",
+      readLabel: "Lees verder",
+      /** NIET RENDEREN — verzonnen artikelen. Vul dit met echte build-logs. */
+      articles: [] as readonly Article[],
     },
     about: {
       eyebrow: "Over ons",
-      title: "A compact team for ambitious launches",
-      intro: "Placeholder about content for the later anchor-section build.",
+      title: "Wie dit bouwt",
+      intro: "Een klein team dat agents bouwt met agents.",
       anchorsLabel: "Over ons secties",
       anchors: [
-        { label: "Numbers", href: "#numbers" },
-        { label: "Mission", href: "#mission" },
-        { label: "Values", href: "#values" },
-        { label: "Clients", href: "#clients" },
+        { label: "Missie", href: "#mission" },
+        { label: "Werkwijze", href: "#values" },
       ],
+      /** NIET RENDEREN — de waarden hieronder komen uit geen enkele bron. */
       numbers: {
-        eyebrow: "Numbers",
-        heading: "Compact team, measured output",
-        items: [
-          { value: "12+", label: "Focused launch sprints per quarter" },
-          { value: "4", label: "Core disciplines in every project" },
-          { value: "96%", label: "Partner retention across active work" },
-        ],
+        eyebrow: "Cijfers",
+        heading: "Cijfers",
+        items: [] as readonly NumberItem[],
       },
       mission: {
-        eyebrow: "Mission",
-        heading: "Make complex launches feel clear before they move fast.",
-        body: "We use placeholder strategy, design and build tracks to turn broad ambition into a focused digital system with fewer handoff gaps.",
+        eyebrow: "Missie",
+        heading: positioning.mission.heading,
+        body: "Elk proces dat regels volgt, kan vandaag een agent doen. Wij bouwen die agents voor het Nederlandse mkb, in veertien dagen, op onze eigen infrastructuur.",
       },
       values: {
-        eyebrow: "Values",
-        heading: "Operating principles",
+        eyebrow: "Werkwijze",
+        heading: "Hoe we werken",
         items: [
           {
-            title: "Signal first",
-            body: "Every page, motion choice and component should make the next user decision easier to read.",
+            title: "Eén proces tegelijk",
+            body: "We beginnen bij het proces dat de meeste uren kost, niet bij een plan voor alles.",
           },
           {
-            title: "Small loops",
-            body: "We keep feedback cycles compact so direction, content and code mature together.",
+            title: "Bouwen voor praten",
+            body: "In week 1 staat er iets dat draait op je eigen data. Daarna beslis je verder.",
           },
           {
-            title: "Launch quality",
-            body: "Performance, accessibility and maintainability stay part of the work from the first pass.",
+            title: "Meten wat hij doet",
+            body: "We leggen vast wat de agent afhandelt en wat hij teruglegt bij een mens.",
           },
         ],
       },
+      /** NIET RENDEREN — verzonnen klantnamen. */
       clients: {
-        eyebrow: "Clients",
-        heading: "Placeholder partners",
-        items: ["Northline", "Forma Lab", "Atlas Grid", "Signal One", "Nova Works", "Brightpath"],
+        eyebrow: "Klanten",
+        heading: "Klanten",
+        items: [] as readonly string[],
       },
     },
     contact: {
       eyebrow: "Contact",
-      title: "Start a focused project conversation",
-      intro: "Placeholder contact intro before the form is built in FASE 4.",
+      title: "Stel je vraag",
+      intro: "Vertel welk proces de meeste tijd kost. Je hoort binnen een werkdag wat een agent ervoor kost.",
       form: {
-        ariaLabel: "Project aanvraag",
+        ariaLabel: "Aanvraag",
         submitLabel: "Verstuur aanvraag",
-        success: "Dank je. We nemen contact op met een gerichte volgende stap.",
+        success: "Dank je. Je hoort binnen een werkdag van ons.",
         fields: {
           name: {
             label: "Naam",
@@ -273,14 +237,14 @@ export const site = {
           },
           message: {
             label: "Bericht",
-            placeholder: "Vertel kort wat je wilt lanceren.",
+            placeholder: "Welk proces kost de meeste tijd?",
           },
         },
         errors: {
           name: "Vul je naam in.",
           email: "Vul een geldig e-mailadres in.",
           budget: "Kies een budgetrange.",
-          message: "Vertel kort waar je hulp bij nodig hebt.",
+          message: "Vertel kort welk proces het betreft.",
         },
       },
     },
@@ -297,39 +261,37 @@ export const site = {
     copyright: "© 2026 Juno Media",
     columns: [
       {
-        title: "Cases",
+        title: "Producten",
         links: [
-          { label: "Launches", href: "/cases" },
-          { label: "Platforms", href: "/cases" },
-          { label: "Brands", href: "/cases" },
-          { label: "Products", href: "/cases" },
-          { label: "Experiments", href: "/cases" },
+          { label: "Receptionist", href: positioning.cta.href },
+          { label: "Hunter", href: positioning.cta.href },
+          { label: "Operator", href: positioning.cta.href },
         ],
       },
       {
-        title: "Services",
+        title: "Use cases",
         links: [
-          { label: "Strategy", href: "/services" },
-          { label: "Identity", href: "/services" },
-          { label: "Websites", href: "/services" },
-          { label: "Apps", href: "/services" },
-          { label: "Development", href: "/services" },
+          { label: "Vastgoed", href: "/use-cases/vastgoed" },
+          { label: "E-commerce", href: "/use-cases/ecommerce" },
+          { label: "Zorg", href: "/use-cases/zorg" },
+          { label: "Installatie en techniek", href: "/use-cases/installatie" },
+          { label: "Zakelijke dienstverlening", href: "/use-cases/zakelijk" },
         ],
       },
       {
-        title: "Over ons",
+        title: "JUNO",
         links: [
-          { label: "Team", href: "/over-ons" },
-          { label: "Mission", href: "/over-ons#mission" },
-          { label: "Values", href: "/over-ons#values" },
-          { label: "Clients", href: "/over-ons#clients" },
+          { label: "Cases", href: "/cases" },
+          { label: "Hoe JUNO zichzelf runt", href: "/hoe-juno-zichzelf-runt" },
+          { label: "Build-log", href: "/blog" },
+          { label: "Over ons", href: "/over-ons" },
         ],
       },
       {
         title: "Contact",
         links: [
           { label: "Email", href: "mailto:hello@junomedia.example" },
-          { label: "Call", href: "/contact" },
+          { label: "Contact", href: "/contact" },
         ],
       },
     ],

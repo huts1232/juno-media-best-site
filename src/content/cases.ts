@@ -1,4 +1,9 @@
 /**
+ * LET OP — de clients, resultaten en metrics hieronder zijn placeholder en
+ * komen uit geen enkele bron. CasesGrid staat wel op de homepage, dus deze
+ * cijfers staan nu live. Vervang ze door echte cases voordat de site naar
+ * buiten gaat.
+ *
  * De losse velden per case:
  * - `result` is de kop op de kaart: max 12 woorden en altijd met een cijfer.
  *   `resultAccent` is het stuk daaruit dat in de accentkleur komt te staan.

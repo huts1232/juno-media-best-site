@@ -45,7 +45,7 @@ export const certificationBar = {
     label: "Anthropic Certified",
     icon: "certificate" as AgencyIcon,
   },
-  badgesLabel: "Partners en tooling",
+  badgesLabel: "Tooling",
   badges: [
     { id: "anthropic", name: "Anthropic" },
     { id: "supabase", name: "Supabase" },
@@ -464,7 +464,7 @@ export const branches: readonly Branche[] = [
           "Uitvraag binnen",
           "Eerdere voorstellen ophalen",
           "Concept opgesteld",
-          "Naar partner ter controle",
+          "Naar collega ter controle",
           "Verstuurd en gelogd",
         ],
       },

@@ -1,3 +1,9 @@
+/**
+ * NIET RENDEREN — de quotes, namen, functies en scores hieronder zijn
+ * verzonnen. Testimonials staat sinds de herpositionering niet meer op de
+ * homepage en wordt nergens anders gebruikt. Zet dit pas terug met echte
+ * quotes van echte mensen die daar toestemming voor gaven.
+ */
 export const testimonials = {
   eyebrow: "Testimonials",
   headingLines: ["Teams choose", "Juno when launches", "need focus"],
