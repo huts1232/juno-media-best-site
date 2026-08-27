@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { digest } from "@/content/agency";
+import { positioning } from "@/content/positioning";
 
 type ConfirmState = keyof typeof digest.confirm.heading;
 
@@ -53,7 +54,7 @@ export function DigestConfirm() {
 
   return (
     <>
-      <p className="eyebrow">{digest.eyebrow}</p>
+      <p className="eyebrow">{positioning.buildLog.eyebrow}</p>
       <h1>{digest.confirm.heading[state]}</h1>
       <p className="lead">{digest.confirm.body[state]}</p>
       <Link className="agent-button" href="/">

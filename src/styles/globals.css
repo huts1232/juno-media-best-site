@@ -7255,3 +7255,11 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
     font-size: var(--fs-h3);
   }
 }
+
+.build-log__failures {
+  max-width: 44ch;
+  margin-top: var(--space-3);
+  color: var(--brand-light);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+}

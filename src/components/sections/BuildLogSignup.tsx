@@ -2,11 +2,18 @@
 
 import { useRef, useState } from "react";
 import { digest } from "@/content/agency";
+import { positioning } from "@/content/positioning";
 import { isValidEmail } from "@/lib/email";
 
 type DigestStatus = keyof typeof digest.states;
 
-export function DigestSignup() {
+/**
+ * Inschrijving op de build-log. Tabel, API-route en dubbele opt-in zijn die
+ * van de digest en blijven ongewijzigd; alleen wat de bezoeker leest is
+ * anders. Het verschil met een nieuwsbrief staat er expliciet bij: de
+ * mislukkingen gaan mee.
+ */
+export function BuildLogSignup() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<DigestStatus>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -61,23 +68,24 @@ export function DigestSignup() {
   };
 
   return (
-    <section className="digest" aria-labelledby="digest-title">
+    <section className="digest build-log" aria-labelledby="build-log-title">
       <div className="site-container digest__inner">
         <div className="digest__intro">
-          <p className="eyebrow">{digest.eyebrow}</p>
-          <h2 id="digest-title" className="digest__heading">
-            {digest.heading}
+          <p className="eyebrow">{positioning.buildLog.eyebrow}</p>
+          <h2 id="build-log-title" className="digest__heading">
+            {positioning.buildLog.heading}
           </h2>
-          <p className="digest__body">{digest.body}</p>
+          <p className="digest__body">{positioning.buildLog.body}</p>
+          <p className="build-log__failures">{positioning.buildLog.failures}</p>
         </div>
 
         <form className="digest__form" onSubmit={submit} noValidate>
           <div className="digest__row">
-            <label className="sr-only" htmlFor="digest-email">
+            <label className="sr-only" htmlFor="build-log-email">
               {digest.label}
             </label>
             <input
-              id="digest-email"
+              id="build-log-email"
               className="agent-lead__input"
               type="email"
               name="email"
@@ -85,7 +93,7 @@ export function DigestSignup() {
               placeholder={digest.placeholder}
               value={email}
               aria-invalid={error ? "true" : undefined}
-              aria-describedby="digest-status"
+              aria-describedby="build-log-status"
               onChange={(event) => {
                 setEmail(event.target.value);
                 if (error) setError(null);
@@ -97,9 +105,9 @@ export function DigestSignup() {
           </div>
 
           <div className="agent-lead__honeypot" aria-hidden="true">
-            <label htmlFor="digest-company">{digest.honeypotLabel}</label>
+            <label htmlFor="build-log-company">{digest.honeypotLabel}</label>
             <input
-              id="digest-company"
+              id="build-log-company"
               ref={honeypotRef}
               type="text"
               name="company"
@@ -108,10 +116,10 @@ export function DigestSignup() {
             />
           </div>
 
-          <p id="digest-status" className="agent-lead__status" role="status" aria-live="polite">
+          <p id="build-log-status" className="agent-lead__status" role="status" aria-live="polite">
             {error ?? digest.states[status]}
           </p>
-          <p className="digest__footnote">{digest.footnote}</p>
+          <p className="digest__footnote">{positioning.buildLog.footnote}</p>
         </form>
       </div>
     </section>

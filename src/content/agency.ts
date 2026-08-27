@@ -746,10 +746,12 @@ export const useCasePreview = {
  * STAP 7 — DigestSignup
  * ------------------------------------------------------------------ */
 
+/**
+ * Formulier, API-route, tabel en dubbele opt-in van de build-log. Wat de
+ * bezoeker leest staat in positioning.buildLog; hier staat alleen wat het
+ * formulier zelf nodig heeft plus de bevestigingspagina.
+ */
 export const digest = {
-  eyebrow: "Digest",
-  heading: "Elke twee weken een agent uit de praktijk",
-  body: "Een gebouwde flow, de cijfers erachter en wat we anders zouden doen. Geen nieuwsbrief met tips.",
   label: "E-mailadres",
   placeholder: "naam@bedrijf.nl",
   cta: "Schrijf me in",
@@ -766,7 +768,6 @@ export const digest = {
     required: "Vul je e-mailadres in.",
     invalid: "Dit lijkt geen geldig e-mailadres.",
   },
-  footnote: "Eens per twee weken. Afmelden kan met een klik in elke mail.",
   confirm: {
     heading: {
       loading: "Bezig met bevestigen...",

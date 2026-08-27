@@ -3,7 +3,7 @@ import { AgentConfigurator } from "@/components/sections/AgentConfigurator";
 import { BeforeAfter } from "@/components/sections/BeforeAfter";
 import { CasesGrid } from "@/components/sections/CasesGrid";
 import { CtaBanner } from "@/components/sections/CtaBanner";
-import { DigestSignup } from "@/components/sections/DigestSignup";
+import { BuildLogSignup } from "@/components/sections/BuildLogSignup";
 import { ExpandingShowreel } from "@/components/sections/ExpandingShowreel";
 import { FactoryStatus } from "@/components/sections/FactoryStatus";
 import { LiveCounters } from "@/components/sections/LiveCounters";
@@ -39,7 +39,7 @@ export default function Home() {
       <NotDoing />
       <UseCasePreview />
       <CasesGrid content={casesSection} items={cases} />
-      <DigestSignup />
+      <BuildLogSignup />
       <CtaBanner content={site.pages.home.ctaBanner} />
     </main>
   );
