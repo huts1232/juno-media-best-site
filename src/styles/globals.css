@@ -7004,3 +7004,212 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   font-size: var(--fs-caption);
   line-height: var(--lh-tight);
 }
+
+/* ------------------------------------------------------------------ *
+ * FactoryStatus — hoe JUNO zichzelf runt
+ * ------------------------------------------------------------------ */
+
+.factory-status {
+  padding-block: var(--space-11);
+  background: var(--color-bg-alt);
+}
+
+.factory-status__heading {
+  max-width: 20ch;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+}
+
+.factory-status__intro {
+  max-width: 48ch;
+}
+
+.factory-status__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: var(--space-8) 0 0;
+  padding-block: var(--space-6);
+  border-block: 1px solid var(--color-line);
+}
+
+.factory-status__metric {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.factory-status__value {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+}
+
+.factory-status__label {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+}
+
+.factory-status__age {
+  margin-top: var(--space-2);
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  opacity: .7;
+}
+
+.factory-status__stack {
+  margin-top: var(--space-8);
+}
+
+.factory-status__stack-title {
+  margin-bottom: var(--space-4);
+}
+
+.factory-status__stack-list,
+.factory-page__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.factory-status__stack-item,
+.factory-page__stack-item {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--gutter);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.factory-status__stack-item:last-child,
+.factory-page__stack-item:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.factory-status__stack-name,
+.factory-page__stack-name {
+  color: var(--color-ink);
+  font-size: var(--fs-body);
+}
+
+.factory-status__stack-line,
+.factory-page__stack-line {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+}
+
+.factory-status__link {
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 767px) {
+  .factory-status__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .factory-status__heading {
+    font-size: var(--fs-h3);
+  }
+
+  .factory-status__value {
+    font-size: var(--fs-h4);
+  }
+
+  .factory-status__stack-item,
+  .factory-page__stack-item {
+    grid-template-columns: 1fr;
+    gap: .3rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * /hoe-juno-zichzelf-runt
+ * ------------------------------------------------------------------ */
+
+.factory-page {
+  padding-block: var(--space-9) var(--space-11);
+  background: var(--color-bg);
+}
+
+.factory-page__heading {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+}
+
+.factory-page__heading--stack {
+  margin-top: var(--space-10);
+}
+
+.factory-page__empty {
+  max-width: 52ch;
+  margin-top: var(--space-4);
+  color: var(--color-ink-muted);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-normal);
+}
+
+.factory-page__agents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.factory-agent {
+  padding: var(--space-6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt);
+}
+
+.factory-agent__name {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-tight);
+}
+
+.factory-agent__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+}
+
+.factory-agent__fields dt {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.factory-agent__fields dd {
+  margin: .3rem 0 0;
+  color: var(--color-ink);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+}
+
+.factory-page__stack {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 767px) {
+  .factory-agent__fields {
+    grid-template-columns: 1fr;
+  }
+}

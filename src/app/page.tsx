@@ -5,6 +5,7 @@ import { CasesGrid } from "@/components/sections/CasesGrid";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { DigestSignup } from "@/components/sections/DigestSignup";
 import { ExpandingShowreel } from "@/components/sections/ExpandingShowreel";
+import { FactoryStatus } from "@/components/sections/FactoryStatus";
 import { LiveCounters } from "@/components/sections/LiveCounters";
 import { MissionHero } from "@/components/sections/MissionHero";
 import { ProductTrio } from "@/components/sections/ProductTrio";
@@ -33,6 +34,7 @@ export default function Home() {
       <BeforeAfter />
       <AgentConfigurator />
       <RoiCalculator />
+      <FactoryStatus />
       <UseCasePreview />
       <CasesGrid content={casesSection} items={cases} />
       <DigestSignup />

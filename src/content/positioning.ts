@@ -162,6 +162,42 @@ export const positioning = {
       label: "Lees wat er misging",
       href: "/hoe-juno-zichzelf-runt",
     },
+    /**
+     * De uitgebreide versie op /hoe-juno-zichzelf-runt.
+     *
+     * `agents` is leeg. Per agent hoort hier te staan wat hij doet, hoe vaak
+     * hij draait, wat er misging en wat dat opleverde — inclusief de
+     * mislukkingen, want dat is het punt van de pagina. Die gegevens komen uit
+     * onze eigen productie en die staat nergens vastgelegd, dus er valt niets
+     * te vullen zonder het te verzinnen. De pagina toont zolang een eerlijke
+     * lege staat.
+     */
+    page: {
+      title: "Hoe JUNO zichzelf runt",
+      intro:
+        "We bouwen agents met agents. Hieronder staat per agent wat hij doet, hoe vaak hij draait en wat er misging.",
+      metaDescription:
+        "Per agent wat hij doet, hoe vaak hij draait en wat er misging. Inclusief de mislukkingen.",
+      sections: {
+        agents: "De agents",
+        stack: "Waar het op draait",
+      },
+      fields: {
+        cadence: "Draait",
+        does: "Doet",
+        failed: "Ging mis",
+        result: "Leverde op",
+      },
+      empty:
+        "De log per agent staat nog niet online. Hij komt er zodra we hem uit onze eigen productie kunnen halen; tot die tijd staat hier liever niets dan iets verzonnens.",
+      agents: [] as readonly {
+        name: string;
+        does: string;
+        cadence: string;
+        failed: string;
+        result: string;
+      }[],
+    },
   },
 
   /** Wat we niet doen. Drie regels, groot gezet, geen visual. */
