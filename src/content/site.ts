@@ -1,6 +1,7 @@
-import { CASES_NAME } from "@/content/cases";
+import { CASES_NAME, cases } from "@/content/cases";
 import { clientLogos } from "@/content/clients";
 import { contact, emailHref, phoneHref } from "@/content/contact";
+import { diensten } from "@/content/services";
 import { isFilled } from "@/lib/tbd";
 
 /** Merknaam. Enige bron voor het merksuffix in meta-titles en het Service-schema. */
@@ -166,31 +167,23 @@ export const site = {
     email: isFilled(contact.email) ? contact.email : null,
     copyright: `© 2026 ${contact.legalName}`,
     kvk: `KvK ${contact.kvk}`,
+    // Alleen links naar pagina's en ankers die bestaan: cases en diensten komen
+    // uit hun eigen contentbestand, dus een nieuwe case of dienst staat er vanzelf.
     columns: [
       {
         title: CASES_NAME,
         links: [
-          { label: "Lanceringen", href: "/cases" },
-          { label: "Platformen", href: "/cases" },
-          { label: "Merken", href: "/cases" },
-          { label: "Producten", href: "/cases" },
-          { label: "Experimenten", href: "/cases" },
+          ...cases.map((item) => ({ label: item.client, href: `/cases/${item.slug}` })),
+          { label: `Alle ${CASES_NAME.toLowerCase()}`, href: "/cases" },
         ],
       },
       {
         title: "Diensten",
-        links: [
-          { label: "Strategie", href: "/diensten" },
-          { label: "Huisstijl", href: "/diensten" },
-          { label: "Websites", href: "/diensten" },
-          { label: "Apps", href: "/diensten" },
-          { label: "Ontwikkeling", href: "/diensten" },
-        ],
+        links: diensten.map((dienst) => ({ label: dienst.name, href: dienst.href })),
       },
       {
         title: "Over ons",
         links: [
-          { label: "Team", href: "/over-ons" },
           { label: "Missie", href: "/over-ons#missie" },
           { label: "Waarden", href: "/over-ons#waarden" },
           { label: "Klanten", href: "/over-ons#klanten" },
