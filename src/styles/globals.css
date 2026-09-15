@@ -5169,8 +5169,12 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
 }
 
 /* ── Projectfases (Stages) ─────────────────────────────────────────────────
-   Vanaf 1280px één rij van acht stappen op een doorlopende lijn; daaronder
-   een verticale tijdlijn, zodat de flow lineair blijft lezen. */
+   Genummerde nodes op één lijn. Vanaf 1024px horizontaal en gepind (zie
+   phasesMotion): de sectie vult het scherm en de uitleg van de actieve fase
+   staat in het detailvlak. Daaronder een verticale flow met de uitleg per
+   fase. De grijze basislijn zijn segmenten per fase, zodat hij ook zonder JS
+   klopt; .phases__fill is de gekleurde lijn die de scroll vult en die JS van
+   het midden van de eerste tot het midden van de laatste node legt. */
 .phases {
   padding-block: var(--space-10);
 }
@@ -5222,97 +5226,244 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   color: var(--color-bg);
 }
 
-.phases__panel {
+.phases__flow {
+  --phase-dot: 3rem;
+  --phase-row-gap: 0px;
   position: relative;
-}
-
-.phases__line {
-  position: absolute;
-  top: 1.25rem;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: var(--color-line);
-  transform-origin: left center;
-}
-
-.phases__list {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: var(--gutter);
+  grid-template-columns: repeat(var(--phase-count, 8), minmax(0, 1fr));
+  row-gap: var(--phase-row-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.phase__marker {
+.phase {
   position: relative;
+  min-width: 0;
+}
+
+/* Basislijn: van het midden van deze node naar het midden van de volgende. */
+.phase:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--phase-dot) / 2);
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.phases__fill {
+  position: absolute;
   z-index: 1;
+  top: calc(var(--phase-dot) / 2);
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand-dark), var(--brand-light));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.phase__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0 .5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.phase__dot {
+  position: relative;
+  z-index: 2;
   display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  flex: none;
+  width: var(--phase-dot);
+  height: var(--phase-dot);
   place-items: center;
   border: 1px solid var(--color-line);
   border-radius: 50%;
   background: var(--color-bg);
+  transition:
+    background-color .45s var(--ease-out-quart),
+    border-color .45s var(--ease-out-quart),
+    box-shadow .45s var(--ease-out-quart),
+    transform .6s var(--ease-out-expo);
 }
 
 .phase__index {
   color: var(--color-ink-muted);
   font-size: var(--fs-caption);
   line-height: 1;
-}
-
-.phase__copy {
-  margin-top: var(--space-4);
+  transition: color .45s var(--ease-out-quart);
 }
 
 .phase__title {
+  color: var(--color-ink-muted);
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.3vw, var(--fs-h4));
-  font-weight: 500;
-  line-height: 1.15;
+  font-size: clamp(.95rem, 1.15vw, 1.125rem);
+  line-height: 1.2;
+  transition: color .45s var(--ease-out-quart);
+}
+
+.phase__node:hover .phase__dot {
+  border-color: var(--brand-light);
+}
+
+.phase__node:hover .phase__title,
+.phase[data-state="done"] .phase__title,
+.phase[data-state="active"] .phase__title {
+  color: var(--color-ink);
+}
+
+.phase[data-state="done"] .phase__dot {
+  border-color: var(--brand-light);
+}
+
+.phase[data-state="done"] .phase__index {
+  color: var(--color-ink);
+}
+
+/* #080808 op het lichte merkblauw haalt ruim 8:1. */
+.phase[data-state="active"] .phase__dot {
+  border-color: var(--brand-light);
+  background: var(--brand-light);
+  box-shadow:
+    0 0 0 .45rem #43b1d62b,
+    0 0 2.5rem #43b1d659;
+  transform: scale(1.15);
+}
+
+.phase[data-state="active"] .phase__index {
+  color: #080808;
 }
 
 .phase__body {
-  margin-top: .6rem;
+  margin: 0;
   color: var(--color-ink-muted);
   font-size: var(--fs-caption);
   line-height: var(--lh-normal);
 }
 
-@media screen and (max-width: 1279px) {
-  .phases__panel {
-    max-width: 44rem;
+.phases__detail {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 42rem);
+  gap: var(--gutter);
+  align-items: start;
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+/* Vaste hoogte voor een titel en drie regels uitleg: een kortere uitleg mag de
+   gecentreerde, gepinde sectie niet laten verspringen. */
+.phases__detail-copy {
+  min-height: calc(var(--fs-h4) * 1.15 + .75rem + 3 * var(--fs-body-lg) * 1.4);
+}
+
+.phases__detail-index {
+  margin: 0;
+  color: var(--brand-light);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+.phases__detail-index span {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-body);
+}
+
+.phases__detail-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: 1.15;
+}
+
+.phases__detail-body {
+  max-width: 36rem;
+  margin: .75rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-normal);
+}
+
+/* Horizontaal: de uitleg per fase is er alleen voor screenreaders; het
+   detailvlak toont hem visueel. */
+@media screen and (min-width: 1024px) {
+  .phase__body {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Gepind: de sectie vult het scherm, zodat flow en detailvlak tijdens de pin
+   samen in beeld staan. */
+@media screen and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .phases {
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    padding-block: calc(var(--nav-height) + var(--space-5)) var(--space-8);
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .phases__flow {
+    --phase-dot: 2.75rem;
+    --phase-row-gap: var(--space-5);
+    max-width: 40rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .phases__line {
-    top: 0;
-    bottom: 0;
-    left: 1.25rem;
-    right: auto;
+  .phase:not(:last-child)::before {
+    left: calc(var(--phase-dot) / 2);
     width: 1px;
+    height: calc(100% + var(--phase-row-gap));
+  }
+
+  .phases__fill {
+    left: calc(var(--phase-dot) / 2);
+    width: 2px;
     height: auto;
+    margin: 0 0 0 -1px;
+    background: linear-gradient(180deg, var(--brand-dark), var(--brand-light));
     transform-origin: center top;
   }
 
-  .phases__list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
-  }
-
-  .phase {
-    display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+  .phase__node {
+    flex-direction: row;
     gap: var(--space-4);
-  }
-
-  .phase__copy {
-    margin-top: .55rem;
+    padding: 0;
+    text-align: left;
   }
 
   .phase__title {
     font-size: var(--fs-h4);
+  }
+
+  .phase__body {
+    margin-top: .35rem;
+    padding-left: calc(var(--phase-dot) + var(--space-4));
+    font-size: var(--fs-body);
+  }
+
+  .phases__detail {
+    display: none;
   }
 }
 
@@ -5323,6 +5474,18 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
 
   .phases__header {
     margin-bottom: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phases__fill {
+    display: none;
+  }
+
+  .phase__dot,
+  .phase__index,
+  .phase__title {
+    transition: none;
   }
 }
 

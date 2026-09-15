@@ -359,13 +359,21 @@ export const speedTracksMotion = {
   agentLead: 3.2,
 } as const;
 
-/** Projectfases: eenmalige reveal bij scrollen en de tekstwissel van de toggle. */
+/**
+ * Projectfases: de lijn vult met de scroll en kiest zo de actieve fase, plus
+ * een eenmalige reveal van de nodes en de wissel van het detailvlak.
+ */
 export const phasesMotion = {
+  /** Horizontaal en gepind; eronder verticaal zonder pin. */
+  horizontalQuery: "(min-width: 1024px)",
+  verticalQuery: "(max-width: 1023px)",
+  /** Gepinde scrollafstand per stap tussen twee nodes, als deel van de viewporthoogte. */
+  scrollPerPhase: 0.25,
+  scrub: 0.6,
+  /** Verticaal: een node is bereikt zodra zijn midden deze hoogte in het scherm passeert. */
+  readingLine: "60%",
+  clickScrollDuration: 0.9,
   triggerStart: "top 70%",
-  line: {
-    duration: 1.4,
-    ease: "expo.out",
-  },
   step: {
     y: 24,
     duration: 0.8,
@@ -375,7 +383,6 @@ export const phasesMotion = {
   swap: {
     y: 8,
     duration: 0.35,
-    exitDuration: 0.18,
     ease: [0.16, 1, 0.3, 1],
   },
 } as const;

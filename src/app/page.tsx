@@ -26,8 +26,8 @@ export default function Home() {
       <CertificationBar />
       <StatsCards content={site.pages.home.stats} />
       <BeforeAfter />
-      <Stages />
       <ServicesBento content={servicesBento} />
+      <Stages />
       <CaseAccordion content={casesSection} items={cases} />
       <Testimonials content={{ ...testimonials, items: verifiableTestimonials(testimonials.items) }} />
       <Faq content={faq} />
