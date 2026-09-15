@@ -4,7 +4,8 @@
  * Regels: alleen klanten waarvoor we echt gebouwd hebben, geen voorbeeldmerken.
  * `src` is het pad onder /public. Ontbreekt het bestand, dan toont de strip de
  * naam als tekst en logt ClientLogos bij het renderen welk bestand ontbreekt.
- * `url` blijft null tot het adres door de klant is bevestigd.
+ * `url` blijft null tot het adres door de klant is bevestigd. Dezelfde lijst
+ * voedt de klantenkaart in de hero.
  */
 export type Client = {
   name: string;
@@ -15,6 +16,8 @@ export type Client = {
 
 export const clientLogos = {
   kicker: "Deze bedrijven bouwen al met ons",
+  /** Label van de klantenkaart in de hero. */
+  heroCardLabel: "Gebouwd voor",
   listLabel: "Klanten",
   items: [
     {

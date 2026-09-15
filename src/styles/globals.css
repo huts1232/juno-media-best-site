@@ -694,9 +694,7 @@ h1 {
 .section.hero.home {
   position: relative;
   height: 100vh;
-  /* 8vw is pas vanaf ~1300px breder dan de vaste nav; de ondergrens houdt de
-     eyebrow daaronder vrij. Vanaf 1280px wint 8vw en verandert er niets. */
-  padding: max(8vw, 6.5rem) 0 0;
+  padding: 0;
   background-color: transparent;
 }
 
@@ -708,43 +706,21 @@ h1 {
   top: auto;
 }
 
+/* De kop staat optisch gecentreerd in de ruimte tussen de nav en de bovenrand
+   van het videoframe (27vw hoog, onderaan verankerd). Optisch betekent iets
+   boven het geometrische midden: de extra ondermarge duwt hem omhoog. */
 .hero-heading {
   z-index: 3;
   position: relative;
-}
-
-.hero-tag-wrap {
-  width: 20.5rem;
-  height: 2.57rem;
-  margin-inline: auto;
-  padding: .1rem;
-  border-radius: 2.4rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-tag {
-  z-index: 2;
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-items: center;
-  position: absolute;
-  inset: .07rem;
-  padding-top: .2rem;
-  border-radius: 2.4rem;
-  background: var(--color-bg);
-  color: var(--color-ink);
+  height: calc(100vh - 27vw);
+  padding-top: var(--nav-height);
+  padding-bottom: clamp(1.5rem, 4vh, 3.5rem);
 }
 
-.tag-text {
-  font-size: var(--fs-eyebrow);
-  line-height: var(--lh-tight);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-}
-
-/* Op de lichte hero is dit geen kleurverloop meer maar een zachte schaduwring:
-   donker in het midden, transparant naar de randen. */
+/* Zachte schaduwgrond; alleen nog onder het videoframe (.hero-gradient). */
 .stats-card-gradient {
   pointer-events: none;
   position: absolute;
@@ -769,7 +745,7 @@ h1 {
 .heading-hero {
   z-index: 5;
   max-width: min(54vw, 66rem);
-  margin: 2.22rem auto 0;
+  margin: 0 auto;
   color: var(--color-ink-dark);
   font-size: clamp(2.5rem, 4.2vw, 5rem);
   font-weight: 800;
@@ -789,17 +765,6 @@ h1 {
 
 .hero-heading-line.hero-title__accent {
   color: #43B1D6;
-}
-
-.hero-sub {
-  max-width: 34rem;
-  margin: 1.25rem auto 0;
-  color: var(--color-ink-dark-muted);
-  font-size: clamp(1.05rem, 1.5vw, 1.5rem);
-  line-height: var(--lh-normal);
-  text-align: center;
-  position: relative;
-  z-index: 5;
 }
 
 .hero-heading-word {
@@ -885,10 +850,11 @@ h1 {
   opacity: 1;
 }
 /* ── Hero floaters ─────────────────────────────────────────────────────────
-   Vier mini-UI kaarten naast het videoframe: twee links, twee rechts. Het frame
-   is 48vw breed en staat gecentreerd, dus links en rechts blijft telkens 26vw
-   over. De clamps hieronder houden elke kaart met marge binnen die kolom, van
-   1280 tot 1920 breed, zodat er nooit iets over de video valt.
+   Twee kaarten met een bron, diagonaal in balans: clients linksboven, pricing
+   rechtsonder, het arc-motief linksonder als tegengewicht. Het frame is 48vw
+   breed en staat gecentreerd, dus links en rechts blijft telkens 26vw over. De
+   clamps hieronder houden elke kaart met marge binnen die kolom, van 1280 tot
+   1920 breed, zodat er nooit iets over de video valt.
 
    Drie lagen, elk met één eigenaar:
    .hero-floater         muisparallax (transform, data-hero-layer)
@@ -933,43 +899,31 @@ h1 {
   color: var(--color-ink-dark);
 }
 
-/* Alle vier de kaarten even breed. Bij 1280 is de zijkolom naast het 48vw
-   videoframe 26vw = 333px en meet de kaart 38px + 243px = 281px; bij 1920 is
-   dat 499px tegen 58px + 320px = 378px. Overlap met het frame kan dus niet. */
+/* Beide kaarten even breed. Bij 1280 is de zijkolom naast het 48vw videoframe
+   26vw = 333px en meet de kaart 38px + 243px = 281px; bij 1920 is dat 499px
+   tegen 58px + 320px = 378px. Overlap met het frame kan dus niet. */
 .hero-floater--card {
   width: clamp(240px, 19vw, 320px);
 }
 
-.hero-floater--workforce {
+.hero-floater--clients {
   z-index: 3;
-  top: clamp(9rem, 21vh, 14rem);
+  top: clamp(9rem, 22vh, 14rem);
   left: clamp(0.75rem, 3vw, 4.5rem);
 }
 
-.hero-floater--autonomy {
-  z-index: 3;
-  top: clamp(8rem, 19vh, 13rem);
-  right: clamp(0.75rem, 3vw, 4.5rem);
-}
-
-.hero-floater--revenue {
+/* Hoog genoeg om vrij te blijven van de .hero-scroll-indicator in dezelfde hoek. */
+.hero-floater--pricing {
   z-index: 4;
-  bottom: clamp(2.5rem, 8vh, 6rem);
-  left: clamp(0.75rem, 3vw, 4.5rem);
-}
-
-.hero-floater--metric {
-  z-index: 4;
-  /* Ruimte houden voor de .hero-scroll-indicator, die fixed in dezelfde hoek staat. */
   bottom: clamp(6.5rem, 15vh, 11rem);
   right: clamp(0.75rem, 3vw, 4.5rem);
 }
 
-/* Eén arc-motief linksonder, achter de kaarten. */
+/* Eén arc-motief linksonder, achter de kaarten; de pijl wijst naar het frame. */
 .hero-floater--arc {
   z-index: 1;
-  bottom: clamp(9rem, 24vh, 17rem);
-  left: clamp(0.5rem, 2vw, 3rem);
+  bottom: clamp(4rem, 12vh, 9rem);
+  left: clamp(2rem, 5vw, 7rem);
   width: clamp(6.5rem, 9vw, 9rem);
 }
 
@@ -987,48 +941,9 @@ h1 {
   width: 56%;
 }
 
-.hero-floater text {
-  font-family: var(--font-body);
-}
-
-/* Dezelfde px-maten als de DOM-kaarten hierboven; de viewBox van beide
-   SVG-kaarten is even breed als hun inhoudsvlak, dus 14 hier is ook 14 daar. */
-.hf-label {
-  fill: var(--color-ink-dark-muted);
-  font-size: 14px;
-  letter-spacing: -0.01em;
-}
-
-.hf-value {
-  fill: var(--color-ink-dark);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.hf-axis {
-  fill: var(--color-ink-dark-muted);
-  font-size: 12px;
-  letter-spacing: 0;
-}
-
-/* Prijsanker in het donkere merkblauw; haalt op wit ruim 7:1. */
-.hf-metric {
-  fill: #015C92;
-  font-size: 40px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.hf-metric-label {
-  fill: var(--color-ink-dark-muted);
-  font-size: 14px;
-  letter-spacing: 0;
-}
-
-/* ── DOM-kaarten (workforce, autonomie) ────────────────────────────────────
-   Vaste px-maten: deze twee kaarten schalen niet mee met de kaartbreedte, zodat
-   het typografische ritme van 1280 tot 1920 gelijk blijft. */
+/* ── Kaartinhoud ───────────────────────────────────────────────────────────
+   Vaste px-maten: de kaarten schalen niet mee met hun breedte, zodat het
+   typografische ritme van 1280 tot 1920 gelijk blijft. */
 .hf-card {
   display: flex;
   flex-direction: column;
@@ -1037,35 +952,11 @@ h1 {
   color: var(--color-ink-dark);
 }
 
-.hf-card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.hf-card__title {
-  font-size: 14px;
-  letter-spacing: -0.01em;
-}
-
-.hf-card__more,
-.hf-card__meta {
+.hf-card__label {
+  margin: 0;
   color: var(--color-ink-dark-muted);
   font-size: 13px;
   line-height: 1;
-}
-
-.hf-card__more {
-  letter-spacing: 0.06em;
-}
-
-.hf-card__value {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
 }
 
 .hf-card__foot {
@@ -1086,9 +977,24 @@ h1 {
   background: #16a34a;
 }
 
-.hf-avatars {
+.hf-clients {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hf-clients__item {
   display: flex;
   align-items: center;
+  gap: 12px;
+}
+
+.hf-clients__name {
+  font-size: 18px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 .hf-avatar {
@@ -1096,79 +1002,33 @@ h1 {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px #fff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 14px;
+  line-height: 1;
 }
 
-.hf-avatar + .hf-avatar {
-  margin-left: -12px;
-}
-
-/* De volgende cirkel dekt 12px van deze af; met dezelfde padding rechts staat de
-   letter weer in het midden van het zichtbare deel. */
-.hf-avatar:not(:last-child) {
-  padding-right: 12px;
-}
-
-.hf-autonomy {
+.hf-price {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0;
 }
 
-.hf-donut {
-  position: relative;
-  flex: none;
-  width: 88px;
-  height: 88px;
-}
-
-/* Overschrijft de generieke .hero-floater svg-regel: de donut heeft een vaste
-   maat en mag niet met de kaartbreedte meeschalen. */
-.hero-floater .hf-donut__svg {
-  width: 88px;
-  height: 88px;
-}
-
-.hf-donut__value {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.hf-donut__unit {
-  margin-left: 1px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.hf-trend {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.hf-trend__value {
-  color: #16a34a;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.hf-trend__label {
+.hf-price__prefix,
+.hf-price__unit {
   color: var(--color-ink-dark-muted);
-  font-size: 12px;
+  font-size: 13px;
+}
+
+/* Donker merkblauw; haalt op wit ruim 7:1. */
+.hf-price__amount {
+  color: var(--brand-dark);
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .hf-draw {
@@ -1188,27 +1048,31 @@ h1 {
   }
 }
 
-/* Onder 1280px blijven alleen de twee onderste kaarten staan. De zijkolom naast
-   het videoframe is daar smaller dan de 240px-ondergrens van de kaartbreedte,
-   dus krijgen de twee die overblijven een eigen maatvoering. Meteen daarmee is
-   de bovenste helft vrij voor de kop, die op die breedtes relatief breed is. */
+/* Onder 1280px zakken beide kaarten naar de onderhoeken, op verschillende
+   hoogte: de kop is daar relatief breed en heeft de bovenste helft nodig. De
+   zijkolom naast het videoframe is smaller dan de 240px-ondergrens, dus krijgen
+   ze een eigen maatvoering. */
 @media screen and (max-width: 1279px) {
-  .hero-floater--workforce,
-  .hero-floater--autonomy,
   .hero-floater--arc {
     display: none;
   }
 
   .hero-floater--card {
-    width: clamp(170px, 21vw, 240px);
+    width: clamp(210px, 21vw, 240px);
   }
 
-  .hero-floater--revenue {
+  .hero-floater--clients {
+    top: auto;
+    bottom: clamp(2.5rem, 8vh, 6rem);
     left: clamp(0.5rem, 1.5vw, 1.5rem);
   }
 
-  .hero-floater--metric {
+  .hero-floater--pricing {
     right: clamp(0.5rem, 1.5vw, 1.5rem);
+  }
+
+  .hf-price__amount {
+    font-size: 34px;
   }
 
   .heading-hero {
@@ -1216,8 +1080,8 @@ h1 {
   }
 }
 
-/* Onder 768px geen floaters. */
-@media screen and (max-width: 767px) {
+/* Onder 1024px is de zijkolom smaller dan een kaart: geen floaters. */
+@media screen and (max-width: 1023px) {
   .hero-floaters {
     display: none;
   }
@@ -1281,6 +1145,12 @@ h1 {
     height: auto;
     padding-bottom: var(--space-8);
     overflow: hidden;
+  }
+
+  .hero-heading {
+    height: auto;
+    padding-top: calc(var(--nav-height) + var(--space-8));
+    padding-bottom: 0;
   }
 
   .show-wrap {
@@ -3287,7 +3157,7 @@ h1 {
   .section.hero.home {
     height: auto;
     min-height: 100svh;
-    padding-top: 8.25rem;
+    padding-top: 7.5rem;
     padding-bottom: 4rem;
     overflow: hidden;
   }
@@ -3298,21 +3168,8 @@ h1 {
   }
 
   .hero-heading {
-    padding-inline: 1.25rem;
-  }
-
-  .hero-tag-wrap {
-    width: 15.69rem;
-    height: 2.25rem;
-    border-radius: 3.13rem;
-  }
-
-  .hero-tag {
-    border-radius: 3.13rem;
-  }
-
-  .tag-text {
-    font-size: .78rem;
+    height: auto;
+    padding: 0 1.25rem;
   }
 
   .hero-home-heading-wrap {
@@ -3321,12 +3178,6 @@ h1 {
 
   .heading-hero {
     max-width: 22rem;
-    margin-top: 2.06rem;
-  }
-
-  .hero-sub {
-    max-width: 20rem;
-    margin-top: 1rem;
   }
 
   .show-wrap {

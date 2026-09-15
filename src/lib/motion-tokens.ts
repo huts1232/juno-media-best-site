@@ -39,12 +39,6 @@ export const cursor = {
 } as const;
 
 export const heroLoad = {
-  eyebrow: {
-    y: 18,
-    opacity: 0,
-    duration: 0.45,
-    ease: "power2.out",
-  },
   /**
    * Transform-only: een clip-path of opacity op het woord stelt de
    * LCP-registratie uit, want de browser telt het element pas als het
@@ -58,13 +52,6 @@ export const heroLoad = {
     stagger: 0.04,
     /** De accentregel start net na de rest van de kop. */
     accentDelay: 0.08,
-  },
-  /** Subregel onder de kop. */
-  sub: {
-    y: 16,
-    opacity: 0,
-    duration: 0.6,
-    ease: "power2.out",
   },
   video: {
     opacity: 1,
@@ -121,7 +108,7 @@ export const heroZoom = {
     y: -60,
     duration: 0.45,
   },
-  /** Vier floaters, stagger 0.04: de laatste start op 0.12 en is klaar op 0.4. */
+  /** Drie lagen (arc + twee kaarten), stagger 0.04: de laatste start op 0.08 en is klaar op 0.36. */
   floaters: {
     scale: 0.92,
     stagger: 0.04,

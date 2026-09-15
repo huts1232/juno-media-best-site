@@ -9,11 +9,9 @@ import { ArcMotif } from "@/components/hero/floaters";
 import { heroFloaters } from "@/components/hero/heroFloaters";
 
 type HeroContent = {
-  eyebrow: string;
   titleLines: readonly string[];
   /** Index in titleLines dat in het lichte merkblauw wordt gezet. */
   accentLineIndex: number;
-  sub: string;
   video: {
     ariaLabel: string;
     poster: string;
@@ -43,9 +41,7 @@ const heroPosterDataUri = `data:image/svg+xml,${encodeURIComponent(heroPosterSvg
  */
 export function Hero({ content }: HeroProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const eyebrowRef = useRef<HTMLDivElement | null>(null);
   const headingRef = useRef<HTMLDivElement | null>(null);
-  const subRef = useRef<HTMLParagraphElement | null>(null);
   const videoFrameRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const scrollIndicatorRef = useRef<HTMLDivElement | null>(null);
@@ -111,13 +107,11 @@ export function Hero({ content }: HeroProps) {
       const accentWords = words.filter((word) => word.dataset.heroWordAccent === "true");
       const baseWords = words.filter((word) => word.dataset.heroWordAccent !== "true");
       const layers = gsap.utils.toArray<HTMLElement>(".hero-floater__inner");
-      const eyebrow = eyebrowRef.current;
-      const sub = subRef.current;
       const videoFrame = videoFrameRef.current;
       const scrollHint = root.querySelector("[data-hero-scroll-inner]");
 
       if (reducedMotion) {
-        gsap.set([eyebrow, sub, videoFrame, scrollHint, ...layers], {
+        gsap.set([videoFrame, scrollHint, ...layers], {
           opacity: 1,
           y: 0,
           scale: 1,
@@ -126,12 +120,7 @@ export function Hero({ content }: HeroProps) {
         return;
       }
 
-      gsap.set(eyebrow, {
-        y: heroLoad.eyebrow.y,
-        opacity: heroLoad.eyebrow.opacity,
-      });
       gsap.set(words, { yPercent: heroLoad.word.yPercent });
-      gsap.set(sub, { y: heroLoad.sub.y, opacity: heroLoad.sub.opacity });
       gsap.set(videoFrame, {
         scale: heroLoad.video.scale,
       });
@@ -144,13 +133,7 @@ export function Hero({ content }: HeroProps) {
 
       const timeline = gsap
         .timeline({ paused: true })
-        .to(eyebrow, {
-          y: 0,
-          opacity: 1,
-          duration: heroLoad.eyebrow.duration,
-          ease: heroLoad.eyebrow.ease,
-        })
-        .addLabel("words", "-=0.28")
+        .addLabel("words")
         .to(
           baseWords,
           {
@@ -172,23 +155,13 @@ export function Hero({ content }: HeroProps) {
           `words+=${heroLoad.word.accentDelay}`,
         )
         .to(
-          sub,
-          {
-            y: 0,
-            opacity: 1,
-            duration: heroLoad.sub.duration,
-            ease: heroLoad.sub.ease,
-          },
-          "words+=0.24",
-        )
-        .to(
           videoFrame,
           {
             scale: 1,
             duration: heroLoad.video.duration,
             ease: heroLoad.video.ease,
           },
-          "-=0.78",
+          "words+=0.24",
         )
         .to(
           layers,
@@ -392,12 +365,6 @@ export function Hero({ content }: HeroProps) {
         <section className="section hero home" data-cta-zone="hero">
           <div className="container is-big full">
             <div ref={headingRef} className="hero-heading">
-              <div ref={eyebrowRef} className="hero-tag-wrap">
-                <div className="hero-tag">
-                  <span className="tag-text">{content.eyebrow}</span>
-                </div>
-                <div className="stats-card-gradient services hero-home" aria-hidden="true" />
-              </div>
               <div className="hero-home-heading-wrap">
                 <h1 className="heading-hero" aria-label={titleLabel}>
                   {titleWords.map((line, lineIndex) => {
@@ -426,9 +393,6 @@ export function Hero({ content }: HeroProps) {
                   })}
                 </h1>
               </div>
-              <p ref={subRef} className="hero-sub">
-                {content.sub}
-              </p>
             </div>
 
             <div className="show-wrap">

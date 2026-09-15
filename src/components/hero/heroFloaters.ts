@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { AutonomyCard, MetricBubble, RevenueCard, WorkforceCard } from "./floaters";
+import { ClientsCard, PricingCard } from "./floaters";
 
 export type HeroFloater = {
   /** Sluit aan op de .hero-floater--* regels in globals.css. */
@@ -10,17 +10,14 @@ export type HeroFloater = {
 };
 
 /**
- * Vier mini-UI kaarten rond de hero: twee links, twee rechts. Positie en
- * breedte staan in CSS met clamp() in vw, zodat ze van 1280 tot 1920 buiten het
- * 48vw brede videoframe blijven. Onder 1024px blijven alleen de onderste twee
- * staan, onder 768px verdwijnen ze helemaal.
+ * Alleen kaarten met een bron (zie docs/cards-plan.md): voor wie we bouwden en
+ * wat AI-automatisering kost. Diagonaal in balans: clients linksboven, pricing
+ * rechtsonder, het arc-motief linksonder als tegengewicht. Tussen 1024 en
+ * 1279px zakken beide kaarten naar de onderhoeken, onder 1024px verdwijnen ze.
  *
- * Het arc-motief linksonder staat los in Hero.tsx: het is decor achter de
- * kaarten, geen kaart.
+ * Het arc-motief staat los in Hero.tsx: het is decor, geen kaart.
  */
 export const heroFloaters: readonly HeroFloater[] = [
-  { key: "workforce", Component: WorkforceCard, speed: 0.28 },
-  { key: "autonomy", Component: AutonomyCard, speed: 0.34 },
-  { key: "revenue", Component: RevenueCard, speed: 0.42 },
-  { key: "metric", Component: MetricBubble, speed: 0.5 },
+  { key: "clients", Component: ClientsCard, speed: 0.3 },
+  { key: "pricing", Component: PricingCard, speed: 0.42 },
 ] as const;
