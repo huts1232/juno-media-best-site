@@ -5168,6 +5168,113 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   }
 }
 
+/* ── Bento visuals ─────────────────────────────────────────────────────────
+   Icoon en illustratie per dienst (components/services/BentoVisual.tsx), in de
+   lijnstijl van .hero-arc: ronde lijnen in het lichte merkblauw, gestippelde
+   hulplijnen. Non-scaling-stroke houdt de lijndikte gelijk op elke kaartbreedte.
+   Het icoon staat in donker merkblauw, zodat het op de lichte kaart leest. */
+.bento-icon {
+  display: inline-flex;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: .875rem;
+  background: var(--color-bg);
+  color: var(--brand-dark);
+  transition: border-color var(--dur-fast) var(--ease-out-quart);
+}
+
+.bento-icon__svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+}
+
+.bento-visual {
+  display: block;
+  color: var(--brand-light);
+}
+
+.bento-visual__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bento-icon__svg *,
+.bento-visual__svg * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bento-icon__svg * {
+  stroke-width: 1.75;
+}
+
+.bento-icon .bento-accent {
+  stroke: var(--brand-light);
+}
+
+.bento-visual .bento-accent {
+  stroke: var(--brand-dark);
+}
+
+.bento-icon__svg .bento-accent--fill,
+.bento-visual__svg .bento-accent--fill {
+  fill: var(--brand-dark);
+  stroke: none;
+}
+
+.bento-visual__muted {
+  stroke: var(--color-line-dark);
+}
+
+/* Stippellijnen van de hero-arc: iets gedempter dan de hoofdlijnen. */
+.bento-visual__flow {
+  opacity: .75;
+}
+
+.bento-visual__svg .bento-visual__soft {
+  fill: #43b1d624;
+  stroke: none;
+}
+
+.bento-visual__svg .bento-visual__soft--strong {
+  fill: #43b1d652;
+}
+
+.bento-visual__svg .bento-visual__on-accent {
+  stroke: #fff;
+}
+
+.bento-link:hover .bento-icon,
+.bento-link:focus-visible .bento-icon {
+  border-color: var(--brand-light);
+}
+
+/* Bij hover gaan de stippellijnen lopen: het systeem draait. Het patroon is
+   2 + 10 = 12 lang, dus -24 sluit naadloos aan. */
+@media (prefers-reduced-motion: no-preference) {
+  .bento-link:hover .bento-visual__flow,
+  .bento-link:focus-visible .bento-visual__flow {
+    animation: bento-flow 1.2s linear infinite;
+  }
+}
+
+@keyframes bento-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
 /* ── Projectfases (Stages) ─────────────────────────────────────────────────
    Genummerde nodes op één lijn. Vanaf 1024px horizontaal en gepind (zie
    phasesMotion): de sectie vult het scherm en de uitleg van de actieve fase

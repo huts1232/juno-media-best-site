@@ -73,12 +73,14 @@ export function getDienst(slug: string) {
   return diensten.find((dienst) => dienst.slug === slug);
 }
 
-/** Homepage-bento. */
+/** Label boven de diensten op /services. */
+const DIENSTEN_LABEL = "Diensten";
+
+/** Homepage-bento. Bewust zonder eyebrow: de kop zegt het al. */
 export const servicesBento = {
   id: "diensten",
-  eyebrow: "Diensten",
   heading: "Wat we voor je bouwen",
-  listLabel: "Diensten",
+  listLabel: DIENSTEN_LABEL,
   items: diensten,
 } as const;
 
@@ -88,11 +90,11 @@ export const servicesBento = {
  */
 export const services = {
   hero: {
-    eyebrow: servicesBento.eyebrow,
+    eyebrow: DIENSTEN_LABEL,
     title: servicesBento.heading,
     intro: "AI-oplossingen, automatisering, dashboards, Shopify en apps. Elke dienst haalt werk weg bij je team of meer omzet uit je verkeer.",
   },
-  eyebrow: servicesBento.eyebrow,
+  eyebrow: DIENSTEN_LABEL,
   heading: "Kies een dienst",
   listLabel: servicesBento.listLabel,
   items: diensten.map((dienst) => {

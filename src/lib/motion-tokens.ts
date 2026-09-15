@@ -326,6 +326,12 @@ export const servicesBentoMotion = {
   },
   /** Interne visual-animatie start iets na de kaartreveal. */
   innerDelay: 0.2,
+  /** Lijnen van icoon en illustratie tekenen zich per kaart. */
+  draw: {
+    duration: 1.1,
+    ease: "power2.inOut",
+    stagger: 0.08,
+  },
   platformParallax: {
     travel: 26,
     start: "top bottom",

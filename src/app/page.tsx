@@ -23,10 +23,10 @@ export default function Home() {
       <IntroOverlay />
       <Hero content={site.pages.home.hero} />
       <ClientLogos />
+      <ServicesBento content={servicesBento} />
       <CertificationBar />
       <StatsCards content={site.pages.home.stats} />
       <BeforeAfter />
-      <ServicesBento content={servicesBento} />
       <Stages />
       <CaseAccordion content={casesSection} items={cases} />
       <Testimonials content={{ ...testimonials, items: verifiableTestimonials(testimonials.items) }} />
