@@ -1,3 +1,20 @@
+import { aiAutomatisering } from "@/content/landings/ai-automatisering";
+import { formatEuroInline } from "@/lib/format";
+import { type Fillable, TBD } from "@/lib/tbd";
+
+const { prijs } = aiAutomatisering;
+
+export type FaqItem = {
+  id: string;
+  question: string;
+  /** TBD tot JUNO het antwoord bevestigt; zo'n vraag rendert niet. */
+  answer: Fillable;
+};
+
+/**
+ * Homepage-FAQ. Prijs, doorlooptijd en onderhoud komen uit de vastgelegde
+ * gegevens van AI-automatisering, niet overtypen.
+ */
 export const faq = {
   eyebrow: "Vragen",
   heading: "Veelgestelde vragen",
@@ -44,18 +61,29 @@ export const faq = {
     },
     {
       id: "faq-9",
-      question: "Werken de animaties ook als je minder beweging hebt ingesteld?",
-      answer: "Ja. Wie in het besturingssysteem minder beweging heeft ingesteld, ziet meteen de eindstand. Alles blijft stabiel, leesbaar en bereikbaar.",
+      question: "Wat kost een project?",
+      answer: `Een AI-automatisering kost ${prijs.anker.prefix.toLowerCase()} ${formatEuroInline(prijs.anker.bedrag)} ${prijs.anker.eenheid}, vooraf afgebakend: je weet voordat we beginnen wat er gebouwd wordt en wat het kost. Voor andere diensten maken we na de kennismaking een begroting.`,
     },
     {
       id: "faq-10",
-      question: "Kunnen we de teksten later zelf aanpassen?",
-      answer: "Alle zichtbare tekst staat los van de componenten, dus teksten zijn te vervangen zonder dat de opbouw van de site verandert.",
+      question: "Hoe lang duurt het voordat het live staat?",
+      answer: `${prijs.doorlooptijd} Voor websites en andere trajecten leggen we de planning vast voordat we gaan bouwen.`,
     },
     {
       id: "faq-11",
-      question: "Welke beelden hebben jullie van ons nodig?",
-      answer: "Beelden die passen bij de afmetingen, uitsnede en het contrast van elk vlak op de site. Die eisen leggen we vooraf per vlak vast.",
+      question: "Hoe loopt het onderhoud na de oplevering?",
+      answer:
+        "Bij AI-automatisering trainen we je team op locatie, met jullie eigen werk als lesmateriaal. Daarna kijken we elke maand wat er draait en wat beter kan.",
     },
-  ],
+    {
+      id: "faq-12",
+      question: "Van wie is de code?",
+      answer: TBD,
+    },
+    {
+      id: "faq-13",
+      question: "Wat als het niet werkt zoals afgesproken?",
+      answer: TBD,
+    },
+  ] satisfies FaqItem[],
 } as const;
