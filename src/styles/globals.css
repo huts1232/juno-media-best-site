@@ -5039,239 +5039,6 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   }
 }
 
-/* BeforeAfter ------------------------------------------------------------- */
-
-.before-after {
-  padding-block: var(--space-10);
-}
-
-.before-after__intro {
-  margin-bottom: var(--space-6);
-}
-
-.before-after__heading {
-  max-width: 18ch;
-  font-family: var(--font-display);
-  /* Meeschalen: Nederlandse samenstellingen passen niet in 4,44rem op 375px. */
-  font-size: clamp(2.25rem, 7vw, var(--fs-h2));
-  overflow-wrap: break-word;
-  font-weight: 500;
-  line-height: var(--lh-tight);
-}
-
-.before-after__stage {
-  position: relative;
-  height: 70vh;
-  width: 100%;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  user-select: none;
-  touch-action: pan-y;
-}
-
-.before-after__pane {
-  position: absolute;
-  inset: 0;
-}
-
-.process-column {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  background: var(--color-bg-alt);
-}
-
-.process-column--agent {
-  background:
-    radial-gradient(circle at 82% 8%, #43b1d62e, transparent 24rem),
-    linear-gradient(160deg, #015c9226, transparent 60%),
-    var(--color-bg-alt);
-}
-
-.process-column--manual {
-  background: var(--color-bg);
-}
-
-/* De agentkolom is gespiegeld: bij een halfopen scheidingslijn staat links het
-   handmatige verhaal en rechts het geautomatiseerde, allebei leesbaar. */
-.process-column--agent {
-  text-align: right;
-}
-
-.process-column--agent .process-column__header {
-  align-items: flex-end;
-}
-
-.process-column__header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.process-column__label {
-  color: var(--color-ink-muted);
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-}
-
-.process-column__total {
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);
-  line-height: var(--lh-tight);
-}
-
-.process-column--agent .process-column__total {
-  color: var(--color-accent);
-}
-
-.process-column__note {
-  color: var(--color-ink-muted);
-  font-size: var(--fs-caption);
-}
-
-.process-column__steps {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.process-column__step {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding-block: var(--space-1);
-  border-top: 1px solid var(--color-line);
-  white-space: nowrap;
-}
-
-.process-column--agent .process-column__step {
-  flex-direction: row-reverse;
-}
-
-.process-column__step-index {
-  width: 2rem;
-  flex-shrink: 0;
-}
-
-/* Naam en tijd blijven bij elkaar staan in plaats van uit te rekken tot de
-   rand: anders valt de tijd bij een halfopen scheidingslijn buiten beeld. */
-.process-column__step-name {
-  flex: 0 1 15rem;
-}
-
-.process-column__step-index,
-.process-column__step-time {
-  color: var(--color-ink-muted);
-  font-size: var(--fs-caption);
-}
-
-.process-column--agent .process-column__step-time {
-  color: var(--color-accent);
-}
-
-.process-column__step-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.process-column__step-time {
-  flex-shrink: 0;
-}
-
-.process-column__header {
-  display: flex;
-  flex-direction: column;
-}
-
-.before-after__divider {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  width: 1px;
-  background: var(--color-accent);
-  pointer-events: none;
-}
-
-.before-after__handle {
-  position: absolute;
-  top: 50%;
-  display: grid;
-  width: 3rem;
-  height: 3rem;
-  translate: -50% -50%;
-  place-items: center;
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg);
-  color: var(--color-accent);
-  pointer-events: auto;
-}
-
-.before-after__handle svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-@media (max-width: 767px) {
-  /* Geen sleepbalk: de clip van de React-state wordt hier bewust genegeerd. */
-  .before-after__stage {
-    display: flex;
-    height: auto;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .before-after__pane {
-    position: static;
-    clip-path: none !important;
-  }
-
-  /* Gestapeld leest voor na: de agentkolom staat in de DOM eerst omdat hij de
-     onderste laag van de wipe is. */
-  .before-after__pane--manual {
-    order: -1;
-  }
-
-  .before-after__divider {
-    display: none;
-  }
-
-  .process-column {
-    border-radius: var(--radius-md);
-  }
-
-  .process-column--manual {
-    box-shadow: none;
-  }
-
-  .process-column__step {
-    justify-content: space-between;
-    white-space: normal;
-  }
-
-  .process-column__step-name {
-    flex: 1;
-  }
-
-  /* Gestapeld leest de spiegeling juist verwarrend. */
-  .process-column--agent,
-  .process-column--agent .process-column__header {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .process-column--agent .process-column__step {
-    flex-direction: row;
-  }
-}
-
 /* Gedeelde knop en formulierveld (digest, use cases) ---------------------- */
 
 .agent-button {
@@ -6004,5 +5771,179 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
 
   .client-logos__kicker {
     font-size: .78rem;
+  }
+}
+
+/* ── Speed compare (BeforeAfter) ───────────────────────────────────────────
+   Kop over de volle containerbreedte op één regel: de fontgrootte is de
+   containerbreedte gedeeld door de breedte van de kop in em. Gemeten 13,8em in
+   het font dat nu rendert; 14,1 laat ruimte voor een klassieke scrollbalk.
+   Opnieuw meten als de kop of het display-font wijzigt. Onder 992px mag hij
+   gebalanceerd afbreken. */
+.speed-compare {
+  --speed-heading-em: 14.1;
+  --speed-manual: var(--color-ink);
+  --speed-agent: var(--color-accent);
+  padding-block: var(--space-10);
+}
+
+.speed-compare__heading {
+  margin-bottom: var(--space-9);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, calc((min(100vw, var(--container-max)) - 2 * var(--gutter)) / var(--speed-heading-em)), 10rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.speed-compare__stage {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.speed-track__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.speed-track__label {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+
+.speed-track__clock {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, var(--fs-h3));
+  line-height: 1;
+}
+
+.speed-track--agent .speed-track__clock {
+  color: var(--speed-agent);
+}
+
+/* Rail: segment per stap, stip op het moment dat de stap klaar is. */
+.speed-track__rail {
+  position: relative;
+  height: 2px;
+  margin-bottom: 2.25rem;
+  background: var(--color-line);
+}
+
+.speed-track__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--speed-manual);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.speed-track--agent .speed-track__fill {
+  background: var(--speed-agent);
+}
+
+.speed-track__stop {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--stop) * 100%);
+  width: .75rem;
+  height: .75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-bg);
+  translate: -100% -50%;
+  transition:
+    background-color var(--dur-fast) var(--ease-out-quart),
+    border-color var(--dur-fast) var(--ease-out-quart);
+}
+
+.speed-track__stop[data-reached="true"] {
+  border-color: var(--speed-manual);
+  background: var(--speed-manual);
+}
+
+.speed-track--agent .speed-track__stop[data-reached="true"] {
+  border-color: var(--speed-agent);
+  background: var(--speed-agent);
+}
+
+.speed-track__time {
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: 1;
+  white-space: nowrap;
+  opacity: .35;
+  transition: opacity var(--dur-fast) var(--ease-out-quart);
+}
+
+.speed-track__stop[data-reached="true"] .speed-track__time {
+  opacity: 1;
+}
+
+.speed-compare__steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.speed-compare__step {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  font-size: var(--fs-body);
+  line-height: 1.25;
+}
+
+.speed-compare__step-index {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+}
+
+@media screen and (max-width: 991px) {
+  .speed-compare__heading {
+    max-width: 14ch;
+    font-size: clamp(2.25rem, 8vw, var(--fs-h2));
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .speed-compare__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-4);
+  }
+}
+
+/* Te smal voor tijden onder elke stip: de klok bovenaan draagt het getal. */
+@media screen and (max-width: 767px) {
+  .speed-compare {
+    padding-block: var(--space-8);
+  }
+
+  .speed-compare__heading {
+    margin-bottom: var(--space-7);
+  }
+
+  .speed-track__rail {
+    margin-bottom: 0;
+  }
+
+  .speed-track__time {
+    display: none;
+  }
+
+  .speed-compare__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

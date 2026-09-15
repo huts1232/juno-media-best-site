@@ -26,11 +26,11 @@ export function formatDuration(totalSeconds: number): string {
   return `${seconds}s`;
 }
 
-/** Cumulatieve tussenstanden: [20m, 1u 5m, ...]. */
-export function cumulativeSeconds(steps: readonly { seconds: number }[]): number[] {
+/** Cumulatieve tussenstanden: [1200, 3900, ...] -> 20m, 1u 5m, ... */
+export function cumulativeSeconds(steps: readonly number[]): number[] {
   let total = 0;
-  return steps.map((step) => {
-    total += step.seconds;
+  return steps.map((seconds) => {
+    total += seconds;
     return total;
   });
 }

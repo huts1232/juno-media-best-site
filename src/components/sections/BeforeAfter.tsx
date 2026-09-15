@@ -1,213 +1,167 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { type CSSProperties, useMemo, useRef } from "react";
 import { beforeAfter } from "@/content/agency";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cumulativeSeconds, formatDuration } from "@/lib/format";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { beforeAfterMotion } from "@/lib/motion-tokens";
+import { gsap } from "@/lib/gsap";
+import { speedTracksMotion } from "@/lib/motion-tokens";
 
-type Column = typeof beforeAfter.manual | typeof beforeAfter.agent;
+type Track = {
+  id: string;
+  label: string;
+  /** Tussenstand na elke stap, in seconden. */
+  totals: number[];
+  total: number;
+  /** Hoeveel sneller deze track over de scroll loopt dan de handmatige. */
+  lead: number;
+};
 
-const DESKTOP_QUERY = "(min-width: 768px)";
+type StopStyle = CSSProperties & { "--stop": number };
+
+/** Verstreken tijd op een punt in de track: `steps` is 0 tot 6, met fractie. */
+function elapsedAt(totals: readonly number[], steps: number) {
+  const done = Math.floor(steps);
+  if (done >= totals.length) return totals[totals.length - 1] ?? 0;
+  const before = done > 0 ? totals[done - 1] : 0;
+  return before + (totals[done] - before) * (steps - done);
+}
 
 /**
- * Twee proceskolommen achter een sleepbare scheidingslijn, geen afbeeldingen.
- * Onder 768px vervalt het slepen: de CSS zet de clip met !important uit en
- * stapelt de kolommen, zodat er maar één DOM nodig is en er niets afhangt van
- * een media query in JavaScript.
+ * Twee parallelle tracks door dezelfde zes stappen. Elk segment is een stap en
+ * elke stip het moment dat die stap klaar is. Eén scroll-scrub stuurt beide
+ * tracks; de agenttrack loopt zichtbaar voor en staat al stil als de
+ * handmatige nog onderweg is.
+ *
+ * De server rendert de eindstand, zodat zonder JavaScript en bij reduced motion
+ * alles direct klopt. De scrub schrijft rechtstreeks naar de DOM in plaats van
+ * via state: dat zijn tientallen updates per seconde.
  */
 export function BeforeAfter() {
-  const root = useRef<HTMLElement | null>(null);
-  const stage = useRef<HTMLDivElement | null>(null);
-  const [pos, setPos] = useState(100);
-  const dragging = useRef(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotion();
 
-  const isDraggable = () => window.matchMedia(DESKTOP_QUERY).matches;
-
-  const update = useCallback((clientX: number) => {
-    const element = stage.current;
-    if (!element) return;
-    const rect = element.getBoundingClientRect();
-    setPos(Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100)));
-  }, []);
-
-  useIsomorphicLayoutEffect(() => {
-    const element = root.current;
-    if (!element) return;
-
-    if (reducedMotion) {
-      setPos(50);
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      const proxy = { value: beforeAfterMotion.divider.from };
-      const slide = gsap.to(proxy, {
-        value: beforeAfterMotion.divider.to,
-        duration: beforeAfterMotion.divider.duration,
-        ease: beforeAfterMotion.divider.ease,
-        paused: true,
-        onUpdate: () => setPos(proxy.value),
-      });
-
-      const counters = gsap.utils.toArray<HTMLElement>("[data-total]").map((node) => {
-        const seconds = Number(node.dataset.total ?? "0");
-        const duration =
-          node.dataset.column === "manual"
-            ? beforeAfterMotion.count.manualDuration
-            : beforeAfterMotion.count.agentDuration;
-        const counter = { value: 0 };
-
-        node.textContent = formatDuration(0);
-
-        return gsap.to(counter, {
-          value: seconds,
-          duration,
-          ease: beforeAfterMotion.count.ease,
-          paused: true,
-          onUpdate: () => {
-            node.textContent = formatDuration(counter.value);
-          },
-          onComplete: () => {
-            node.textContent = formatDuration(seconds);
-          },
-        });
-      });
-
-      ScrollTrigger.create({
-        trigger: element,
-        start: beforeAfterMotion.triggerStart,
-        once: true,
-        onEnter: () => {
-          slide.play(0);
-          counters.forEach((counter) => counter.play(0));
-        },
-      });
-    }, element);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  const panes = useMemo(
-    () => ({
-      agent: <ProcessColumn column={beforeAfter.agent} />,
-      manual: <ProcessColumn column={beforeAfter.manual} />,
-    }),
+  const tracks = useMemo<Track[]>(
+    () =>
+      beforeAfter.tracks.map((track) => {
+        const totals = cumulativeSeconds(track.seconds);
+        return {
+          id: track.id,
+          label: track.label,
+          totals,
+          total: totals[totals.length - 1] ?? 0,
+          lead: track.id === "agent" ? speedTracksMotion.agentLead : 1,
+        };
+      }),
     [],
   );
+  const stepCount = beforeAfter.steps.length;
+
+  useIsomorphicLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || reducedMotion) return;
+
+    const rows = tracks.map((track) => {
+      const row = stage.querySelector<HTMLElement>(`[data-track="${track.id}"]`);
+      return {
+        track,
+        row,
+        fill: row?.querySelector<HTMLElement>("[data-track-fill]"),
+        clock: row?.querySelector<HTMLElement>("[data-track-clock]"),
+        stops: row ? Array.from(row.querySelectorAll<HTMLElement>("[data-track-stop]")) : [],
+      };
+    });
+
+    const render = (progress: number) => {
+      for (const { track, row, fill, clock, stops } of rows) {
+        const local = Math.min(1, progress * track.lead);
+        const steps = local * stepCount;
+
+        fill?.style.setProperty("transform", `scaleX(${local})`);
+        if (clock) clock.textContent = formatDuration(elapsedAt(track.totals, steps));
+        stops.forEach((stop, index) => {
+          stop.dataset.reached = steps >= index + 1 - 1e-6 ? "true" : "false";
+        });
+        row?.setAttribute("data-done", local >= 1 ? "true" : "false");
+      }
+    };
+
+    const ctx = gsap.context(() => {
+      const proxy = { progress: 0 };
+      render(0);
+
+      gsap.to(proxy, {
+        progress: 1,
+        ease: "none",
+        onUpdate: () => render(proxy.progress),
+        scrollTrigger: {
+          trigger: stage,
+          start: speedTracksMotion.trigger.start,
+          end: speedTracksMotion.trigger.end,
+          scrub: speedTracksMotion.trigger.scrub,
+          invalidateOnRefresh: true,
+        },
+      });
+    }, stage);
+
+    return () => {
+      ctx.revert();
+      render(1);
+    };
+  }, [reducedMotion, stepCount, tracks]);
 
   return (
     <section
-      ref={root}
-      className="before-after"
+      className="speed-compare"
       data-cta-zone="before-after"
-      aria-labelledby="before-after-title"
+      aria-labelledby="speed-compare-title"
     >
-      <div className="site-container before-after__intro">
-        <p className="eyebrow">{beforeAfter.eyebrow}</p>
-        <h2 id="before-after-title" className="before-after__heading">
+      <div className="site-container">
+        <h2 id="speed-compare-title" className="speed-compare__heading">
           {beforeAfter.heading}
         </h2>
-        <p className="lead">{beforeAfter.intro}</p>
-      </div>
 
-      <div className="site-container">
-        <div
-          ref={stage}
-          className="before-after__stage"
-          onPointerDown={(event) => {
-            if (!isDraggable()) return;
-            dragging.current = true;
-            update(event.clientX);
-          }}
-          onPointerMove={(event) => {
-            if (!dragging.current) return;
-            update(event.clientX);
-          }}
-          onPointerUp={() => {
-            dragging.current = false;
-          }}
-          onPointerLeave={() => {
-            dragging.current = false;
-          }}
-        >
-          <div className="before-after__pane">{panes.agent}</div>
-          <div
-            className="before-after__pane before-after__pane--manual"
-            style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-          >
-            {panes.manual}
-          </div>
+        <div ref={stageRef} className="speed-compare__stage">
+          {tracks.map((track) => (
+            <div key={track.id} className={`speed-track speed-track--${track.id}`} data-track={track.id} data-done="true">
+              <div className="speed-track__head">
+                <p className="speed-track__label">{track.label}</p>
+                <p className="speed-track__clock">
+                  <span className="sr-only">{formatDuration(track.total)}</span>
+                  <span className="tabular-nums" data-track-clock aria-hidden="true">
+                    {formatDuration(track.total)}
+                  </span>
+                </p>
+              </div>
 
-          <div className="before-after__divider" style={{ left: `${pos}%` }}>
-            <button
-              type="button"
-              className="before-after__handle"
-              role="slider"
-              aria-label={beforeAfter.dragLabel}
-              aria-orientation="horizontal"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(pos)}
-              aria-valuetext={`${Math.round(pos)}%`}
-              onKeyDown={(event) => {
-                if (event.key === "ArrowLeft") {
-                  event.preventDefault();
-                  setPos((value) => Math.max(0, value - beforeAfterMotion.keyboardStep));
-                }
-                if (event.key === "ArrowRight") {
-                  event.preventDefault();
-                  setPos((value) => Math.min(100, value + beforeAfterMotion.keyboardStep));
-                }
-              }}
-            >
-              <span className="sr-only">{beforeAfter.dragHint}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path
-                  d="M10 8 6 12l4 4M14 8l4 4-4 4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.8"
-                />
-              </svg>
-            </button>
-          </div>
+              <div className="speed-track__rail" aria-hidden="true">
+                <span className="speed-track__fill" data-track-fill />
+                {track.totals.map((seconds, index) => (
+                  <span
+                    key={beforeAfter.steps[index]}
+                    className="speed-track__stop"
+                    data-track-stop
+                    data-reached="true"
+                    style={{ "--stop": (index + 1) / stepCount } as StopStyle}
+                  >
+                    <span className="speed-track__time tabular-nums">{formatDuration(seconds)}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <ol className="speed-compare__steps" aria-label={beforeAfter.stepsLabel}>
+            {beforeAfter.steps.map((step, index) => (
+              <li key={step} className="speed-compare__step">
+                <span className="speed-compare__step-index tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
-  );
-}
-
-function ProcessColumn({ column }: { column: Column }) {
-  const totals = cumulativeSeconds(column.steps);
-
-  return (
-    <div className={`process-column process-column--${column.id}`}>
-      <header className="process-column__header">
-        <p className="process-column__label">{column.label}</p>
-        <p className="process-column__total">
-          <span data-total={column.totalSeconds} data-column={column.id} className="tabular-nums">
-            {column.total}
-          </span>
-        </p>
-        <p className="process-column__note">{column.note}</p>
-      </header>
-      <ol className="process-column__steps">
-        {column.steps.map((step, index) => (
-          <li key={step.name} className="process-column__step">
-            <span className="process-column__step-index">{String(index + 1).padStart(2, "0")}</span>
-            <span className="process-column__step-name">{step.name}</span>
-            <span className="process-column__step-time tabular-nums">
-              {formatDuration(totals[index] ?? 0)}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
   );
 }

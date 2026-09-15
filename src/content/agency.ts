@@ -55,43 +55,34 @@ export const certificationBar = {
  * STAP 3 — BeforeAfter
  * ------------------------------------------------------------------ */
 
+/**
+ * Twee tracks door dezelfde zes stappen. `seconds[i]` hoort bij `steps[i]`;
+ * totalen en tussenstanden rekent de component uit, zodat er geen tweede
+ * bron voor hetzelfde getal is.
+ */
 export const beforeAfter = {
-  eyebrow: "Voor en na",
   heading: "Hetzelfde proces, twee snelheden",
-  intro:
-    "Zes stappen van melding tot vastlegging. Sleep de lijn om het verschil te zien.",
-  dragLabel: "Vergelijking verschuiven",
-  dragHint: "Sleep of gebruik de pijltjestoetsen",
-  manual: {
-    id: "manual",
-    label: "Handmatig",
-    total: "4u 20m",
-    totalSeconds: 15_600,
-    note: "Zes keer wachten op een mens die tijd heeft.",
-    steps: [
-      { name: "Melding binnenlezen", seconds: 1_200 },
-      { name: "Gegevens opzoeken", seconds: 2_700 },
-      { name: "Beoordelen en indelen", seconds: 2_100 },
-      { name: "Actie uitzetten", seconds: 3_600 },
-      { name: "Terugkoppeling schrijven", seconds: 3_000 },
-      { name: "Vastleggen in systeem", seconds: 3_000 },
-    ],
-  },
-  agent: {
-    id: "agent",
-    label: "Met agent",
-    total: "3m 12s",
-    totalSeconds: 192,
-    note: "Dezelfde zes stappen, zonder wachtrij ertussen.",
-    steps: [
-      { name: "Melding binnenlezen", seconds: 8 },
-      { name: "Gegevens opzoeken", seconds: 22 },
-      { name: "Beoordelen en indelen", seconds: 15 },
-      { name: "Actie uitzetten", seconds: 45 },
-      { name: "Terugkoppeling schrijven", seconds: 62 },
-      { name: "Vastleggen in systeem", seconds: 40 },
-    ],
-  },
+  stepsLabel: "Stappen",
+  steps: [
+    "Melding binnenlezen",
+    "Gegevens opzoeken",
+    "Beoordelen en indelen",
+    "Actie uitzetten",
+    "Terugkoppeling schrijven",
+    "Vastleggen in systeem",
+  ],
+  tracks: [
+    {
+      id: "manual",
+      label: "Handmatig",
+      seconds: [1_200, 2_700, 2_100, 3_600, 3_000, 3_000],
+    },
+    {
+      id: "agent",
+      label: "Met agent",
+      seconds: [8, 22, 15, 45, 62, 40],
+    },
+  ],
 } as const;
 
 /* ------------------------------------------------------------------ *
@@ -198,7 +189,7 @@ export const stickyCta = {
   default: "Plan een call",
   sections: [
     { selector: "[data-cta-zone='hero']", label: "Plan een call" },
-    { selector: "[data-cta-zone='before-after']", label: "Wat levert dit jou op?" },
+    { selector: "[data-cta-zone='before-after']", label: "Bespreek jouw proces" },
     { selector: "[data-cta-zone='cases']", label: "Bespreek jouw case" },
   ],
   hideSelector: "[data-cta-zone='footer']",

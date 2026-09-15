@@ -353,6 +353,21 @@ export const navShrink = {
   shellWidth: "41.25rem",
 } as const;
 
+/**
+ * Twee tracks door hetzelfde proces. Eén scrub-timeline over de stage; de
+ * agenttrack loopt `agentLead` keer zo snel en is dus al rond een derde van de
+ * scroll klaar, terwijl de handmatige track pas aan het eind aankomt. De klokken
+ * tonen wel de echte tussenstanden.
+ */
+export const speedTracksMotion = {
+  trigger: {
+    start: "top 75%",
+    end: "bottom 45%",
+    scrub: 0.6,
+  },
+  agentLead: 3.2,
+} as const;
+
 export const stickyCtaMotion = {
   desktopQuery: "(min-width: 768px)",
   y: 60,
@@ -383,23 +398,6 @@ export const certificationBarMotion = {
   duration: 0.7,
   ease: "expo.out",
   stagger: 0.06,
-} as const;
-
-export const beforeAfterMotion = {
-  triggerStart: "top 75%",
-  /** Scheidingslijn schuift van 100% naar 50%, zodat slepen zich aandient. */
-  divider: {
-    from: 100,
-    to: 50,
-    duration: 1.2,
-    ease: "expo.out",
-  },
-  keyboardStep: 4,
-  count: {
-    manualDuration: 6,
-    agentDuration: 1,
-    ease: "power1.out",
-  },
 } as const;
 
 export const agentFlowMotion = {
