@@ -88,14 +88,19 @@ export const cases: readonly CaseItem[] = caseSource.map((item) => ({
   serviceNames: item.services.flatMap((slug) => getDienst(slug)?.name ?? []),
 }));
 
+/** Enige bron voor de naam "Cases": kop, anker, meta-title en terugknop. */
+export const CASES_NAME = "Cases";
+
+/** Homepagesectie. `id` is ook het anker: /#cases. */
 export const casesSection = {
-  eyebrow: "Cases",
-  heading: "Selected launches in motion",
+  id: "cases",
+  heading: CASES_NAME,
   linkLabel: "Bekijk case",
-  ariaLabel: "Selected case studies",
+  ariaLabel: CASES_NAME,
 } as const;
 
 export const casesPage = {
+  backLabel: `Alle ${CASES_NAME.toLowerCase()}`,
   listLabel: "Case-overzicht",
   ctaLabel: "Bekijk case",
   servicesLabel: "Diensten",

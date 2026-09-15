@@ -1,3 +1,5 @@
+import { CASES_NAME } from "@/content/cases";
+
 /** Merknaam. Enige bron voor het merksuffix in meta-titles en het Service-schema. */
 export const brandName = "Juno Media";
 
@@ -27,7 +29,7 @@ export const site = {
     home: "naar de homepage",
   },
   navigation: [
-    { label: "Cases", href: "/cases" },
+    { label: CASES_NAME, href: "/cases" },
     { label: "Diensten", href: "/diensten" },
     { label: "Blog", href: "/blog" },
     { label: "Over ons", href: "/over-ons" },
@@ -97,7 +99,7 @@ export const site = {
       },
     },
     cases: {
-      eyebrow: "Cases",
+      eyebrow: CASES_NAME,
       title: "Wat we bouwden",
       intro: "Per klant de opgave, wat we bouwden en wat het opleverde.",
       scrollLabel: "Scrol",
@@ -236,7 +238,7 @@ export const site = {
     copyright: "© 2026 Juno Media",
     columns: [
       {
-        title: "Cases",
+        title: CASES_NAME,
         links: [
           { label: "Lanceringen", href: "/cases" },
           { label: "Platformen", href: "/cases" },

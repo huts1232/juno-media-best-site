@@ -14,7 +14,7 @@ type StackStyle = CSSProperties & { "--case-count": number };
 
 type CaseAccordionProps = {
   content: {
-    eyebrow: string;
+    id: string;
     heading: string;
     linkLabel: string;
     ariaLabel: string;
@@ -118,13 +118,13 @@ export function CaseAccordion({ content, items }: CaseAccordionProps) {
 
   return (
     <section
+      id={content.id}
       className="case-accordion"
       data-cta-zone="cases"
       aria-labelledby="home-cases-title"
     >
       <div className="site-container">
         <div className="case-accordion__header">
-          <p className="eyebrow">{content.eyebrow}</p>
           <h2 id="home-cases-title" className="case-accordion__heading">
             {content.heading}
           </h2>

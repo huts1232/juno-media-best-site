@@ -5623,11 +5623,6 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   margin-bottom: var(--space-7);
 }
 
-.case-accordion__header .eyebrow {
-  order: 2;
-  margin: 0;
-}
-
 .case-accordion__heading {
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 7vw, var(--fs-h2));
