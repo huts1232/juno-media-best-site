@@ -22,10 +22,11 @@ export default function Home() {
       <Hero content={site.pages.home.hero} />
       <ClientLogos />
       <ServicesBento content={servicesBento} />
-      <CertificationBar />
+      <CaseAccordion content={casesSection} items={cases} />
       <BeforeAfter />
       <Stages />
-      <CaseAccordion content={casesSection} items={cases} />
+      <CertificationBar />
+      {/* Rendert niets zolang er geen verifieerbare quote is. */}
       <Testimonials content={{ ...testimonials, items: verifiableTestimonials(testimonials.items) }} />
       <Faq content={faq} />
       <CtaBanner content={site.pages.home.ctaBanner} />
