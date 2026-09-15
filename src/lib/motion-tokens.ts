@@ -290,15 +290,6 @@ export const webflowEaseMap = {
   outExpo: "expo.out",
 } as const;
 
-export const scrollStatementMotion = {
-  /** 0.44 is de laagste gedempte waarde die nog 3:1 contrast haalt voor grote
-   *  tekst (#0a0a0a op wit). Lager leest niet meer en faalt de audit. */
-  from: 0.44,
-  stagger: 0.5,
-  start: "top 75%",
-  end: "bottom 55%",
-} as const;
-
 export const statsCardsMotion = {
   desktopQuery: "(min-width: 768px)",
   mobileQuery: "(max-width: 767px)",

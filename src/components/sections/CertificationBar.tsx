@@ -9,7 +9,7 @@ import { gsap } from "@/lib/gsap";
 import { certificationBarMotion } from "@/lib/motion-tokens";
 
 /**
- * Smalle signaalbalk onder het statement: certificering links, partners rechts.
+ * Smalle signaalbalk onder de logostrip: certificering links, partners rechts.
  * Bewust geen sectiekop en maximaal 120px hoog, het is een signaal en geen
  * sectie. Bij reduced motion staat alles al in ruststand (CSS).
  */

@@ -62,9 +62,6 @@ export const site = {
           title: "Launches die blijven groeien",
         },
       },
-      statement: {
-        text: "We turn messy growth goals into focused digital systems that launch fast and keep compounding.",
-      },
       stats: {
         heading: "Studio stats",
         items: [

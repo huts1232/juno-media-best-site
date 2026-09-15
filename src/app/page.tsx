@@ -7,7 +7,6 @@ import { CtaBanner } from "@/components/sections/CtaBanner";
 import { DigestSignup } from "@/components/sections/DigestSignup";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
-import { ScrollStatement } from "@/components/sections/ScrollStatement";
 import { ServicesBento } from "@/components/sections/ServicesBento";
 import { Stages } from "@/components/sections/Stages";
 import { StatsCards } from "@/components/sections/StatsCards";
@@ -24,7 +23,6 @@ export default function Home() {
       <IntroOverlay />
       <Hero content={site.pages.home.hero} />
       <ClientLogos />
-      <ScrollStatement content={site.pages.home.statement} />
       <CertificationBar />
       <StatsCards content={site.pages.home.stats} />
       <BeforeAfter />
