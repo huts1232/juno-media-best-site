@@ -281,16 +281,6 @@ export const testimonialMotion = {
   triggerStart: "top 82%",
 } as const;
 
-export const awardsMotion = {
-  revealY: 36,
-  revealDuration: 0.8,
-  revealEase: "power2.out",
-  revealStagger: 0.08,
-  triggerStart: "top 85%",
-  hoverLift: -6,
-  hoverDuration: 0.4,
-} as const;
-
 export const ctaMotion = {
   triggerStart: "top 80%",
   surfaceDuration: 1.2,
@@ -434,12 +424,6 @@ export const beforeAfterMotion = {
   },
 } as const;
 
-export const stepMotion = {
-  initial: { x: 30, opacity: 0 },
-  animate: { x: 0, opacity: 1, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } },
-  exit: { x: -30, opacity: 0, transition: { duration: 0.35, ease: [0.65, 0, 0.35, 1] } },
-} as const;
-
 export const agentFlowMotion = {
   horizontalQuery: "(min-width: 768px)",
   triggerStart: "top 85%",
@@ -455,7 +439,3 @@ export const agentFlowMotion = {
   },
 } as const;
 
-export const animatedNumberMotion = {
-  duration: 0.5,
-  ease: "power2.out",
-} as const;

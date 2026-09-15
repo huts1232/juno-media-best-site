@@ -128,35 +128,6 @@ export const site = {
           { name: "Field & Flow" },
         ],
       },
-      news: {
-        eyebrow: "News",
-        heading: "Notes from the studio",
-        viewMore: { label: "Bekijk meer", href: "/blog" },
-        ariaLabel: "Latest articles",
-        items: [
-          {
-            title: "How launch teams can make product value easier to scan",
-            category: "Strategy",
-            date: "18 Aug 2026",
-            href: "/blog",
-            accent: "var(--brand-light)",
-          },
-          {
-            title: "A practical motion checklist for conversion-focused websites",
-            category: "Motion",
-            date: "04 Aug 2026",
-            href: "/blog",
-            accent: "#1f7fb8",
-          },
-          {
-            title: "What to decide before a homepage build enters production",
-            category: "Build",
-            date: "21 Jul 2026",
-            href: "/blog",
-            accent: "#ffffff",
-          },
-        ],
-      },
       ctaBanner: {
         statement: "Ready to launch a sharper digital system?",
         support: "Bring a product, campaign or repositioning brief and we will shape the next focused move.",

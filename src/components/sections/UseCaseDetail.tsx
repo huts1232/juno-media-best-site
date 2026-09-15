@@ -4,6 +4,7 @@ import { AgencyIcon } from "@/components/ui/AgencyIcon";
 import { FlowDiagram } from "@/components/ui/FlowDiagram";
 import { PageHero } from "@/components/sections/PageHero";
 import { cases } from "@/content/cases";
+import { site } from "@/content/site";
 import { getBranche, useCasesIndex, type UseCase } from "@/content/use-cases";
 
 type UseCaseDetailProps = {
@@ -15,9 +16,6 @@ export function UseCaseDetail({ item }: UseCaseDetailProps) {
   const related = item.relatedCases
     .map((slug) => cases.find((caseItem) => caseItem.slug === slug))
     .filter((caseItem) => caseItem !== undefined);
-
-  // Diep linken naar de configurator met branche en taak al ingevuld.
-  const configuratorHref = `/?b=${item.slug}&t=${item.configuratorTask}#configurator`;
 
   return (
     <main>
@@ -79,7 +77,7 @@ export function UseCaseDetail({ item }: UseCaseDetailProps) {
           </h2>
           <div className="use-case__flow-grid">
             {item.flows.map((flow) => (
-              <FlowDiagram key={flow.title} nodes={flow.steps} label={flow.title} caption="" />
+              <FlowDiagram key={flow.title} nodes={flow.steps} label={flow.title} />
             ))}
           </div>
         </div>
@@ -102,11 +100,11 @@ export function UseCaseDetail({ item }: UseCaseDetailProps) {
           <div className="use-case__cta">
             <AgencyIcon name={branche.icon} className="use-case__cta-icon" />
             <h2 id="use-case-next" className="use-case__heading">
-              {useCasesIndex.sections.configurator}
+              {useCasesIndex.sections.next}
             </h2>
             <p>{branche.result}</p>
-            <Link className="agent-button" href={configuratorHref}>
-              {useCasesIndex.sections.configuratorCta}
+            <Link className="agent-button" href={site.primaryCta.href}>
+              {site.primaryCta.label}
             </Link>
           </div>
 

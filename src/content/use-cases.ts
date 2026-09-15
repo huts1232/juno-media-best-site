@@ -1,8 +1,8 @@
 import { branches, type AgencyIcon, type BrancheSlug } from "./agency";
 
 /**
- * Inhoud van /use-cases en /use-cases/[branche]. Naam en icoon komen uit
- * agency.ts, zodat de kaart op de homepage en de detailpagina niet uit elkaar
+ * Inhoud van /use-cases en /use-cases/[branche]. Naam, icoon en resultaatzin
+ * komen uit agency.ts, zodat de indexkaart en de detailpagina niet uit elkaar
  * kunnen lopen.
  */
 export type UseCase = {
@@ -10,8 +10,6 @@ export type UseCase = {
   title: string;
   intro: string;
   metaDescription: string;
-  /** Taak-slug waarmee de configuratorlink wordt voorgevuld. */
-  configuratorTask: string;
   problems: readonly { title: string; body: string }[];
   solutions: readonly { title: string; body: string }[];
   numbers: readonly { value: string; label: string }[];
@@ -34,8 +32,7 @@ export const useCasesIndex = {
     flows: "Zo ziet dat eruit",
     faq: "Veelgestelde vragen",
     cases: "Werk uit dezelfde hoek",
-    configurator: "Reken het door voor jouw situatie",
-    configuratorCta: "Stel jouw agent samen",
+    next: "Bespreek het voor jouw situatie",
   },
 } as const;
 
@@ -47,7 +44,6 @@ export const useCases: readonly UseCase[] = [
       "Beheerders verliezen hun dag aan meldingen doorzetten, dossiers zoeken en huurders bijpraten. Een agent doet die drie dingen tegelijk, binnen een minuut.",
     metaDescription:
       "Onderhoudsmeldingen, huurderscommunicatie en documentverwerking automatiseren met AI-agents. Zie het proces, de cijfers en wat een traject kost.",
-    configuratorTask: "onderhoud",
     problems: [
       {
         title: "Meldingen komen overal binnen",
@@ -147,7 +143,6 @@ export const useCases: readonly UseCase[] = [
       "Klantvragen, retouren en productdata zijn drie keer hetzelfde werk in een andere jas. Een agent handelt ze af terwijl je slaapt.",
     metaDescription:
       "Klantvragen, retouren, productteksten en campagnes automatiseren met AI-agents voor webshops. Proces, cijfers en indicatie van de investering.",
-    configuratorTask: "klantvragen",
     problems: [
       {
         title: "Tachtig procent van de tickets is hetzelfde",
@@ -247,7 +242,6 @@ export const useCases: readonly UseCase[] = [
       "Administratie is het deel van de zorg dat niemand koos. Een agent maakt verslagen, triage en declaraties klaar, de zorgverlener houdt het oordeel.",
     metaDescription:
       "Verslaglegging, intake, planning en declaraties ondersteunen met AI-agents in de zorg. Proces, cijfers en randvoorwaarden.",
-    configuratorTask: "verslaglegging",
     problems: [
       {
         title: "Verslagen schuiven door naar de avond",
@@ -347,7 +341,6 @@ export const useCases: readonly UseCase[] = [
       "Offertes en werkbonnen zijn de flessenhals tussen buiten werken en geld verdienen. Een agent maakt ze klaar terwijl de bus nog onderweg is.",
     metaDescription:
       "Offertes, werkbonnen, serviceplanning en bestellingen automatiseren met AI-agents voor installatie- en technische bedrijven.",
-    configuratorTask: "offertes",
     problems: [
       {
         title: "Offertes wachten op de avond",
@@ -447,7 +440,6 @@ export const useCases: readonly UseCase[] = [
       "Dossiers lezen, rapportages vullen en voorstellen schrijven is werk dat voorbereid kan worden. Het oordeel blijft van jou.",
     metaDescription:
       "Dossiervoorbereiding, rapportages, offertetrajecten en inboxtriage automatiseren met AI-agents voor advies- en dienstverlening.",
-    configuratorTask: "dossiers",
     problems: [
       {
         title: "Adviseurs lezen wat een stagiair kon samenvatten",
@@ -547,7 +539,6 @@ export const useCases: readonly UseCase[] = [
       "Staat jouw branche er niet bij? De vraag is niet wat je doet, maar of het proces vaste stappen heeft en vaak terugkomt.",
     metaDescription:
       "Elk proces met vaste stappen en veel herhaling is een kandidaat voor een AI-agent. Zo bepaal je of het bij jou de moeite waard is.",
-    configuratorTask: "inbox",
     problems: [
       {
         title: "Het werk zit tussen de systemen",

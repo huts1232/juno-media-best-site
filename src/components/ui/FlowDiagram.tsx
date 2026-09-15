@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { configurator } from "@/content/agency";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
@@ -9,15 +8,11 @@ import { agentFlowMotion } from "@/lib/motion-tokens";
 
 type FlowDiagramProps = {
   nodes: readonly string[];
-  label?: string;
-  caption?: string;
+  label: string;
 };
 
-/**
- * Vijf stappen met verbindingslijnen die zich tekenen. Wordt gebruikt in de
- * configurator en op de use-casepagina's.
- */
-export function FlowDiagram({ nodes, label, caption }: FlowDiagramProps) {
+/** Vijf stappen met verbindingslijnen die zich tekenen, op de use-casepagina's. */
+export function FlowDiagram({ nodes, label }: FlowDiagramProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = useReducedMotion();
 
@@ -27,8 +22,6 @@ export function FlowDiagram({ nodes, label, caption }: FlowDiagramProps) {
 
     const ctx = gsap.context(() => {
       const horizontal = window.matchMedia(agentFlowMotion.horizontalQuery).matches;
-      // Eén trigger voor beide gebruiken: in de configurator staat het diagram
-      // al in beeld en vuurt hij direct, op een use-casepagina pas bij scrollen.
       const scrollTrigger = {
         trigger: root,
         start: agentFlowMotion.triggerStart,
@@ -62,7 +55,7 @@ export function FlowDiagram({ nodes, label, caption }: FlowDiagramProps) {
 
   return (
     <div ref={rootRef} className="flow-diagram">
-      <p className="flow-diagram__label">{label ?? configurator.flow.label}</p>
+      <p className="flow-diagram__label">{label}</p>
       <ol className="flow-diagram__list">
         {nodes.map((node, index) => (
           <li key={node} className="flow-diagram__item">
@@ -84,7 +77,6 @@ export function FlowDiagram({ nodes, label, caption }: FlowDiagramProps) {
           </li>
         ))}
       </ol>
-      {caption === "" ? null : <p className="flow-diagram__caption">{caption ?? configurator.flow.caption}</p>}
     </div>
   );
 }
