@@ -44,9 +44,12 @@ export const heroLoad = {
    * LCP-registratie uit, want de browser telt het element pas als het
    * onvervormd geschilderd is. De maskering komt van .hero-heading-word,
    * dat overflow: hidden heeft.
+   *
+   * 140: het masker loopt .3em onder de regel door (zie globals.css), dus bij
+   * 110 piepte de bovenkant van het woord er in de beginstand nog onderuit.
    */
   word: {
-    yPercent: 110,
+    yPercent: 140,
     duration: 0.72,
     ease: "expo.out",
     stagger: 0.04,

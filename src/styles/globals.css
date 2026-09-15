@@ -741,25 +741,30 @@ h1 {
    het videoframe is 48vw, dus tussen de kaarten blijft 56vw over en bij 6.2vw
    loopt regel 1 daar met ~40% overheen. Bij 4.2vw meet de langste regel ~50vw
    en past hij op elke breedte van 1280 tot 1920 in één regel binnen die kolom.
-   De max-width volgt dezelfde kolom, zodat een regel nooit alsnog afbreekt. */
+   De max-width volgt dezelfde kolom, zodat een regel nooit alsnog afbreekt.
+   Line-height 1.08: bij .95 vielen de i-puntjes en de staarten van g, j en p
+   buiten de regel en knipte het woordmasker ze af. */
 .heading-hero {
   z-index: 5;
   max-width: min(54vw, 66rem);
   margin: 0 auto;
+  padding-bottom: .12em;
+  overflow: visible;
   color: var(--color-ink-dark);
   font-size: clamp(2.5rem, 4.2vw, 5rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 1.08;
   letter-spacing: -0.035em;
   text-align: center;
   position: relative;
 }
 
 /* Elke regel is een eigen blok: regel 1 en 2 breken nooit in elkaar over, dus
-   de woordmaskering hoeft nergens een wrap-verschuiving op te vangen. */
+   de woordmaskering hoeft nergens een wrap-verschuiving op te vangen. Geen
+   overflow: hidden hier; het masker zit alleen op het woord. */
 .hero-heading-line {
   display: block;
-  overflow: hidden;
+  overflow: visible;
   color: var(--color-ink-dark);
 }
 
@@ -767,15 +772,22 @@ h1 {
   color: #43B1D6;
 }
 
+/* Het woordmasker van de reveal. Padding maakt het maskervak ruimer dan de
+   regel (puntjes boven, staarten onder, de haak van de j links) en de even
+   grote negatieve marge heft dat in de layout weer op. Zo blijven regelafstand
+   en woordafstand gelijk en valt er geen glyph meer buiten het masker. */
 .hero-heading-word {
   display: inline-block;
   overflow: hidden;
-  padding-bottom: .08em;
+  padding: .24em .1em .3em;
+  margin: -.24em -.1em -.3em;
   vertical-align: top;
 }
 
+/* .18em zichtbare woordafstand: .08em uit de marge hier plus de .1em padding
+   links die de negatieve marge van het vorige woord niet opheft. */
 .hero-heading-word + .hero-heading-word {
-  margin-left: .18em;
+  margin-left: .08em;
 }
 
 .hero-heading-word-inner {
