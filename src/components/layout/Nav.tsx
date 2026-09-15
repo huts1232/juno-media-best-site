@@ -206,7 +206,11 @@ export function Nav({ brand, links, cta, email, labels, socialLinks }: NavProps)
       return;
     }
 
-    const timeline = gsap.timeline({ defaults: { overwrite: true } });
+    // overwrite "auto" en niet true: true doodt bij het aanmaken elke eerdere
+    // tween op hetzelfde element, ook de set met display: flex hierboven in
+    // deze timeline. Dan bleef het overlay op display: none en opende het menu
+    // als een leeg vlak.
+    const timeline = gsap.timeline({ defaults: { overwrite: "auto" } });
 
     if (isMenuOpen) {
       timeline
