@@ -4,7 +4,6 @@ import { CaseAccordion } from "@/components/sections/CaseAccordion";
 import { CertificationBar } from "@/components/sections/CertificationBar";
 import { ClientLogos } from "@/components/sections/ClientLogos";
 import { CtaBanner } from "@/components/sections/CtaBanner";
-import { DigestSignup } from "@/components/sections/DigestSignup";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { ServicesBento } from "@/components/sections/ServicesBento";
@@ -31,7 +30,6 @@ export default function Home() {
       <CaseAccordion content={casesSection} items={cases} />
       <Testimonials content={{ ...testimonials, items: verifiableTestimonials(testimonials.items) }} />
       <Faq content={faq} />
-      <DigestSignup />
       <CtaBanner content={site.pages.home.ctaBanner} />
     </main>
   );

@@ -136,48 +136,6 @@ export const branches: readonly Branche[] = [
 ] as const;
 
 /* ------------------------------------------------------------------ *
- * STAP 7 — DigestSignup
- * ------------------------------------------------------------------ */
-
-export const digest = {
-  eyebrow: "Digest",
-  heading: "Elke twee weken een agent uit de praktijk",
-  body: "Een gebouwde flow, de cijfers erachter en wat we anders zouden doen. Geen nieuwsbrief met tips.",
-  label: "E-mailadres",
-  placeholder: "naam@bedrijf.nl",
-  cta: "Schrijf me in",
-  honeypotLabel: "Laat dit veld leeg",
-  states: {
-    idle: "",
-    loading: "Bezig met inschrijven...",
-    success: "Bijna klaar. Bevestig via de mail die je nu krijgt.",
-    duplicate: "Dit adres staat al op de lijst.",
-    rate: "Te veel pogingen vanaf dit adres. Probeer het over een uur nog eens.",
-    error: "Inschrijven lukte niet. Probeer het zo nog eens.",
-  },
-  errors: {
-    required: "Vul je e-mailadres in.",
-    invalid: "Dit lijkt geen geldig e-mailadres.",
-  },
-  footnote: "Eens per twee weken. Afmelden kan met een klik in elke mail.",
-  confirm: {
-    heading: {
-      loading: "Bezig met bevestigen...",
-      success: "Je staat op de lijst",
-      invalid: "Deze link werkt niet meer",
-      error: "Bevestigen lukte niet",
-    },
-    body: {
-      loading: "Een moment, we controleren je link.",
-      success: "De eerstvolgende digest komt vanzelf binnen.",
-      invalid: "De link is verlopen of al gebruikt. Schrijf je opnieuw in.",
-      error: "Er ging iets mis aan onze kant. Probeer de link zo nog eens.",
-    },
-    cta: "Terug naar de site",
-  },
-} as const;
-
-/* ------------------------------------------------------------------ *
  * STAP 8 — StickyCta
  * ------------------------------------------------------------------ */
 

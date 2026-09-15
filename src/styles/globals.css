@@ -4236,7 +4236,7 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   }
 }
 
-/* Gedeelde knop en formulierveld (digest, use cases) ---------------------- */
+/* Gedeelde knop (toepassingen, 404 en foutpagina) ------------------------- */
 
 .agent-button {
   align-self: flex-start;
@@ -4310,38 +4310,6 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   background: var(--color-bg);
   font-size: var(--fs-caption);
   text-align: center;
-}
-
-.agent-lead__input {
-  flex: 1 1 14rem;
-  padding: .9rem 1.2rem;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg);
-  color: var(--color-ink);
-  font-size: var(--fs-caption);
-  transition: border-color var(--dur-fast) var(--ease-out-quart);
-}
-
-.agent-lead__input:focus-visible {
-  border-color: var(--color-accent);
-}
-
-/* Honeypot: wel in de DOM en invulbaar voor bots, weg voor mensen. */
-.agent-lead__honeypot {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.agent-lead__status {
-  min-height: 1.4em;
-  margin-top: .5rem;
-  color: var(--color-accent);
-  font-size: var(--fs-caption);
 }
 
 @media (max-width: 767px) {
@@ -4643,63 +4611,6 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   .use-case__case,
   .use-case__case-arrow {
     transition: none;
-  }
-}
-
-/* DigestSignup ------------------------------------------------------------ */
-
-.digest {
-  padding-block: var(--space-9);
-}
-
-.digest__inner {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
-  align-items: center;
-  padding: var(--space-5);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 88% 18%, #43b1d61f, transparent 24rem),
-    var(--color-bg-alt);
-}
-
-.digest__heading {
-  max-width: 18ch;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, var(--fs-h3));
-  overflow-wrap: break-word;
-  font-weight: 500;
-  line-height: var(--lh-tight);
-}
-
-.digest__body {
-  margin-top: var(--space-2);
-  color: var(--color-ink-muted);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-normal);
-}
-
-.digest__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.digest__row .agent-button {
-  margin-top: 0;
-}
-
-.digest__footnote {
-  color: var(--color-ink-muted);
-  font-size: var(--fs-caption);
-}
-
-@media (max-width: 991px) {
-  .digest__inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
   }
 }
 
