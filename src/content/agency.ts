@@ -43,12 +43,10 @@ export const certificationBar = {
     icon: "certificate" as AgencyIcon,
   },
   badgesLabel: "Partners en tools",
+  /** Alleen door JUNO bevestigde partners en tools; zonder aantal. */
   badges: [
     { id: "anthropic", name: "Anthropic" },
-    { id: "supabase", name: "Supabase" },
-    { id: "vercel", name: "Vercel" },
     { id: "shopify", name: "Shopify" },
-    { id: "google-ads", name: "Google Ads" },
   ],
 } as const;
 

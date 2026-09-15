@@ -68,7 +68,7 @@ Verwijderd omdat er geen bron voor was: "5 AI-werknemers", "84% autonomie, +12% 
 | Visual | Klein partnerlogo |
 
 **Waarom dit overtuigt:** het beantwoordt de onuitgesproken vraag "is dit serieus?" zonder cijfer.
-**Onderbouwing nodig:** bevestiging van de partnerstatus en de voorwaarden voor het gebruik van het logo. De CertificationBar noemt ook "6× Anthropic Certified": `TBD`, eerst verifiëren voordat het op twee plekken staat.
+**Onderbouwing nodig:** bevestiging van de partnerstatus en de voorwaarden voor het gebruik van het logo. Het aantal "6×" is overal weggehaald; de CertificationBar toont alleen de door JUNO bevestigde partners en tools (Anthropic, Shopify).
 
 ## Volgorde van invoeren
 
