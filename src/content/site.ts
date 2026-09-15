@@ -1,5 +1,7 @@
 import { CASES_NAME } from "@/content/cases";
 import { clientLogos } from "@/content/clients";
+import { contact, emailHref, phoneHref } from "@/content/contact";
+import { isFilled } from "@/lib/tbd";
 
 /** Merknaam. Enige bron voor het merksuffix in meta-titles en het Service-schema. */
 export const brandName = "Juno Media";
@@ -7,6 +9,11 @@ export const brandName = "Juno Media";
 /** Meta-title met merksuffix: "AI-automatisering | Juno Media". */
 export function metaTitle(title: string) {
   return `${title} | ${brandName}`;
+}
+
+/** Een link alleen als er een href is; anders niets. */
+function optionalLink(label: string, href: string | null) {
+  return href ? [{ label, href }] : [];
 }
 
 export const site = {
@@ -35,14 +42,9 @@ export const site = {
     { label: "Blog", href: "/blog" },
     { label: "Over ons", href: "/over-ons" },
   ],
-  primaryCta: { label: "Plan een gesprek", href: "/contact" },
-  socialLinks: [
-    { label: "Dribbble", href: "https://dribbble.com/" },
-    { label: "Behance", href: "https://www.behance.net/" },
-    { label: "Instagram", href: "https://www.instagram.com/" },
-    { label: "X", href: "https://x.com/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  ],
+  /** "Plan een gesprek" opent de Calendly van JUNO; "Start een project" gaat naar /contact. */
+  primaryCta: { label: "Plan een gesprek", href: contact.calendly },
+  socialLinks: contact.socialLinks,
   pages: {
     home: {
       hero: {
@@ -59,7 +61,7 @@ export const site = {
         statement: "Klaar voor een scherper digitaal systeem?",
         support: "Kom met een product, campagne of herpositionering, dan bepalen we samen de volgende gerichte stap.",
         primary: { label: "Start een project", href: "/contact" },
-        secondary: { label: "Plan een gesprek", href: "/contact" },
+        secondary: { label: "Plan een gesprek", href: contact.calendly },
       },
     },
     cases: {
@@ -188,9 +190,10 @@ export const site = {
     ariaLabel: "Cookievoorkeuren",
   },
   footer: {
-    email: "hello@junomedia.example",
-    location: "Amsterdam",
-    copyright: "© 2026 Juno Media",
+    /** Null zolang het adres in content/contact.ts nog TBD is. */
+    email: isFilled(contact.email) ? contact.email : null,
+    copyright: `© 2026 ${contact.legalName}`,
+    kvk: `KvK ${contact.kvk}`,
     columns: [
       {
         title: CASES_NAME,
@@ -223,9 +226,11 @@ export const site = {
       },
       {
         title: "Contact",
+        // Mail en telefoon verschijnen pas als ze in content/contact.ts zijn ingevuld.
         links: [
-          { label: "E-mail", href: "mailto:hello@junomedia.example" },
-          { label: "Plan een gesprek", href: "/contact" },
+          ...optionalLink("E-mail", emailHref()),
+          ...optionalLink("Bellen", phoneHref()),
+          { label: "Plan een gesprek", href: contact.calendly },
         ],
       },
     ],

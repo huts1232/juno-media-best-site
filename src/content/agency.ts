@@ -1,3 +1,5 @@
+import { contact } from "@/content/contact";
+
 /**
  * Configuratiedata voor de AI-agency features. Componenten bevatten geen
  * hardcoded copy: alles wat een bezoeker leest staat hier.
@@ -137,7 +139,8 @@ export const branches: readonly Branche[] = [
  * ------------------------------------------------------------------ */
 
 export const stickyCta = {
-  href: "/contact",
+  /** Alle labels zijn een gesprek voorstellen, dus de Calendly van JUNO. */
+  href: contact.calendly,
   ariaLabel: "Contact opnemen",
   /** Wordt zichtbaar zodra de bezoeker voorbij deze hoogte is. */
   showAfterVh: 0.9,

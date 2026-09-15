@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import LogoMark from "@/components/brand/LogoMark";
+import type { SocialLink, SocialNetwork } from "@/content/contact";
 import { useMagnetic } from "@/hooks/useMagnetic";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
@@ -17,15 +18,11 @@ type FooterColumn = {
 };
 
 type FooterContent = {
-  location: string;
   copyright: string;
+  kvk: string;
   columns: readonly FooterColumn[];
 };
 
-type SocialLink = {
-  label: string;
-  href: string;
-};
 
 type FooterProps = {
   content: FooterContent;
@@ -111,17 +108,20 @@ export function Footer({ content, brandName, socialLabel, socialLinks }: FooterP
           })}
         </div>
 
-        <div className="site-footer__contact">
-          <nav className="site-footer__social" aria-label={socialLabel}>
-            {socialLinks.map((link) => (
-              <SocialIconLink key={`${link.label}-${link.href}`} link={link} />
-            ))}
-          </nav>
-        </div>
+        {/* Alleen accounts die bestaan (content/contact.ts); anders geen rij. */}
+        {socialLinks.length > 0 ? (
+          <div className="site-footer__contact">
+            <nav className="site-footer__social" aria-label={socialLabel}>
+              {socialLinks.map((link) => (
+                <SocialIconLink key={`${link.label}-${link.href}`} link={link} />
+              ))}
+            </nav>
+          </div>
+        ) : null}
 
         <div className="site-footer__bottom">
           <p>{content.copyright}</p>
-          <p>{content.location}</p>
+          <p>{content.kvk}</p>
         </div>
       </div>
     </footer>
@@ -161,29 +161,8 @@ function SocialIconLink({ link }: { link: SocialLink }) {
   );
 }
 
-function SocialIcon({ name }: { name: string }) {
-  const key = name.toLowerCase();
-
-  if (key.includes("dribbble")) {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-        <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" strokeWidth="1.7" />
-        <path d="M5.1 8.6c5.1 1.2 8.7 5.2 10.2 11.2" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
-        <path d="M18.8 8.1c-3.1 3.2-7.4 4.8-13 4.7" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
-      </svg>
-    );
-  }
-
-  if (key.includes("behance")) {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-        <path d="M4.5 7.2h5.2c2 0 3.3 1 3.3 2.7 0 1.1-.5 1.9-1.4 2.3 1.2.4 1.9 1.3 1.9 2.7 0 2-1.5 3.1-3.7 3.1H4.5Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.6" />
-        <path d="M4.6 12.1h5.1M16 9.4h4.1M15.2 13.2h5.4c-.1-1.8-1.1-3-2.7-3-1.8 0-2.9 1.4-2.9 3.3 0 2 1.1 3.4 3 3.4 1.2 0 2.1-.5 2.6-1.4" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" />
-      </svg>
-    );
-  }
-
-  if (key.includes("instagram")) {
+function SocialIcon({ name }: { name: SocialNetwork }) {
+  if (name === "Instagram") {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
         <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="currentColor" strokeWidth="1.7" />
@@ -193,28 +172,11 @@ function SocialIcon({ name }: { name: string }) {
     );
   }
 
-  if (key === "x") {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.9" />
-      </svg>
-    );
-  }
-
-  if (key.includes("linkedin")) {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-        <rect x="5" y="10" width="3" height="8" rx=".7" fill="currentColor" />
-        <circle cx="6.5" cy="6.9" r="1.6" fill="currentColor" />
-        <path d="M12 10v8M12 13.7c.8-2.4 5-2.7 5 1.1V18" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
-      </svg>
-    );
-  }
-
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-      <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M8.5 12h7M12 8.5v7" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+      <rect x="5" y="10" width="3" height="8" rx=".7" fill="currentColor" />
+      <circle cx="6.5" cy="6.9" r="1.6" fill="currentColor" />
+      <path d="M12 10v8M12 13.7c.8-2.4 5-2.7 5 1.1V18" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
     </svg>
   );
 }

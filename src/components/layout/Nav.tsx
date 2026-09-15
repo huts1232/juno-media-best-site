@@ -24,7 +24,8 @@ type NavProps = {
   brand: NavBrand;
   links: readonly NavLink[];
   cta: NavLink;
-  email: string;
+  /** Null zolang het adres niet is ingevuld: dan geen maillink. */
+  email: string | null;
   labels: {
     primary: string;
     openMenu: string;
@@ -416,36 +417,40 @@ export function Nav({ brand, links, cta, email, labels, socialLinks }: NavProps)
             })}
           </div>
           <div className="flex flex-col gap-6">
-            <a
-              data-mobile-extra
-              href={`mailto:${email}`}
-              className="text-[1rem] leading-none text-copy-muted"
-              onClick={closeMenu}
-            >
-              {email}
-            </a>
+            {email ? (
+              <a
+                data-mobile-extra
+                href={`mailto:${email}`}
+                className="text-[1rem] leading-none text-copy-muted"
+                onClick={closeMenu}
+              >
+                {email}
+              </a>
+            ) : null}
             <div data-mobile-extra className="flex items-center justify-between gap-3">
-              <div aria-label={labels.social} className="flex items-center gap-3">
-                {socialLinks.map((link, index) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    aria-label={link.label}
-                    className="grid size-10 place-items-center rounded-full border border-hairline text-copy"
-                    onClick={closeMenu}
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4">
-                      <circle cx="10" cy="10" r={String(4 + (index % 2))} fill="none" stroke="currentColor" />
-                      <path
-                        d={index % 2 === 0 ? "M5 12c2-5 6-5 10 0" : "M5 8c2 5 6 5 10 0"}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </a>
-                ))}
-              </div>
+              {socialLinks.length > 0 ? (
+                <div aria-label={labels.social} className="flex items-center gap-3">
+                  {socialLinks.map((link, index) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      aria-label={link.label}
+                      className="grid size-10 place-items-center rounded-full border border-hairline text-copy"
+                      onClick={closeMenu}
+                    >
+                      <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4">
+                        <circle cx="10" cy="10" r={String(4 + (index % 2))} fill="none" stroke="currentColor" />
+                        <path
+                          d={index % 2 === 0 ? "M5 12c2-5 6-5 10 0" : "M5 8c2 5 6 5 10 0"}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </a>
+                  ))}
+                </div>
+              ) : null}
               <Button
                 href={cta.href}
                 className="site-nav-cta h-12 rounded-[.5rem] bg-brand px-5 text-[.97222rem] leading-none"
