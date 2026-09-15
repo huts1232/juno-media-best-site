@@ -1,4 +1,5 @@
 import { CASES_NAME } from "@/content/cases";
+import { clientLogos } from "@/content/clients";
 
 /** Merknaam. Enige bron voor het merksuffix in meta-titles en het Service-schema. */
 export const brandName = "Juno Media";
@@ -133,10 +134,11 @@ export const site = {
           },
         ],
       },
+      /** Zelfde lijst als de logostrip: alleen klanten waarvoor we echt gebouwd hebben. */
       clients: {
         eyebrow: "Klanten",
-        heading: "Klanten",
-        items: ["Northline", "Forma Lab", "Atlas Grid", "Signal One", "Nova Works", "Brightpath"],
+        heading: clientLogos.heroCardLabel,
+        items: clientLogos.items.map((client) => client.name),
       },
     },
     contact: {
