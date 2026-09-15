@@ -195,15 +195,6 @@ export const serviceMotion = {
   },
 } as const;
 
-export const marqueeMotion = {
-  baseDuration: "30s",
-  downDuration: "21.428s",
-  upDuration: "50s",
-  resetDelay: 220,
-  triggerStart: "top bottom",
-  triggerEnd: "bottom top",
-} as const;
-
 export const pageHeroMotion = {
   /** Sub-regel onder de H1; de woordreveal zelf komt uit splitTextReveal. */
   intro: {

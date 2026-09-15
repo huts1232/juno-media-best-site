@@ -6,7 +6,7 @@ import { ScrollStatement } from "@/components/sections/ScrollStatement";
 import { StatsCards } from "@/components/sections/StatsCards";
 import { Stages } from "@/components/sections/Stages";
 import { ServicesBento } from "@/components/sections/ServicesBento";
-import { LogoMarquee } from "@/components/sections/LogoMarquee";
+import { ClientLogos } from "@/components/sections/ClientLogos";
 import { CasesGrid } from "@/components/sections/CasesGrid";
 import { cases, casesSection } from "@/content/cases";
 import { servicesBento } from "@/content/services";
@@ -23,13 +23,13 @@ export default function Home() {
     <main>
       <IntroOverlay />
       <Hero content={site.pages.home.hero} />
+      <ClientLogos />
       <ScrollStatement content={site.pages.home.statement} />
       <CertificationBar />
       <StatsCards content={site.pages.home.stats} />
       <BeforeAfter />
       <Stages content={site.pages.home.stages} />
       <ServicesBento content={servicesBento} />
-      <LogoMarquee content={site.pages.home.logoMarquee} />
       <CasesGrid content={casesSection} items={cases} />
       <Testimonials content={testimonials} />
       <Faq content={faq} />

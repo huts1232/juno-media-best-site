@@ -1730,89 +1730,6 @@ h1 {
   object-fit: cover;
 }
 
-.logo-marquee-section {
-  --marquee-duration: 30s;
-  position: relative;
-  padding-block: var(--space-8);
-  background: var(--color-bg);
-  border-block: 1px solid var(--color-line);
-  overflow: hidden;
-}
-
-.logo-marquee-viewport {
-  width: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
-}
-
-.logo-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: logo-marquee-loop var(--marquee-duration) linear infinite;
-  will-change: transform;
-}
-
-.logo-marquee-viewport:hover .logo-marquee-track {
-  animation-play-state: paused;
-}
-
-.logo-marquee-set {
-  display: flex;
-  flex: 0 0 auto;
-  gap: var(--space-4);
-  padding-inline: calc(var(--space-4) / 2);
-}
-
-.logo-marquee-item {
-  flex: 0 0 auto;
-  width: 14rem;
-  height: 5.2rem;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding-inline: var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: 8px;
-  background: #ffffff08;
-  color: var(--color-ink);
-  white-space: nowrap;
-}
-
-.logo-marquee-item__mark {
-  flex: 0 0 auto;
-  width: 2.3rem;
-  height: 2.3rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-accent);
-}
-
-.logo-marquee-item__mark svg {
-  width: 100%;
-  height: 100%;
-}
-
-.logo-marquee-item:nth-child(2n) .logo-marquee-item__mark {
-  color: var(--color-accent-soft);
-}
-
-.logo-marquee-item__name {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--color-ink);
-  font-size: var(--fs-body-lg);
-  line-height: var(--lh-tight);
-  letter-spacing: 0;
-  text-overflow: ellipsis;
-}
-
-.logo-marquee-section[data-reduced-motion="true"] .logo-marquee-track {
-  animation: none;
-  transform: none;
-}
-
 .cases-section {
   position: relative;
   padding-block: var(--space-12);
@@ -2774,16 +2691,6 @@ h1 {
   color: var(--color-ink);
 }
 
-@keyframes logo-marquee-loop {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 .split-text {
   position: relative;
   display: inline-block;
@@ -3091,24 +2998,6 @@ h1 {
     bottom: var(--space-4);
     width: 32%;
     min-width: 7.5rem;
-  }
-
-  .logo-marquee-section {
-    padding-block: var(--space-6);
-  }
-
-  .logo-marquee-set {
-    gap: var(--space-3);
-  }
-
-  .logo-marquee-item {
-    width: 12rem;
-    height: 4.75rem;
-    padding-inline: var(--space-3);
-  }
-
-  .logo-marquee-item__name {
-    font-size: var(--fs-body);
   }
 
   .cases-header {
@@ -3564,21 +3453,6 @@ h1 {
 
   .service-panel__video {
     width: 38%;
-  }
-
-  .logo-marquee-section {
-    padding-block: var(--space-5);
-  }
-
-  .logo-marquee-item {
-    width: 10.5rem;
-    height: 4.25rem;
-    gap: var(--space-2);
-  }
-
-  .logo-marquee-item__mark {
-    width: 1.9rem;
-    height: 1.9rem;
   }
 
   .cases-section {
@@ -6161,5 +6035,123 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
 @media (prefers-reduced-motion: reduce) {
   .landing-faq .faq-row[open] .faq-answer {
     animation: none;
+  }
+}
+
+/* ── ClientLogos ───────────────────────────────────────────────────────────
+   Logostrip direct onder de hero. Grijs en gedempt in rust, per logo kleur
+   bij hover. Standaard een stilstaande, gecentreerde rij; data-marquee="true"
+   (vanaf vier logo's) zet de loop aan, die pauzeert zodra de muis erop staat. */
+.client-logos {
+  padding-block: var(--space-7) var(--space-8);
+  overflow: hidden;
+}
+
+.client-logos__kicker {
+  margin-bottom: var(--space-5);
+  color: var(--color-ink-muted);
+  font-size: var(--fs-eyebrow);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-wide);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.client-logos__track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.client-logos__viewport[data-marquee="true"] {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.client-logos__viewport[data-marquee="true"] .client-logos__track {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  animation: client-logos-loop var(--client-logos-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.client-logos__viewport[data-marquee="true"]:hover .client-logos__track,
+.client-logos__viewport[data-marquee="true"]:focus-within .client-logos__track {
+  animation-play-state: paused;
+}
+
+.client-logos__item {
+  flex: none;
+  padding-inline: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+
+.client-logos__mark {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  opacity: .5;
+  filter: grayscale(1);
+  transition:
+    opacity var(--dur-fast) var(--ease-out-quart),
+    filter var(--dur-fast) var(--ease-out-quart);
+}
+
+.client-logos__mark:hover,
+.client-logos__mark:focus-visible {
+  opacity: 1;
+  filter: grayscale(0);
+}
+
+.client-logos__image {
+  width: auto;
+  height: 2rem;
+}
+
+/* Tekst in plaats van het logo zolang het bestand ontbreekt. */
+.client-logos__wordmark {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+@keyframes client-logos-loop {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-logos__viewport[data-marquee="true"] {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .client-logos__viewport[data-marquee="true"] .client-logos__track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+
+  .client-logos__item[data-clone] {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .client-logos {
+    padding-block: var(--space-6);
+  }
+
+  .client-logos__kicker {
+    font-size: .78rem;
   }
 }

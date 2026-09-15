@@ -115,19 +115,6 @@ export const site = {
           },
         ],
       },
-      logoMarquee: {
-        ariaLabel: "Selected client placeholders",
-        items: [
-          { name: "Northline" },
-          { name: "Forma Lab" },
-          { name: "Atlas Grid" },
-          { name: "Signal One" },
-          { name: "Nova Works" },
-          { name: "Brightpath" },
-          { name: "Coredesk" },
-          { name: "Field & Flow" },
-        ],
-      },
       ctaBanner: {
         statement: "Ready to launch a sharper digital system?",
         support: "Bring a product, campaign or repositioning brief and we will shape the next focused move.",
