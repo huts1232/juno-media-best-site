@@ -1,26 +1,25 @@
-"use client";
-
 import Link from "next/link";
-import { LazyMotion } from "framer-motion";
-import * as m from "framer-motion/m";
-
-const loadFramerFeatures = () => import("@/lib/framer-features").then((mod) => mod.default);
-
-type CaseDetailItem = {
-  slug: string;
-  client: string;
-  title: string;
-  summary: string;
-  description: string;
-  palette: readonly string[];
-};
+import type { CaseItem, casesPage } from "@/content/cases";
+import { isFilled } from "@/lib/tbd";
 
 type CaseDetailProps = {
-  item: CaseDetailItem;
+  item: CaseItem;
+  copy: typeof casesPage;
   backLabel: string;
 };
 
-export function CaseDetail({ item, backLabel }: CaseDetailProps) {
+/**
+ * Detailpagina van een case. Rendert alleen wat is ingevuld: een veld dat nog
+ * TBD is laat geen lege kop of streepje achter.
+ */
+export function CaseDetail({ item, copy, backLabel }: CaseDetailProps) {
+  const metrics = item.metrics.filter((metric) => isFilled(metric.value) && isFilled(metric.label));
+  const eyebrow = [item.client, isFilled(item.sector) ? item.sector : null].filter(Boolean).join(" · ");
+  const sections = [
+    { label: copy.challengeLabel, text: item.challenge },
+    { label: copy.approachLabel, text: item.approach },
+  ].filter((section) => isFilled(section.text));
+
   return (
     <main>
       <section className="case-detail-section">
@@ -29,42 +28,41 @@ export function CaseDetail({ item, backLabel }: CaseDetailProps) {
             {backLabel}
           </Link>
           <div className="case-detail-copy">
-            <p className="eyebrow">{item.client}</p>
-            <h1>{item.title}</h1>
-            <p className="lead">{item.summary}</p>
-            <p className="case-detail-description">{item.description}</p>
+            <p className="eyebrow">{eyebrow}</p>
+            <h1>{isFilled(item.title) ? item.title : item.client}</h1>
+            {isFilled(item.result) ? <p className="lead">{item.result}</p> : null}
+            {isFilled(item.body) ? <p className="case-detail-description">{item.body}</p> : null}
+
+            {sections.map((section) => (
+              <div key={section.label} className="case-detail-block">
+                <h2 className="eyebrow">{section.label}</h2>
+                <p className="case-detail-description">{section.text}</p>
+              </div>
+            ))}
+
+            {metrics.length > 0 ? (
+              <div className="case-detail-block">
+                <h2 className="eyebrow">{copy.resultLabel}</h2>
+                <dl className="case-detail-metrics">
+                  {metrics.map((metric) => (
+                    <div key={metric.label}>
+                      <dt>{metric.label}</dt>
+                      <dd className="tabular-nums">{metric.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
           </div>
-          <LazyMotion features={loadFramerFeatures} strict>
-            <m.div layoutId={`case-thumbnail-${item.slug}`} className="case-detail-thumb">
-              <CaseDetailVisual item={item} />
-            </m.div>
-          </LazyMotion>
+
+          {isFilled(item.media.poster) ? (
+            <div className="case-detail-thumb">
+              {/* eslint-disable-next-line @next/next/no-img-element -- lokale poster, geen optimalisatie nodig */}
+              <img src={item.media.poster} alt={isFilled(item.media.alt) ? item.media.alt : ""} />
+            </div>
+          ) : null}
         </div>
       </section>
     </main>
-  );
-}
-
-function CaseDetailVisual({ item }: { item: CaseDetailItem }) {
-  const [primary, secondary, tertiary] = item.palette;
-
-  return (
-    <svg viewBox="0 0 1200 900" role="img" aria-label={item.title} focusable="false">
-      <rect width="1200" height="900" fill="#101010" />
-      <circle cx="876" cy="210" r="244" fill={primary} opacity=".22" />
-      <circle cx="286" cy="690" r="210" fill={secondary} opacity=".18" />
-      <rect x="128" y="112" width="944" height="676" rx="8" fill="#080808" stroke="#ffffff1f" strokeWidth="2" />
-      <rect x="190" y="180" width="388" height="54" rx="27" fill={tertiary} opacity=".82" />
-      <rect x="190" y="302" width="820" height="80" rx="40" fill="#ffffff" opacity=".14" />
-      <rect x="190" y="432" width="520" height="48" rx="24" fill="#ffffff" opacity=".24" />
-      <rect x="190" y="520" width="666" height="48" rx="24" fill="#ffffff" opacity=".16" />
-      <path
-        d="M226 680C360 496 516 492 626 602C722 698 850 646 982 456"
-        fill="none"
-        stroke={primary}
-        strokeLinecap="round"
-        strokeWidth="30"
-      />
-    </svg>
   );
 }

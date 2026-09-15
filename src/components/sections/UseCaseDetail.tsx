@@ -6,6 +6,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { cases } from "@/content/cases";
 import { site } from "@/content/site";
 import { getBranche, useCasesIndex, type UseCase } from "@/content/use-cases";
+import { isFilled } from "@/lib/tbd";
 
 type UseCaseDetailProps = {
   item: UseCase;
@@ -108,22 +109,26 @@ export function UseCaseDetail({ item }: UseCaseDetailProps) {
             </Link>
           </div>
 
-          <div className="use-case__cases">
-            <h2 className="use-case__heading">{useCasesIndex.sections.cases}</h2>
-            <ul className="use-case__case-list">
-              {related.map((caseItem) => (
-                <li key={caseItem.slug}>
-                  <Link className="use-case__case" href={`/cases/${caseItem.slug}`}>
-                    <span className="use-case__case-client">{caseItem.client}</span>
-                    <span className="use-case__case-result">{caseItem.result}</span>
-                    <span className="use-case__case-arrow" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {related.length > 0 ? (
+            <div className="use-case__cases">
+              <h2 className="use-case__heading">{useCasesIndex.sections.cases}</h2>
+              <ul className="use-case__case-list">
+                {related.map((caseItem) => (
+                  <li key={caseItem.slug}>
+                    <Link className="use-case__case" href={`/cases/${caseItem.slug}`}>
+                      <span className="use-case__case-client">{caseItem.client}</span>
+                      {isFilled(caseItem.result) ? (
+                        <span className="use-case__case-result">{caseItem.result}</span>
+                      ) : null}
+                      <span className="use-case__case-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </section>
     </main>

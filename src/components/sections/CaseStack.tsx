@@ -6,6 +6,7 @@ import { type CaseItem, type casesPage } from "@/content/cases";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
+import { isFilled } from "@/lib/tbd";
 import { caseStackMotion } from "@/lib/motion-tokens";
 
 type CaseStackProps = {
@@ -100,6 +101,8 @@ export function CaseStack({ items, copy }: CaseStackProps) {
     };
   }, [items, reducedMotion]);
 
+  if (items.length === 0) return null;
+
   return (
     <div ref={rootRef} className="case-stack">
       {items.map((item, index) => (
@@ -123,27 +126,36 @@ function CaseCard({ item, index, copy }: CaseCardProps) {
       // Oplopend, zodat de volgende kaart altijd bovenop de vorige komt.
       style={{ zIndex: index + 1 }}
     >
-      <div data-case-panel className="case-stack__inner">
-        <div className="case-stack__media">
-          {/* eslint-disable-next-line @next/next/no-img-element -- stap 3 vervangt
-              dit door de lazy video met poster. */}
-          <img src={item.media.poster} alt={item.media.alt} className="case-stack__poster" />
-        </div>
+      <div data-case-panel className="case-stack__inner" data-media={isFilled(item.media.poster) ? "true" : "false"}>
+        {isFilled(item.media.poster) ? (
+          <div className="case-stack__media">
+            {/* eslint-disable-next-line @next/next/no-img-element -- lokale poster, geen optimalisatie nodig */}
+            <img src={item.media.poster} alt={isFilled(item.media.alt) ? item.media.alt : ""} className="case-stack__poster" />
+          </div>
+        ) : null}
 
         <div className="case-stack__body">
           <p className="case-stack__client">{item.client}</p>
           <h2 className="case-stack__result">
-            <CaseResult result={item.result} accent={item.resultAccent} />
+            {isFilled(item.result) ? (
+              <CaseResult result={item.result} accent={item.resultAccent} />
+            ) : isFilled(item.title) ? (
+              item.title
+            ) : (
+              item.client
+            )}
           </h2>
-          <p className="case-stack__text">{item.body}</p>
+          {isFilled(item.body) ? <p className="case-stack__text">{item.body}</p> : null}
 
-          <ul className="case-stack__pills" aria-label={copy.servicesLabel}>
-            {item.services.map((service) => (
-              <li key={service} className="case-stack__pill">
-                {service}
-              </li>
-            ))}
-          </ul>
+          {item.serviceNames.length > 0 ? (
+            <ul className="case-stack__pills" aria-label={copy.servicesLabel}>
+              {item.serviceNames.map((service) => (
+                <li key={service} className="case-stack__pill">
+                  {service}
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
           <Link href={`/cases/${item.slug}`} className="case-stack__cta">
             <span>{copy.ctaLabel}</span>
@@ -166,7 +178,7 @@ function CaseCard({ item, index, copy }: CaseCardProps) {
 
 /** Zet het cijfergedeelte van de resultaatzin in de accentkleur. */
 function CaseResult({ result, accent }: { result: string; accent: string }) {
-  const start = result.indexOf(accent);
+  const start = isFilled(accent) ? result.indexOf(accent) : -1;
   if (start === -1) return <>{result}</>;
 
   return (

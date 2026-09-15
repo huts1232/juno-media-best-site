@@ -1469,151 +1469,6 @@ h1 {
   object-fit: cover;
 }
 
-.cases-section {
-  position: relative;
-  padding-block: var(--space-12);
-  background: var(--color-bg);
-  overflow: hidden;
-}
-
-.cases-header {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--gutter);
-  margin-bottom: var(--space-8);
-}
-
-.cases-header .eyebrow {
-  grid-column: 1 / span 3;
-}
-
-.cases-heading {
-  grid-column: 4 / span 7;
-  max-width: 12ch;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-h2);
-  font-weight: 500;
-  line-height: var(--lh-tight);
-  letter-spacing: 0;
-}
-
-.cases-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--space-5);
-  row-gap: var(--space-8);
-}
-
-.case-card {
-  min-width: 0;
-}
-
-.case-card:nth-child(even) {
-  margin-top: var(--space-10);
-}
-
-.case-card__link {
-  display: block;
-  color: var(--color-ink);
-}
-
-.case-card__thumb {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border: 1px solid #262626;
-  border-radius: 8px;
-  background: var(--color-bg-alt);
-  overflow: hidden;
-  transform: translateZ(0);
-}
-
-.case-card__image {
-  width: 100%;
-  height: 100%;
-  transform: scale(1);
-  transition: transform .8s var(--ease-out-expo);
-}
-
-.case-card__link:hover .case-card__image {
-  transform: scale(1.06);
-}
-
-.case-card__overlay {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  min-height: 42%;
-  align-items: flex-end;
-  padding: var(--space-5);
-  background: linear-gradient(180deg, #08080800, #080808f2);
-  color: var(--color-ink);
-  font-size: clamp(1.8rem, 3.2vw, 3.25rem);
-  line-height: var(--lh-tight);
-  letter-spacing: 0;
-  transform: translateY(100%);
-  transition: transform .5s var(--ease-out-expo);
-}
-
-.case-card__link:hover .case-card__overlay {
-  transform: translateY(0);
-}
-
-.case-card__meta {
-  padding-top: var(--space-4);
-}
-
-.case-card__client-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.case-card__logo {
-  flex: 0 0 auto;
-  width: 2.5rem;
-  height: 2.5rem;
-}
-
-.case-card__client {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-h4);
-  font-weight: 500;
-  line-height: var(--lh-tight);
-  letter-spacing: 0;
-}
-
-.case-card__summary {
-  max-width: 31rem;
-  margin-top: var(--space-3);
-  color: var(--color-ink-muted);
-  font-size: var(--fs-body);
-  line-height: var(--lh-normal);
-}
-
-.case-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  margin-top: var(--space-4);
-  color: var(--color-ink);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-tight);
-}
-
-.case-card__cta svg {
-  width: .9rem;
-  height: .9rem;
-  transition: transform .3s var(--ease-out-expo);
-}
-
-.case-card__link:hover .case-card__cta svg {
-  transform: rotate(45deg);
-}
-
 .case-detail-section {
   min-height: 100svh;
   padding-block: calc(var(--space-12) + var(--space-5)) var(--space-12);
@@ -1663,9 +1518,36 @@ h1 {
   overflow: hidden;
 }
 
-.case-detail-thumb svg {
+.case-detail-thumb img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+}
+
+.case-detail-block {
+  margin-top: var(--space-7);
+}
+
+.case-detail-block .case-detail-description {
+  margin-top: 0;
+}
+
+.case-detail-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.case-detail-metrics dt {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+}
+
+.case-detail-metrics dd {
+  margin: .4rem 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
 }
 
 .testimonials-section {
@@ -2679,34 +2561,6 @@ h1 {
     min-width: 7.5rem;
   }
 
-  .cases-header {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    margin-bottom: var(--space-6);
-  }
-
-  .cases-header .eyebrow {
-    grid-column: 1 / span 2;
-  }
-
-  .cases-heading {
-    grid-column: 3 / span 6;
-    font-size: clamp(3rem, 8vw, 5rem);
-  }
-
-  .cases-grid {
-    column-gap: var(--space-4);
-    row-gap: var(--space-6);
-  }
-
-  .case-card:nth-child(even) {
-    margin-top: var(--space-8);
-  }
-
-  .case-card__overlay {
-    min-height: 46%;
-    padding: var(--space-4);
-  }
-
   .case-detail-shell {
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
@@ -3099,38 +2953,6 @@ h1 {
     width: 38%;
   }
 
-  .cases-section {
-    padding-block: var(--space-8) var(--space-10);
-  }
-
-  .cases-header {
-    display: block;
-    margin-bottom: var(--space-5);
-  }
-
-  .cases-heading {
-    max-width: 11ch;
-    font-size: 3rem;
-  }
-
-  .cases-grid {
-    grid-template-columns: 1fr;
-    row-gap: var(--space-7);
-  }
-
-  .case-card:nth-child(even) {
-    margin-top: 0;
-  }
-
-  .case-card__overlay {
-    min-height: 48%;
-    transform: translateY(0);
-  }
-
-  .case-card__summary {
-    max-width: 100%;
-  }
-
   .case-detail-section {
     padding-block: calc(var(--space-10) + var(--space-5)) var(--space-10);
   }
@@ -3352,10 +3174,6 @@ h1 {
     right: var(--space-3);
     bottom: var(--space-3);
     width: 42%;
-  }
-
-  .cases-heading {
-    font-size: 2.65rem;
   }
 
   .testimonials-heading {
@@ -4504,6 +4322,11 @@ h1 {
      nieuw containing block maken. */
   transform-origin: 50% 0%;
   will-change: transform, filter;
+}
+
+/* Zonder poster staat de tekst alleen in het paneel. */
+.case-stack__inner[data-media="false"] {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .case-stack__media {
@@ -5896,5 +5719,325 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
 
   .phases__header {
     margin-bottom: var(--space-6);
+  }
+}
+
+/* ── Cases (CaseAccordion) ─────────────────────────────────────────────────
+   Stapel smalle rijen; één rij staat open. De open hoogte is zo gekozen dat
+   de hele stapel tijdens de pin binnen het scherm past en onderin vrij blijft
+   van de sticky CTA: 84svh min alle dichte rijen min wat lucht. */
+.case-accordion {
+  --case-row: clamp(3.75rem, 8svh, 5rem);
+  --case-open: clamp(16rem, calc(84svh - var(--case-count, 6) * var(--case-row) - 3rem), 34rem);
+  padding-block: var(--space-10);
+}
+
+.case-accordion__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+.case-accordion__header .eyebrow {
+  order: 2;
+  margin: 0;
+}
+
+.case-accordion__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 7vw, var(--fs-h2));
+  font-weight: 500;
+  line-height: var(--lh-tight);
+}
+
+.case-accordion__stack {
+  border-top: 1px solid var(--color-line);
+  background: var(--color-bg);
+}
+
+.case-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-right: 2.75rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.case-row__heading {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.case-row__trigger {
+  display: grid;
+  grid-template-columns: 3rem auto minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  height: var(--case-row);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  text-align: left;
+}
+
+.case-row__index {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+}
+
+.case-row__client {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.75rem);
+  line-height: 1;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out-quart);
+}
+
+.case-row__trigger:hover .case-row__client,
+.case-row[data-open="true"] .case-row__client {
+  color: var(--color-accent);
+}
+
+.case-row__title {
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Plus die bij openen een min wordt. */
+.case-row__icon {
+  position: relative;
+  justify-self: end;
+  width: 1rem;
+  height: 1rem;
+}
+
+.case-row__icon::before,
+.case-row__icon::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  content: "";
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.case-row__icon::after {
+  transform: rotate(90deg);
+}
+
+.case-row[data-open="true"] .case-row__icon::after {
+  transform: rotate(0deg);
+}
+
+/* Verticale meta langs de rechterrand; in een dichte rij past alleen het
+   nummer, de disciplines komen erbij zodra de rij opent. Absoluut gepositioneerd:
+   als griditem zou de verticale tekst de rijhoogte oprekken. */
+.case-row__meta {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: var(--space-3);
+  overflow: hidden;
+  padding-block: calc((var(--case-row) - 3.25rem) / 2);
+  color: var(--color-ink-muted);
+  font-size: .6875rem;
+  line-height: 1;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+/* In verticale schrijfrichting is inline-size de hoogte: zo kapt een lange
+   lijst disciplines af met een ellips in plaats van midden in een woord. */
+.case-row__meta-services {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out-quart);
+}
+
+.case-row[data-open="true"] .case-row__meta-services {
+  opacity: 1;
+  transition-delay: .25s;
+}
+
+.case-row__panel {
+  display: grid;
+  grid-column: 1;
+  grid-row: 2;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-slow) var(--ease-out-expo);
+}
+
+.case-row[data-open="true"] .case-row__panel {
+  grid-template-rows: 1fr;
+}
+
+/* Geen padding of marge op deze laag: die telt mee in de dichte hoogte. */
+.case-row__panel-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.case-row__media {
+  height: var(--case-open);
+  padding: 0 0 var(--space-5) 3rem;
+}
+
+.case-row__image {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  clip-path: inset(0 0 100% 0 round var(--radius-md));
+  transition: clip-path var(--dur-slow) var(--ease-out-expo) .1s;
+}
+
+.case-row[data-open="true"] .case-row__image {
+  clip-path: inset(0 0 0 0 round var(--radius-md));
+}
+
+.case-row__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+/* Zonder poster: de tekst neemt de hele breedte, met dezelfde inspringing. */
+.case-row__panel-inner[data-media="false"] {
+  grid-template-columns: minmax(0, 1fr);
+  padding-left: 3rem;
+}
+
+.case-row__panel-inner[data-media="false"] .case-row__body {
+  min-height: 0;
+  padding-top: var(--space-2);
+}
+
+.case-row__summary {
+  max-width: 44rem;
+  color: var(--color-ink-muted);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-normal);
+}
+
+.case-row__result {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.case-row__accent {
+  color: var(--color-accent);
+}
+
+.case-row__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.case-row__metric {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .4rem;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.case-row__metric dt {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-normal);
+}
+
+.case-row__metric dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2vw, 2.25rem);
+  line-height: 1;
+}
+
+.case-row__link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: .55rem;
+  color: var(--color-ink);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-tight);
+}
+
+.case-row__link svg {
+  width: .9rem;
+  height: .9rem;
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.case-row__link:hover svg {
+  transform: translateX(4px);
+}
+
+/* Zonder pin: de rij groeit mee met zijn inhoud en het beeld komt boven. */
+@media screen and (max-width: 991px) {
+  .case-accordion {
+    --case-row: 4.5rem;
+    padding-block: var(--space-8);
+  }
+
+  .case-row__panel-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .case-row__media {
+    height: auto;
+    padding-left: 0;
+  }
+
+  .case-row__image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .case-row {
+    padding-right: 0;
+  }
+
+  .case-row__trigger {
+    grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+    gap: var(--space-3);
+  }
+
+  .case-row__title,
+  .case-row__meta {
+    display: none;
+  }
+
+  .case-row__metrics {
+    gap: var(--space-2);
   }
 }

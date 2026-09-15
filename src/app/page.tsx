@@ -7,7 +7,7 @@ import { StatsCards } from "@/components/sections/StatsCards";
 import { Stages } from "@/components/sections/Stages";
 import { ServicesBento } from "@/components/sections/ServicesBento";
 import { ClientLogos } from "@/components/sections/ClientLogos";
-import { CasesGrid } from "@/components/sections/CasesGrid";
+import { CaseAccordion } from "@/components/sections/CaseAccordion";
 import { cases, casesSection } from "@/content/cases";
 import { servicesBento } from "@/content/services";
 import { site } from "@/content/site";
@@ -30,7 +30,7 @@ export default function Home() {
       <BeforeAfter />
       <Stages />
       <ServicesBento content={servicesBento} />
-      <CasesGrid content={casesSection} items={cases} />
+      <CaseAccordion content={casesSection} items={cases} />
       <Testimonials content={testimonials} />
       <Faq content={faq} />
       <DigestSignup />

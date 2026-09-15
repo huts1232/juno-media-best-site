@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { CaseDetail } from "@/components/sections/CaseDetail";
-import { cases, casesSection } from "@/content/cases";
+import { cases, casesPage, casesSection } from "@/content/cases";
 
 type CaseDetailPageProps = {
   params: Promise<{
@@ -20,5 +20,5 @@ export default async function CaseDetailPage({ params }: CaseDetailPageProps) {
     notFound();
   }
 
-  return <CaseDetail item={item} backLabel={casesSection.eyebrow} />;
+  return <CaseDetail item={item} copy={casesPage} backLabel={casesSection.eyebrow} />;
 }

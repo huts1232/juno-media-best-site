@@ -15,8 +15,11 @@ export type UseCase = {
   numbers: readonly { value: string; label: string }[];
   flows: readonly { title: string; steps: readonly string[] }[];
   faq: readonly { question: string; answer: string }[];
-  /** Twee case-slugs uit content/cases.ts. */
-  relatedCases: readonly [string, string];
+  /**
+   * Case-slugs uit content/cases.ts, alleen als de case echt in deze branche
+   * valt. Leeg betekent: geen blok met cases op de pagina.
+   */
+  relatedCases: readonly string[];
 };
 
 export const useCasesIndex = {
@@ -134,7 +137,7 @@ export const useCases: readonly UseCase[] = [
           "De bouw is eenmalig en begint rond de zevenduizend euro. Daarnaast betaal je per maand voor hosting, modelgebruik en beheer.",
       },
     ],
-    relatedCases: ["atlas-grid", "brightpath"],
+    relatedCases: ["vastgoedai"],
   },
   {
     slug: "ecommerce",
@@ -233,7 +236,7 @@ export const useCases: readonly UseCase[] = [
           "Een eerste flow op klantvragen draait meestal binnen een maand, inclusief koppeling met je helpdesk.",
       },
     ],
-    relatedCases: ["orbit-pay", "forma-lab"],
+    relatedCases: [],
   },
   {
     slug: "zorg",
@@ -332,7 +335,7 @@ export const useCases: readonly UseCase[] = [
           "Elk verslag verwijst naar de bron in de notitie. Wat de agent niet uit de bron kan halen, laat hij leeg in plaats van invullen.",
       },
     ],
-    relatedCases: ["nimbus-cloud", "signal-one"],
+    relatedCases: [],
   },
   {
     slug: "installatie",
@@ -431,7 +434,7 @@ export const useCases: readonly UseCase[] = [
           "Bij tien offertes per week meestal binnen drie maanden. Reken het door in de calculator op de homepage.",
       },
     ],
-    relatedCases: ["brightpath", "atlas-grid"],
+    relatedCases: [],
   },
   {
     slug: "zakelijk",
@@ -530,7 +533,7 @@ export const useCases: readonly UseCase[] = [
           "Het haalt voorbereidend werk weg. In de trajecten die wij deden ging de vrijgekomen tijd naar meer dossiers per adviseur.",
       },
     ],
-    relatedCases: ["signal-one", "orbit-pay"],
+    relatedCases: [],
   },
   {
     slug: "anders",
@@ -629,7 +632,7 @@ export const useCases: readonly UseCase[] = [
           "Een gesprek van een half uur over het proces dat de meeste tijd kost. Daarna weet je of het loont.",
       },
     ],
-    relatedCases: ["forma-lab", "nimbus-cloud"],
+    relatedCases: [],
   },
 ] as const;
 

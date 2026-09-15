@@ -214,14 +214,17 @@ export const landingMotion = {
   stagger: 0.08,
 } as const;
 
-export const casesMotion = {
-  revealY: 60,
-  revealDuration: 0.9,
-  revealEase: "power2.out",
-  revealStagger: 0.1,
-  triggerStart: "top 85%",
-  desktopQuery: "(min-width: 768px)",
-  mobileQuery: "(max-width: 767px)",
+/** Cases op de homepage: gepinde stapel waarin de scroll de open rij kiest. */
+export const caseAccordionMotion = {
+  /** Pin alleen op desktop en zonder reduced motion; anders een gewone accordion. */
+  pinQuery: "(min-width: 992px) and (prefers-reduced-motion: no-preference)",
+  /** Onder dit aantal cases is een gepinde stapel vooral lege scroll: dan geen pin. */
+  pinMinCases: 3,
+  /** Afstand van de stapel tot de bovenrand tijdens de pin, als deel van de viewport. */
+  pinOffset: 0.08,
+  /** Scrollafstand per case, als deel van de viewporthoogte. */
+  scrollPerCase: 0.6,
+  clickScrollDuration: 0.9,
 } as const;
 
 export const caseStackMotion = {
