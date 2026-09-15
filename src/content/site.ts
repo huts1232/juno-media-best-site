@@ -39,7 +39,6 @@ export const site = {
   navigation: [
     { label: CASES_NAME, href: "/cases" },
     { label: "Diensten", href: "/diensten" },
-    { label: "Blog", href: "/blog" },
     { label: "Over ons", href: "/over-ons" },
   ],
   /** "Plan een gesprek" opent de Calendly van JUNO; "Start een project" gaat naar /contact. */
@@ -66,43 +65,9 @@ export const site = {
       intro: "Per klant de opgave, wat we bouwden en wat het opleverde.",
       scrollLabel: "Scrol",
     },
-    blog: {
-      eyebrow: "Blog",
-      title: "Notities uit de studio",
-      intro: "Tijdelijke intro voor de blogpagina.",
-      articlesLabel: "Artikelen",
-      readLabel: "Lees verder",
-      articles: [
-        {
-          title: "Zo maken lanceerteams de waarde van hun product sneller duidelijk",
-          category: "Strategie",
-          date: "18 aug. 2026",
-          dateTime: "2026-08-18",
-          href: "/blog",
-          accent: "var(--brand-light)",
-        },
-        {
-          title: "Een praktische checklist voor animatie op conversiegerichte websites",
-          category: "Animatie",
-          date: "4 aug. 2026",
-          dateTime: "2026-08-04",
-          href: "/blog",
-          accent: "#1f7fb8",
-        },
-        {
-          title: "Wat je beslist voordat de bouw van een homepage begint",
-          category: "Bouw",
-          date: "21 jul. 2026",
-          dateTime: "2026-07-21",
-          href: "/blog",
-          accent: "#ffffff",
-        },
-      ],
-    },
     about: {
       eyebrow: "Over ons",
       title: "Een compact team voor ambitieuze lanceringen",
-      intro: "Tijdelijke tekst voor de over-ons-pagina.",
       anchorsLabel: "Secties op deze pagina",
       anchors: [
         { label: "Missie", href: "#missie" },

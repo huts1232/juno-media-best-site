@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import { LANDING_SLUGS } from "@/content/landings";
 
 /** /toepassingen staat er bewust niet in: noindex tot de branchepagina's kloppen. */
-const STATIC_ROUTES = ["", "/cases", "/diensten", "/blog", "/over-ons", "/contact"];
+const STATIC_ROUTES = ["", "/cases", "/diensten", "/over-ons", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");

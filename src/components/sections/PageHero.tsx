@@ -12,7 +12,8 @@ import { pageHeroMotion } from "@/lib/motion-tokens";
 type PageHeroContent = {
   eyebrow: string;
   title: string;
-  intro: string;
+  /** Optioneel: zonder bevestigde tekst liever geen intro dan een placeholder. */
+  intro?: string;
 };
 
 type PageHeroProps = {
@@ -43,14 +44,16 @@ export function PageHero({ content, id, variant = "default", scrollLabel = "Scro
     const section = sectionRef.current;
     if (!section || !isFull) return;
 
+    const revealTargets = [introRef.current, hintRef.current].filter((node) => node !== null);
+
     if (reducedMotion) {
-      gsap.set([introRef.current, hintRef.current], { autoAlpha: 1, y: 0 });
+      gsap.set(revealTargets, { autoAlpha: 1, y: 0 });
       return;
     }
 
     const context = gsap.context(() => {
       gsap.fromTo(
-        [introRef.current, hintRef.current],
+        revealTargets,
         { autoAlpha: 0, y: pageHeroMotion.intro.y },
         {
           autoAlpha: 1,
@@ -99,9 +102,11 @@ export function PageHero({ content, id, variant = "default", scrollLabel = "Scro
         <h1 id={id} className="page-hero__title">
           <SplitText text={content.title} />
         </h1>
-        <p ref={introRef} className="lead page-hero__intro">
-          {content.intro}
-        </p>
+        {content.intro ? (
+          <p ref={introRef} className="lead page-hero__intro">
+            {content.intro}
+          </p>
+        ) : null}
       </div>
 
       {isFull ? (
