@@ -15,7 +15,7 @@ Status: kaart 1 (zonder aantal) en kaart 3 staan in de hero. Kaart 2 en 4 wachte
 | Kaart | Getoond | Bron |
 | --- | --- | --- |
 | Clients (linksboven) | "Gebouwd voor" met Batavorum en VastgoedAI | `src/content/clients.ts`, dezelfde lijst als de logostrip |
-| Pricing (rechtsonder) | "AI-automatisering", "Vanaf €950 per implementatie", "Eerste automatisering live binnen 7 werkdagen." | `src/content/landings/ai-automatisering.ts` |
+| Pricing (rechtsonder) | "AI-automatisering" en "Eerste automatisering live binnen 7 werkdagen."; het prijsanker verschijnt pas als de prijs is ingevuld | prijs: `src/content/pricing.ts` (nu TBD), doorlooptijd: `src/content/landings/ai-automatisering.ts` |
 
 Verwijderd omdat er geen bron voor was: "5 AI-werknemers", "84% autonomie, +12% deze maand" en "12 uur per week terug".
 
@@ -50,7 +50,7 @@ Verwijderd omdat er geen bron voor was: "5 AI-werknemers", "84% autonomie, +12% 
 | Veld | Inhoud |
 | --- | --- |
 | Label | AI-automatisering |
-| Metric | vanaf €950 per implementatie |
+| Metric | prijsanker uit `src/content/pricing.ts` (nu TBD, rendert dan niet) |
 | Microcopy | Eerste automatisering live binnen 7 werkdagen |
 | Visual | Geen grafiek, alleen het bedrag groot in `--brand-dark` (gebouwd als `PricingCard`) |
 

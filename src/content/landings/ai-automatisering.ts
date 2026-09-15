@@ -1,15 +1,23 @@
 import type { Landing } from "@/content/landings/types";
+import { priceAnchor } from "@/content/pricing";
+
+/** De prijszin uit content/pricing.ts, of undefined zolang de prijs TBD is. */
+const prijsZin = priceAnchor()?.zin;
 
 /**
- * /ai-automatisering. Vaste gegevens: vanaf €950 per implementatie, vaste
- * scope, eerste automatisering live binnen 7 werkdagen. Verder geen cijfers,
- * klanten of quotes tot die bevestigd zijn.
+ * /ai-automatisering. Vaste gegevens: vaste scope en eerste automatisering live
+ * binnen 7 werkdagen. De prijs komt uitsluitend uit content/pricing.ts. Verder
+ * geen cijfers, klanten of quotes tot die bevestigd zijn.
  */
 export const aiAutomatisering = {
   slug: "ai-automatisering",
   metaTitle: "AI-automatisering op je bestaande software",
-  metaDescription:
-    "Wij koppelen je bestaande software en laten AI het handwerk ertussenuit halen. Vanaf €950 per implementatie, eerste automatisering live binnen 7 werkdagen.",
+  metaDescription: [
+    "Wij koppelen je bestaande software en laten AI het handwerk ertussenuit halen.",
+    prijsZin
+      ? `${prijsZin}, eerste automatisering live binnen 7 werkdagen.`
+      : "Eerste automatisering live binnen 7 werkdagen.",
+  ].join(" "),
   hero: {
     eyebrow: "AI-automatisering",
     h1: "Werk dat niemand meer hoeft te doen.",
@@ -109,11 +117,6 @@ export const aiAutomatisering = {
   prijs: {
     eyebrow: "Prijs",
     kop: "Vooraf weten wat het kost.",
-    anker: {
-      prefix: "Vanaf",
-      bedrag: 950,
-      eenheid: "per implementatie",
-    },
     doorlooptijd: "Eerste automatisering live binnen 7 werkdagen.",
     scope: "Vaste afbakening: je weet vooraf wat er gebouwd wordt en wat het kost.",
     cta: { label: "Plan een processcan", href: "/contact" },
@@ -124,8 +127,9 @@ export const aiAutomatisering = {
     items: [
       {
         vraag: "Wat kost een automatisering?",
-        antwoord:
-          "Vanaf €950 per implementatie, vooraf afgebakend. Je weet vooraf wat er gebouwd wordt en wat het kost.",
+        antwoord: prijsZin
+          ? `${prijsZin}, vooraf afgebakend. Je weet vooraf wat er gebouwd wordt en wat het kost.`
+          : "Elke automatisering bakenen we vooraf af. Je weet voordat we beginnen wat er gebouwd wordt en wat het kost.",
       },
       {
         vraag: "Hoe snel staat de eerste automatisering live?",

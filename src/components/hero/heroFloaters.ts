@@ -11,7 +11,7 @@ export type HeroFloater = {
 
 /**
  * Alleen kaarten met een bron (zie docs/cards-plan.md): voor wie we bouwden en
- * wat AI-automatisering kost. Diagonaal in balans: clients linksboven, pricing
+ * wat AI-automatisering kost en hoe snel (prijs uit content/pricing.ts). Diagonaal in balans: clients linksboven, pricing
  * rechtsonder, het arc-motief linksonder als tegengewicht. Tussen 1024 en
  * 1279px zakken beide kaarten naar de onderhoeken, onder 1024px verdwijnen ze.
  *

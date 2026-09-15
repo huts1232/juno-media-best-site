@@ -67,15 +67,8 @@ export interface Landing {
     /** Regel onder de koppelingen, bijvoorbeeld over eigen API's. */
     noot: string;
   };
+  /** Het bedrag zelf staat in content/pricing.ts, niet hier. */
   prijs: SectieKop & {
-    anker: {
-      /** "Vanaf" */
-      prefix: string;
-      /** Bedrag in hele euro's. Ook de minPrice in het Service-schema. */
-      bedrag: number;
-      /** "per implementatie" */
-      eenheid: string;
-    };
     doorlooptijd: string;
     scope: string;
     cta: LandingLink;

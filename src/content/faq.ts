@@ -1,8 +1,10 @@
 import { aiAutomatisering } from "@/content/landings/ai-automatisering";
-import { formatEuroInline } from "@/lib/format";
+import { priceAnchor } from "@/content/pricing";
 import { type Fillable, TBD } from "@/lib/tbd";
 
 const { prijs } = aiAutomatisering;
+/** De prijszin uit content/pricing.ts, of undefined zolang de prijs TBD is. */
+const prijsZin = priceAnchor()?.zin;
 
 export type FaqItem = {
   id: string;
@@ -12,8 +14,8 @@ export type FaqItem = {
 };
 
 /**
- * Homepage-FAQ. Prijs, doorlooptijd en onderhoud komen uit de vastgelegde
- * gegevens van AI-automatisering, niet overtypen.
+ * Homepage-FAQ. Prijs (content/pricing.ts), doorlooptijd en onderhoud komen uit
+ * de vastgelegde gegevens van AI-automatisering, niet overtypen.
  */
 export const faq = {
   eyebrow: "Vragen",
@@ -62,7 +64,12 @@ export const faq = {
     {
       id: "faq-9",
       question: "Wat kost een project?",
-      answer: `Een AI-automatisering kost ${prijs.anker.prefix.toLowerCase()} ${formatEuroInline(prijs.anker.bedrag)} ${prijs.anker.eenheid}, vooraf afgebakend: je weet voordat we beginnen wat er gebouwd wordt en wat het kost. Voor andere diensten maken we na de kennismaking een begroting.`,
+      answer: [
+        prijsZin
+          ? `Een AI-automatisering kost ${prijsZin.charAt(0).toLowerCase()}${prijsZin.slice(1)}, vooraf afgebakend: je weet voordat we beginnen wat er gebouwd wordt en wat het kost.`
+          : "Elke opdracht bakenen we vooraf af: je weet voordat we beginnen wat er gebouwd wordt en wat het kost.",
+        "Voor andere diensten maken we na de kennismaking een begroting.",
+      ].join(" "),
     },
     {
       id: "faq-10",

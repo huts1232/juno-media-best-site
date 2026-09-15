@@ -131,11 +131,6 @@ export const useCases: readonly UseCase[] = [
         answer:
           "Een eerste werkende flow staat doorgaans in vier tot zes weken, inclusief koppeling en meekijken op de eerste honderd meldingen.",
       },
-      {
-        question: "Wat kost het?",
-        answer:
-          "De bouw is eenmalig en begint rond de zevenduizend euro. Daarnaast betaal je per maand voor hosting, modelgebruik en beheer.",
-      },
     ],
     relatedCases: ["vastgoedai"],
   },

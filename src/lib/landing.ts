@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Landing } from "@/content/landings/types";
+import { priceAnchor } from "@/content/pricing";
 import { getDienst } from "@/content/services";
 import { brandName, metaTitle, site } from "@/content/site";
 
@@ -28,6 +29,7 @@ export function landingMetadata(landing: Landing): Metadata {
 export function serviceJsonLd(landing: Landing): string {
   const base = site.url.replace(/\/$/, "");
   const name = getDienst(landing.slug)?.name ?? landing.hero.eyebrow;
+  const anchor = priceAnchor();
 
   const schema = {
     "@context": "https://schema.org",
@@ -42,17 +44,22 @@ export function serviceJsonLd(landing: Landing): string {
       name: brandName,
       url: base,
     },
-    offers: {
-      "@type": "Offer",
-      url: `${base}/${landing.slug}`,
-      priceCurrency: "EUR",
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        minPrice: landing.prijs.anker.bedrag,
-        priceCurrency: "EUR",
-        unitText: landing.prijs.anker.eenheid,
-      },
-    },
+    // Geen offer zolang de prijs TBD is: een schema zonder bedrag zegt niets.
+    ...(anchor
+      ? {
+          offers: {
+            "@type": "Offer",
+            url: `${base}/${landing.slug}`,
+            priceCurrency: "EUR",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: anchor.bedrag,
+              priceCurrency: "EUR",
+              unitText: anchor.eenheid,
+            },
+          },
+        }
+      : {}),
   };
 
   return JSON.stringify(schema).replace(/</g, "\\u003c");
