@@ -23,6 +23,8 @@ export async function generateMetadata({ params }: UseCasePageProps): Promise<Me
   return {
     title,
     description: item.metaDescription,
+    // Niet indexeren tot de branchepagina's gecontroleerd zijn.
+    robots: { index: false },
     alternates: { canonical: `/toepassingen/${item.slug}` },
     openGraph: {
       type: "article",

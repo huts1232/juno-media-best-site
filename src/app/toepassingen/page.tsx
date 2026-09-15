@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: metaTitle(useCasesIndex.title),
   description: useCasesIndex.intro,
   alternates: { canonical: "/toepassingen" },
+  // Niet indexeren tot de branchepagina's gecontroleerd zijn.
+  robots: { index: false },
 };
 
 export default function UseCasesPage() {
@@ -34,7 +36,7 @@ export default function UseCasesPage() {
                   <Link className="use-case-card" href={`/toepassingen/${item.slug}`}>
                     <AgencyIcon name={branche.icon} className="use-case-card__icon" />
                     <span className="use-case-card__name">{branche.name}</span>
-                    <span className="use-case-card__result">{branche.result}</span>
+                    <span className="use-case-card__result">{branche.summary}</span>
                     <span className="use-case-card__cta">
                       {useCasesIndex.cta}
                       <span className="use-case-card__arrow" aria-hidden="true">

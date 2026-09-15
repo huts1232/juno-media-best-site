@@ -3372,32 +3372,6 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
   transform: translateX(4px);
 }
 
-.use-case__numbers {
-  padding-block: var(--space-6);
-  border-block: 1px solid var(--color-line);
-  background: var(--color-bg-alt);
-}
-
-.use-case__number-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin: 0;
-}
-
-.use-case__number dt {
-  color: var(--color-ink-muted);
-  font-size: var(--fs-caption);
-}
-
-.use-case__number dd {
-  margin: .5rem 0 0;
-  color: var(--color-accent);
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, var(--fs-h3));
-  line-height: var(--lh-tight);
-}
-
 .use-case__split,
 .use-case__flows,
 .use-case__footer {
@@ -3542,8 +3516,7 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
 }
 
 @media (max-width: 991px) {
-  .use-case-grid,
-  .use-case__number-grid {
+  .use-case-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -3554,8 +3527,7 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
 }
 
 @media (max-width: 767px) {
-  .use-case-grid,
-  .use-case__number-grid {
+  .use-case-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

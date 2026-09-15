@@ -92,7 +92,8 @@ export type Branche = {
   slug: BrancheSlug;
   name: string;
   icon: AgencyIcon;
-  result: string;
+  /** Wat de agent doet, in één zin. Geen resultaatbelofte. */
+  summary: string;
 };
 
 export const branches: readonly Branche[] = [
@@ -100,37 +101,37 @@ export const branches: readonly Branche[] = [
     slug: "vastgoed",
     name: "Vastgoed",
     icon: "building",
-    result: "Onderhoudsmeldingen binnen een minuut ingepland in plaats van een dag.",
+    summary: "Meldingen uitlezen, context opzoeken en de werkbon klaarzetten.",
   },
   {
     slug: "ecommerce",
     name: "E-commerce",
     icon: "cart",
-    result: "Klantvragen en retouren afgehandeld voordat het ticket koud wordt.",
+    summary: "Klantvragen en retouren beantwoorden met gegevens uit je webshop.",
   },
   {
     slug: "zorg",
     name: "Zorg",
     icon: "care",
-    result: "Administratie na het consult klaar in plaats van na de dienst.",
+    summary: "Verslagen, intakes en declaraties voorbereiden; de zorgverlener beslist.",
   },
   {
     slug: "installatie",
     name: "Installatie en techniek",
     icon: "wrench",
-    result: "Offerte en werkbon dezelfde dag de deur uit, niet volgende week.",
+    summary: "Offertes en werkbonnen opstellen uit de aanvraag en de notitie van de monteur.",
   },
   {
     slug: "zakelijk",
     name: "Zakelijke dienstverlening",
     icon: "briefcase",
-    result: "Dossierwerk voorbereid opgeleverd, jij doet alleen het oordeel.",
+    summary: "Dossiers samenvatten met bron en rapportages voorbereiden.",
   },
   {
     slug: "anders",
     name: "Anders",
     icon: "spark",
-    result: "Elk proces met vaste stappen en veel herhaling is een kandidaat.",
+    summary: "Elk proces met vaste stappen en veel herhaling is een kandidaat.",
   },
 ] as const;
 

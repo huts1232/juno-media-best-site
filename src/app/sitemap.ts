@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { cases } from "@/content/cases";
-import { useCases } from "@/content/use-cases";
 import { site } from "@/content/site";
 import { LANDING_SLUGS } from "@/content/landings";
 
-const STATIC_ROUTES = ["", "/cases", "/diensten", "/blog", "/over-ons", "/contact", "/toepassingen"];
+/** /toepassingen staat er bewust niet in: noindex tot de branchepagina's kloppen. */
+const STATIC_ROUTES = ["", "/cases", "/diensten", "/blog", "/over-ons", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
@@ -24,11 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/cases/${item.slug}`,
       changeFrequency: "yearly" as const,
       priority: 0.6,
-    })),
-    ...useCases.map((item) => ({
-      url: `${base}/toepassingen/${item.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
     })),
   ];
 }

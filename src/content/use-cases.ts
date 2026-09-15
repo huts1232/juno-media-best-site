@@ -1,9 +1,13 @@
 import { branches, type AgencyIcon, type BrancheSlug } from "./agency";
 
 /**
- * Inhoud van /toepassingen en /toepassingen/[branche]. Naam, icoon en resultaatzin
- * komen uit agency.ts, zodat de indexkaart en de detailpagina niet uit elkaar
- * kunnen lopen.
+ * Inhoud van /toepassingen en /toepassingen/[branche]. Naam, icoon en de zin over
+ * wat de agent doet komen uit agency.ts, zodat de indexkaart en de detailpagina
+ * niet uit elkaar kunnen lopen.
+ *
+ * Regel: beschrijf wat de agent doet, niet wat het oplevert. Geen cijfers,
+ * doorlooptijden, percentages of ervaringsclaims zonder bron. Tot de pagina's
+ * kloppen staan ze op noindex en buiten de sitemap.
  */
 export type UseCase = {
   slug: BrancheSlug;
@@ -12,7 +16,6 @@ export type UseCase = {
   metaDescription: string;
   problems: readonly { title: string; body: string }[];
   solutions: readonly { title: string; body: string }[];
-  numbers: readonly { value: string; label: string }[];
   flows: readonly { title: string; steps: readonly string[] }[];
   faq: readonly { question: string; answer: string }[];
   /**
@@ -26,12 +29,11 @@ export const useCasesIndex = {
   eyebrow: "Toepassingen",
   title: "AI-agents per branche",
   intro:
-    "Zes branches, zes processen die we vaker hebben gebouwd. Elke pagina laat zien wat er misgaat, wat de agent overneemt en wat dat oplevert.",
+    "Per branche: waar het werk vastloopt, welke stappen een AI-agent kan overnemen en hoe zo'n flow eruitziet.",
   cta: "Bekijk de toepassing",
   sections: {
     problems: "Waar het vastloopt",
     solutions: "Wat de agent overneemt",
-    numbers: "Wat het oplevert",
     flows: "Zo ziet dat eruit",
     faq: "Veelgestelde vragen",
     cases: "Werk uit dezelfde hoek",
@@ -44,9 +46,9 @@ export const useCases: readonly UseCase[] = [
     slug: "vastgoed",
     title: "AI-agents voor vastgoedbeheer",
     intro:
-      "Beheerders verliezen hun dag aan meldingen doorzetten, dossiers zoeken en huurders bijpraten. Een agent doet die drie dingen tegelijk, binnen een minuut.",
+      "Beheerders zijn veel tijd kwijt aan meldingen doorzetten, dossiers zoeken en huurders bijpraten. Een agent leest meldingen uit, zoekt de context erbij en zet de volgende stap klaar.",
     metaDescription:
-      "Onderhoudsmeldingen, huurderscommunicatie en documentverwerking automatiseren met AI-agents. Zie het proces, de cijfers en wat een traject kost.",
+      "Onderhoudsmeldingen, huurderscommunicatie en documentverwerking automatiseren met AI-agents. Zo ziet het proces eruit.",
     problems: [
       {
         title: "Meldingen komen overal binnen",
@@ -54,11 +56,11 @@ export const useCases: readonly UseCase[] = [
       },
       {
         title: "Elke melding begint met zoeken",
-        body: "Welk contract, welke aannemer, wat is er vorig jaar gebeurd. Dat kost meer tijd dan de melding zelf.",
+        body: "Welk contract, welke aannemer, wat is er vorig jaar gebeurd. Dat zoeken gebeurt bij elke melding opnieuw.",
       },
       {
         title: "Huurders bellen omdat ze niets horen",
-        body: "De helft van het telefoonverkeer gaat over de status van iets dat al loopt.",
+        body: "Veel telefoontjes gaan over de status van iets dat al loopt.",
       },
       {
         title: "Dossiers lopen achter",
@@ -82,11 +84,6 @@ export const useCases: readonly UseCase[] = [
         title: "Vastleggen zonder nawerk",
         body: "Elke stap komt met bron en tijdstip in het dossier te staan.",
       },
-    ],
-    numbers: [
-      { value: "4u 20m", label: "Doorlooptijd nu, van melding tot vastlegging" },
-      { value: "3m 12s", label: "Doorlooptijd met agent" },
-      { value: "82%", label: "Meldingen die zonder mens de deur uit gaan" },
     ],
     flows: [
       {
@@ -127,9 +124,9 @@ export const useCases: readonly UseCase[] = [
           "Altijd als hij dat wil. De agent handelt het standaardwerk af en zet alles wat afwijkt door met de context erbij.",
       },
       {
-        question: "Hoe lang duurt de bouw?",
+        question: "Hoe beginnen we?",
         answer:
-          "Een eerste werkende flow staat doorgaans in vier tot zes weken, inclusief koppeling en meekijken op de eerste honderd meldingen.",
+          "Met één flow, bijvoorbeeld onderhoudsmeldingen. In een kennismakingsgesprek bekijken we welke stappen de agent kan overnemen en welke systemen hij daarvoor nodig heeft.",
       },
     ],
     relatedCases: ["vastgoedai"],
@@ -138,17 +135,17 @@ export const useCases: readonly UseCase[] = [
     slug: "ecommerce",
     title: "AI-agents voor e-commerce",
     intro:
-      "Klantvragen, retouren en productdata zijn drie keer hetzelfde werk in een andere jas. Een agent handelt ze af terwijl je slaapt.",
+      "Klantvragen, retouren en productdata zijn vaak hetzelfde werk in een andere jas. Een agent zoekt de gegevens op, stelt het antwoord of de actie op en legt het vast.",
     metaDescription:
-      "Klantvragen, retouren, productteksten en campagnes automatiseren met AI-agents voor webshops. Proces, cijfers en indicatie van de investering.",
+      "Klantvragen, retouren, productteksten en campagnes automatiseren met AI-agents voor webshops. Zo ziet het proces eruit.",
     problems: [
       {
-        title: "Tachtig procent van de tickets is hetzelfde",
+        title: "Veel tickets stellen dezelfde vraag",
         body: "Waar is mijn pakket, welke maat, wanneer weer op voorraad. Elke keer opnieuw opzoeken.",
       },
       {
-        title: "Retouren kosten meer dan ze opleveren",
-        body: "Beoordelen, label sturen, crediteren en voorraad bijwerken raakt vier systemen.",
+        title: "Retouren raken veel systemen",
+        body: "Beoordelen, label sturen, crediteren en voorraad bijwerken gebeurt op verschillende plekken.",
       },
       {
         title: "Nieuwe producten blijven liggen",
@@ -177,11 +174,6 @@ export const useCases: readonly UseCase[] = [
         body: "Biedingen en teksten volgen voorraad en marge, met een rapport naar de marketeer.",
       },
     ],
-    numbers: [
-      { value: "9m", label: "Gemiddelde afhandeltijd per ticket nu" },
-      { value: "1m", label: "Afhandeltijd met agent, inclusief controle" },
-      { value: "85%", label: "Tickets die de agent zelf afmaakt" },
-    ],
     flows: [
       {
         title: "Klantvraag",
@@ -190,7 +182,7 @@ export const useCases: readonly UseCase[] = [
           "Order en track en trace ophalen",
           "Antwoord opstellen",
           "Verzenden",
-          "Tevredenheid gemeten",
+          "Vastgelegd bij de klant",
         ],
       },
       {
@@ -208,27 +200,22 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Werkt dit op Shopify?",
         answer:
-          "Ja, en ook op WooCommerce, Magento en een eigen platform. De agent praat met de API die je hebt.",
+          "De agent werkt via de API van je platform. Of dat Shopify of een ander systeem is, bekijken we in het kennismakingsgesprek.",
       },
       {
         question: "Antwoordt de agent in onze stijl?",
         answer:
-          "We leggen je toon vast in richtlijnen en voorbeelden. Je ziet de eerste weken elk antwoord voordat het verstuurd wordt.",
+          "We leggen je toon vast in richtlijnen en voorbeelden. Zolang je dat wilt, zie je elk antwoord voordat het verstuurd wordt.",
       },
       {
         question: "Wat als de agent het niet weet?",
         answer:
-          "Dan gokt hij niet. Het ticket gaat naar een mens met de opgezochte context erbij, zodat het antwoord sneller klaar is.",
+          "Dan gokt hij niet. Het ticket gaat naar een mens, met de opgezochte context erbij.",
       },
       {
         question: "Kan dit meerdere talen aan?",
         answer:
           "Ja. Taal wordt herkend uit het bericht; antwoord en productteksten volgen dezelfde taal.",
-      },
-      {
-        question: "Hoe snel staat dit live?",
-        answer:
-          "Een eerste flow op klantvragen draait meestal binnen een maand, inclusief koppeling met je helpdesk.",
       },
     ],
     relatedCases: [],
@@ -239,15 +226,15 @@ export const useCases: readonly UseCase[] = [
     intro:
       "Administratie is het deel van de zorg dat niemand koos. Een agent maakt verslagen, urgentiebepaling en declaraties klaar, de zorgverlener houdt het oordeel.",
     metaDescription:
-      "Verslaglegging, intake, planning en declaraties ondersteunen met AI-agents in de zorg. Proces, cijfers en randvoorwaarden.",
+      "Verslaglegging, intake, planning en declaraties ondersteunen met AI-agents in de zorg. Zo ziet het proces eruit en welke randvoorwaarden er gelden.",
     problems: [
       {
         title: "Verslagen schuiven door naar de avond",
-        body: "Wat na het consult niet af is, komt na de dienst. Dat is precies waar de tijd verdwijnt.",
+        body: "Wat na het consult niet af is, schuift door naar na de dienst.",
       },
       {
         title: "Intakes zijn zelden compleet",
-        body: "Ontbrekende verwijzing of gegevens leveren twee extra rondjes op voordat er iets kan.",
+        body: "Een ontbrekende verwijzing of gegevens leveren extra rondes op voordat er iets kan.",
       },
       {
         title: "Planning valt elke dag om",
@@ -255,7 +242,7 @@ export const useCases: readonly UseCase[] = [
       },
       {
         title: "Declaraties komen terug",
-        body: "Een verkeerde code wordt pas weken later zichtbaar, als de afkeur binnenkomt.",
+        body: "Een verkeerde code wordt pas zichtbaar als de afkeur binnenkomt.",
       },
     ],
     solutions: [
@@ -275,11 +262,6 @@ export const useCases: readonly UseCase[] = [
         title: "Declaraties vooraf controleren",
         body: "Codes en tarieven worden getoetst voor het indienen; afwijkingen komen direct terug.",
       },
-    ],
-    numbers: [
-      { value: "15m", label: "Verslaglegging per consult nu" },
-      { value: "2m", label: "Controletijd met agent" },
-      { value: "80%", label: "Verslagen die zonder correctie akkoord gaan" },
     ],
     flows: [
       {
@@ -307,7 +289,7 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Hoe zit het met privacy en de AVG?",
         answer:
-          "Verwerking gebeurt binnen de EU, met een verwerkersovereenkomst en zonder dat gegevens gebruikt worden om modellen te trainen.",
+          "Dat leggen we vast voordat er iets gebouwd wordt: welke gegevens de agent ziet, waar ze verwerkt worden en hoe lang ze bewaard blijven.",
       },
       {
         question: "Neemt de agent beslissingen over zorg?",
@@ -317,7 +299,7 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Werkt dit met ons EPD?",
         answer:
-          "We koppelen op de API of op de export die je EPD biedt. Waar dat niet kan, werkt de agent naast het systeem en lever je met één klik aan.",
+          "De agent koppelt op de API of de export die je EPD biedt. Welke mogelijkheden jouw EPD heeft, bekijken we per situatie.",
       },
       {
         question: "Wat gebeurt er met opnames?",
@@ -336,13 +318,13 @@ export const useCases: readonly UseCase[] = [
     slug: "installatie",
     title: "AI-agents voor installatie en techniek",
     intro:
-      "Offertes en werkbonnen zijn de flessenhals tussen buiten werken en geld verdienen. Een agent maakt ze klaar terwijl de bus nog onderweg is.",
+      "Offertes en werkbonnen zijn de flessenhals tussen buiten werken en factureren. Een agent zet ze klaar op basis van de aanvraag, de notitie van de monteur en je eigen prijslijst.",
     metaDescription:
       "Offertes, werkbonnen, serviceplanning en bestellingen automatiseren met AI-agents voor installatie- en technische bedrijven.",
     problems: [
       {
         title: "Offertes wachten op de avond",
-        body: "Calculeren gebeurt na werktijd, dus de klant hoort pas dagen later iets.",
+        body: "Calculeren gebeurt na werktijd, dus de klant wacht op een reactie.",
       },
       {
         title: "Werkbonnen komen half binnen",
@@ -354,7 +336,7 @@ export const useCases: readonly UseCase[] = [
       },
       {
         title: "Onderdelen worden te laat besteld",
-        body: "Een tweede bezoek kost meer dan het onderdeel zelf.",
+        body: "Wat niet in de bus ligt, betekent een tweede bezoek.",
       },
     ],
     solutions: [
@@ -368,17 +350,12 @@ export const useCases: readonly UseCase[] = [
       },
       {
         title: "Planning op route, vaardigheid en voorraad",
-        body: "De agent kiest de monteur die het snelst en met de juiste kennis ter plaatse is.",
+        body: "De agent stelt een planning voor op basis van route, vaardigheden van de monteurs en voorraad.",
       },
       {
         title: "Bestellen zonder tussenstap",
         body: "Wat op de bon staat en niet in de bus ligt, gaat direct naar de leverancier.",
       },
-    ],
-    numbers: [
-      { value: "45m", label: "Doorlooptijd per offerte nu" },
-      { value: "6m", label: "Controletijd met agent" },
-      { value: "75%", label: "Offertes die dezelfde dag de deur uit gaan" },
     ],
     flows: [
       {
@@ -416,17 +393,12 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Werkt dit met ons planningspakket?",
         answer:
-          "We koppelen met de gangbare pakketten via API. Zonder koppeling werkt de agent via mail en export.",
+          "De agent koppelt via de API van je planningspakket. Heeft dat geen API, dan werkt hij via mail en export.",
       },
       {
         question: "Moeten monteurs een app leren?",
         answer:
           "Nee. Ze sturen hun notitie zoals ze dat nu doen; de agent maakt er een bon van.",
-      },
-      {
-        question: "Wanneer verdient dit zich terug?",
-        answer:
-          "Bij tien offertes per week meestal binnen drie maanden. In een kort gesprek rekenen we het voor jouw situatie door.",
       },
     ],
     relatedCases: [],
@@ -440,12 +412,12 @@ export const useCases: readonly UseCase[] = [
       "Dossiervoorbereiding, rapportages, offertetrajecten en het sorteren van de inbox automatiseren met AI-agents voor advies- en dienstverlening.",
     problems: [
       {
-        title: "Adviseurs lezen wat een stagiair kon samenvatten",
-        body: "Het dure uur gaat op aan doornemen in plaats van beoordelen.",
+        title: "Adviseurs besteden tijd aan doornemen",
+        body: "Stukken lezen en samenvatten gaat voor op het eigenlijke beoordelen.",
       },
       {
         title: "Rapportages zijn elke maand hetzelfde kunstje",
-        body: "Cijfers ophalen, plakken, toelichting schrijven. Drie dagen per maand, elke maand.",
+        body: "Cijfers ophalen, plakken, toelichting schrijven. Elke maand opnieuw.",
       },
       {
         title: "Voorstellen beginnen bij nul",
@@ -459,7 +431,7 @@ export const useCases: readonly UseCase[] = [
     solutions: [
       {
         title: "Samenvatting met bron",
-        body: "Elke stelling verwijst naar de pagina waar hij vandaan komt, zodat controleren sneller gaat dan lezen.",
+        body: "Elke stelling verwijst naar de pagina waar hij vandaan komt, zodat je hem kunt nalopen.",
       },
       {
         title: "Rapportage die zichzelf vult",
@@ -473,11 +445,6 @@ export const useCases: readonly UseCase[] = [
         title: "Inbox met voorsortering",
         body: "Intentie, urgentie en voorgesteld antwoord staan er al bij als je hem opent.",
       },
-    ],
-    numbers: [
-      { value: "40m", label: "Voorbereiding per dossier nu" },
-      { value: "5m", label: "Controletijd met agent" },
-      { value: "72%", label: "Dossiers waarbij de samenvatting ongewijzigd blijft" },
     ],
     flows: [
       {
@@ -505,7 +472,7 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Blijven onze stukken vertrouwelijk?",
         answer:
-          "Ja. Verwerking binnen de EU, met verwerkersovereenkomst, en je documenten worden niet gebruikt om modellen te trainen.",
+          "Dat leggen we vast voordat er iets gebouwd wordt: welke stukken de agent ziet, waar ze verwerkt worden en wie erbij kan.",
       },
       {
         question: "Hoe weten we dat een samenvatting klopt?",
@@ -525,7 +492,7 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Vervangt dit mensen?",
         answer:
-          "Het haalt voorbereidend werk weg. In de trajecten die wij deden ging de vrijgekomen tijd naar meer dossiers per adviseur.",
+          "Nee. De agent doet voorbereidend werk; het oordeel en het advies blijven bij de adviseur.",
       },
     ],
     relatedCases: [],
@@ -558,7 +525,7 @@ export const useCases: readonly UseCase[] = [
     solutions: [
       {
         title: "Signaal, context, actie",
-        body: "Elke agent die we bouwen volgt dezelfde vijf stappen; alleen de inhoud verschilt.",
+        body: "Een agent volgt vaste stappen: een signaal komt binnen, hij haalt de context op en zet de actie uit.",
       },
       {
         title: "Regels expliciet maken",
@@ -572,11 +539,6 @@ export const useCases: readonly UseCase[] = [
         title: "Zelf achter dingen aan",
         body: "Termijnen bewaken en herinneren is precies wat een agent zonder klagen doet.",
       },
-    ],
-    numbers: [
-      { value: "5", label: "Stappen in elke flow die we bouwen" },
-      { value: "4-6", label: "Weken tot een eerste werkende agent" },
-      { value: "6x", label: "Anthropic-gecertificeerden in het team" },
     ],
     flows: [
       {
@@ -604,7 +566,7 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Hoe weet ik of mijn proces geschikt is?",
         answer:
-          "Als je het in stappen kunt uitleggen en het gebeurt meer dan tien keer per week, is het een kandidaat.",
+          "Als je het in stappen kunt uitleggen en het vaak terugkomt, is het een kandidaat.",
       },
       {
         question: "Moeten we eerst onze data op orde hebben?",
@@ -614,7 +576,7 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Wat als het niet werkt?",
         answer:
-          "We beginnen met één flow en meten mee. Levert die niets op, dan stop je zonder een platform te hebben gekocht.",
+          "We beginnen met één flow. Blijkt die niet te werken, dan stop je zonder dat er een groot systeem is neergezet.",
       },
       {
         question: "Bouwen jullie ook door op wat er al staat?",
@@ -624,7 +586,7 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Wat is de eerste stap?",
         answer:
-          "Een gesprek van een half uur over het proces dat de meeste tijd kost. Daarna weet je of het loont.",
+          "Een gesprek van een half uur over het proces dat de meeste tijd kost.",
       },
     ],
     relatedCases: [],
@@ -638,9 +600,9 @@ export function getUseCase(slug: string): UseCase | undefined {
 export function getBranche(slug: BrancheSlug): {
   name: string;
   icon: AgencyIcon;
-  result: string;
+  summary: string;
 } {
   const branche = branches.find((item) => item.slug === slug);
   if (!branche) throw new Error(`Onbekende branche: ${slug}`);
-  return { name: branche.name, icon: branche.icon, result: branche.result };
+  return { name: branche.name, icon: branche.icon, summary: branche.summary };
 }

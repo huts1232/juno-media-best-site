@@ -29,19 +29,6 @@ export function UseCaseDetail({ item }: UseCaseDetailProps) {
         id="use-case-title"
       />
 
-      <section className="use-case__numbers" aria-label={useCasesIndex.sections.numbers}>
-        <div className="site-container">
-          <dl className="use-case__number-grid">
-            {item.numbers.map((number) => (
-              <div key={number.label} className="use-case__number">
-                <dt>{number.label}</dt>
-                <dd className="tabular-nums">{number.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
       <section className="use-case__split" aria-labelledby="use-case-problems">
         <div className="site-container use-case__split-inner">
           <div>
@@ -103,7 +90,7 @@ export function UseCaseDetail({ item }: UseCaseDetailProps) {
             <h2 id="use-case-next" className="use-case__heading">
               {useCasesIndex.sections.next}
             </h2>
-            <p>{branche.result}</p>
+            <p>{branche.summary}</p>
             <Link className="agent-button" href={site.primaryCta.href}>
               {site.primaryCta.label}
             </Link>
