@@ -156,12 +156,6 @@ export const site = {
       },
     },
   },
-  cookie: {
-    message: "We gebruiken cookies om de site te verbeteren.",
-    rejectLabel: "Weigeren",
-    acceptLabel: "Accepteren",
-    ariaLabel: "Cookievoorkeuren",
-  },
   footer: {
     /** Null zolang het adres in content/contact.ts nog TBD is. */
     email: isFilled(contact.email) ? contact.email : null,
