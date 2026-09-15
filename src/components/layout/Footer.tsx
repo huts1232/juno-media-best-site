@@ -17,7 +17,6 @@ type FooterColumn = {
 };
 
 type FooterContent = {
-  email: string;
   location: string;
   copyright: string;
   columns: readonly FooterColumn[];
@@ -113,9 +112,6 @@ export function Footer({ content, brandName, socialLabel, socialLinks }: FooterP
         </div>
 
         <div className="site-footer__contact">
-          <a href={`mailto:${content.email}`} className="site-footer__email">
-            {content.email}
-          </a>
           <nav className="site-footer__social" aria-label={socialLabel}>
             {socialLinks.map((link) => (
               <SocialIconLink key={`${link.label}-${link.href}`} link={link} />

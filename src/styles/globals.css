@@ -1896,33 +1896,11 @@ h1 {
   background-size: 100% 1px;
 }
 
+/* Alleen nog de sociale links, rechts uitgelijnd boven de onderregel. */
 .site-footer__contact {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding-block: var(--space-9) var(--space-6);
-}
-
-.site-footer__email {
-  display: inline;
-  max-width: 100%;
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 8vw, 7.5rem);
-  font-weight: 500;
-  line-height: .9;
-  letter-spacing: 0;
-  overflow-wrap: anywhere;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 2px;
-  transition: background-size var(--dur-base) var(--ease-out-expo);
-}
-
-.site-footer__email:hover {
-  background-size: 100% 2px;
+  justify-content: flex-end;
+  padding-block: var(--space-6);
 }
 
 .site-footer__social {
@@ -2354,13 +2332,12 @@ h1 {
   }
 
   .site-footer__contact {
-    display: block;
-    padding-block: var(--space-8) var(--space-5);
+    justify-content: flex-start;
+    padding-block: var(--space-5);
   }
 
   .site-footer__social {
     justify-content: flex-start;
-    margin-top: var(--space-5);
   }
 }
 
@@ -2759,13 +2736,6 @@ h1 {
     margin-bottom: var(--space-3);
   }
 
-  .site-footer__contact {
-    padding-block: var(--space-7) var(--space-5);
-  }
-
-  .site-footer__email {
-    font-size: clamp(2.35rem, 12vw, 3.6rem);
-  }
 
   .site-footer__social-link {
     width: 3rem;
