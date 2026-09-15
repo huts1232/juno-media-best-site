@@ -44,9 +44,6 @@ export const site = {
   ],
   pages: {
     home: {
-      eyebrow: "Juno Media",
-      title: "Digitale lanceringen in startuptempo",
-      intro: "Tijdelijke homepage voor de gefaseerde bouw.",
       hero: {
         titleLines: ["In 2030 draait elk bedrijf op", "AI-werknemers."],
         accentLineIndex: 1,
@@ -56,15 +53,6 @@ export const site = {
           src: "/media/hero.mp4",
         },
         scrollLabel: "Scrol",
-      },
-      showreel: {
-        ariaLabel: "Showreel van Juno Media",
-        poster: "/assets/showreel-poster.svg",
-        src: "",
-        lockup: {
-          eyebrow: "Showreel 2026",
-          title: "Lanceringen die blijven groeien",
-        },
       },
       stats: {
         heading: "Cijfers",

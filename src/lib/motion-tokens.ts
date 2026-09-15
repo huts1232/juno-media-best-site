@@ -1,12 +1,3 @@
-export const reveal = {
-  y: 40,
-  opacity: 0,
-  duration: 1,
-  ease: "expo.out",
-} as const;
-
-export const revealStagger = 0.08;
-
 export const scrollTriggerDefault = {
   start: "top 85%",
   once: true,
@@ -128,24 +119,6 @@ export const heroMouse = {
   maxOffset: 18,
   duration: 0.8,
   ease: "power2.out",
-} as const;
-
-export const statementMotion = {
-  triggerStart: "top 75%",
-  line: {
-    yPercent: 100,
-    clipPath: "inset(0 0 100% 0)",
-    duration: 1,
-    ease: "expo.out",
-    stagger: 0.08,
-  },
-  floating: {
-    speed: 0.2,
-    yPercent: -20,
-    scrub: 1,
-    start: "top bottom",
-    end: "bottom top",
-  },
 } as const;
 
 export const statsMotion = {
@@ -282,14 +255,6 @@ export const footerMotion = {
   columnStagger: 0.06,
 } as const;
 
-export const webflowEaseMap = {
-  ease: "power1.inOut",
-  easeOut: "power2.out",
-  outQuad: "power2.out",
-  outQuart: "power4.out",
-  outExpo: "expo.out",
-} as const;
-
 export const statsCardsMotion = {
   desktopQuery: "(min-width: 768px)",
   mobileQuery: "(max-width: 767px)",
@@ -319,24 +284,13 @@ export const servicesBentoMotion = {
     ease: "power2.out",
     stagger: 0.08,
   },
-  card: {
-    y: 50,
-    duration: 1,
-    ease: "expo.out",
-  },
-  /** Interne visual-animatie start iets na de kaartreveal. */
+  /** Lijnen van icoon en illustratie starten iets na de kaartreveal. */
   innerDelay: 0.2,
   /** Lijnen van icoon en illustratie tekenen zich per kaart. */
   draw: {
     duration: 1.1,
     ease: "power2.inOut",
     stagger: 0.08,
-  },
-  platformParallax: {
-    travel: 26,
-    start: "top bottom",
-    end: "bottom top",
-    scrub: 1,
   },
 } as const;
 
@@ -409,12 +363,6 @@ export const stickyCtaMotion = {
     duration: 0.3,
     ease: "power2.out",
   },
-} as const;
-
-export const heroScrollIndicator = {
-  /** Verdwijnt voorbij 60vh, zodat hij de floating CTA niet overlapt. */
-  startFactor: 0.6,
-  duration: 0.3,
 } as const;
 
 export const certificationBarMotion = {
