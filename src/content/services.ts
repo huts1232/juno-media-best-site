@@ -79,7 +79,7 @@ const DIENSTEN_LABEL = "Diensten";
 /** Homepage-bento. Bewust zonder eyebrow: de kop zegt het al. */
 export const servicesBento = {
   id: "diensten",
-  heading: "Wat we voor je bouwen",
+  heading: "Wat bouwen we voor je",
   listLabel: DIENSTEN_LABEL,
   items: diensten,
 } as const;
