@@ -5022,12 +5022,13 @@ html[data-intro="play"] .intro-overlay [data-logo-fill] {
 
 /* ── Speed compare (BeforeAfter) ───────────────────────────────────────────
    Kop over de volle containerbreedte op één regel: de fontgrootte is de
-   containerbreedte gedeeld door de breedte van de kop in em. Gemeten 13,8em in
-   het font dat nu rendert; 14,1 laat ruimte voor een klassieke scrollbalk.
-   Opnieuw meten als de kop of het display-font wijzigt. Onder 992px mag hij
-   gebalanceerd afbreken. */
+   containerbreedte gedeeld door de breedte van de kop in em. Gemeten 15,78em in
+   ITC Avant Garde Md; 16,1 laat ruimte voor een klassieke scrollbalk. De
+   fallback (Arial met size-adjust) loopt tijdens de font-swap binnen die
+   marge. Opnieuw meten als de kop of het display-font wijzigt. Onder 992px mag
+   hij gebalanceerd afbreken. */
 .speed-compare {
-  --speed-heading-em: 14.1;
+  --speed-heading-em: 16.1;
   --speed-manual: var(--color-ink);
   --speed-agent: var(--color-accent);
   padding-block: var(--space-10);

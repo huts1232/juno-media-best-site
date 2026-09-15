@@ -10,41 +10,22 @@ import { Cursor } from "@/components/ui/Cursor";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
+/**
+ * ITC Avant Garde Md, het enige gewicht dat de site gebruikt (body en koppen
+ * staan op 500; font-synthesis staat uit, dus zwaardere gewichten renderen ook
+ * als Md). Preload, want het LCP-element is een woord uit de hero-kop.
+ *
+ * De variabele staat op <html> en niet op <body>: tokens.css leest hem op
+ * :root. Op body was hij daar ongedefinieerd, waardoor --font-display en
+ * --font-body ongeldig werden en de hele site op het systeemfont terugviel.
+ */
 const avantGarde = localFont({
-  src: [
-    {
-      path: "../styles/fonts/ITCAvantGardeStd-Md.ttf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../styles/fonts/ITCAvantGardeStd-Bk.woff",
-      weight: "400",
-      style: "normal",
-    },
-  ],
+  src: "../styles/fonts/ITCAvantGardeStd-Md.woff2",
+  weight: "500",
+  style: "normal",
   variable: "--font-itc-avant-garde-md",
   display: "swap",
-  preload: false,
-  adjustFontFallback: "Arial",
-});
-
-const avantGardeCondensed = localFont({
-  src: [
-    {
-      path: "../styles/fonts/ITCAvantGardeStd-BkCn.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../styles/fonts/ITCAvantGardeStd-MdCn.ttf",
-      weight: "500",
-      style: "normal",
-    },
-  ],
-  variable: "--font-itc-avant-garde-cn",
-  display: "swap",
-  preload: false,
+  preload: true,
   adjustFontFallback: "Arial",
 });
 
@@ -60,8 +41,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={site.locale}>
-      <body className={`${avantGarde.variable} ${avantGardeCondensed.variable}`}>
+    <html lang={site.locale} className={avantGarde.variable}>
+      <body>
         <SmoothScroll>
           <Nav
             brand={site.brand}
