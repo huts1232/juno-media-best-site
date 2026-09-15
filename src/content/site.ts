@@ -146,7 +146,17 @@ export const site = {
       form: {
         ariaLabel: "Projectaanvraag",
         submitLabel: "Verstuur aanvraag",
-        success: "Dank je. We nemen contact op met een gerichte volgende stap.",
+        sendingLabel: "Bezig met versturen...",
+        success: "Je aanvraag is verstuurd. We nemen contact op met een gerichte volgende stap.",
+        honeypotLabel: "Laat dit veld leeg",
+        /** Getoond als de server de aanvraag niet kon versturen; nooit een succes. */
+        failure: {
+          error: "Versturen lukte niet. Probeer het zo opnieuw, of plan direct een gesprek.",
+          unavailable: "Het formulier werkt op dit moment niet. Plan direct een gesprek, dan spreken we elkaar zo.",
+          rate: "Je hebt het formulier vaak achter elkaar verstuurd. Probeer het over een uur opnieuw, of plan direct een gesprek.",
+          calendlyLabel: "Plan een gesprek",
+          calendlyHref: contact.calendly,
+        },
         fields: {
           name: {
             label: "Naam",
@@ -173,6 +183,7 @@ export const site = {
         errors: {
           name: "Vul je naam in.",
           email: "Vul een geldig e-mailadres in.",
+          company: "Houd de bedrijfsnaam korter.",
           budget: "Kies een budget.",
           message: "Vertel kort waar je hulp bij nodig hebt.",
         },

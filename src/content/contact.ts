@@ -6,7 +6,9 @@ import { type Fillable, isFilled, TBD } from "@/lib/tbd";
  *
  * Mail en telefoon zijn TBD tot JUNO ze aanlevert: een TBD-waarde rendert
  * nergens, dus er staat geen link naar een adres dat niet bestaat. Vul ze hier
- * in, dan verschijnen ze vanzelf in de footer en het mobiele menu.
+ * in, dan verschijnen ze vanzelf in de footer en het mobiele menu. `email` is
+ * ook de ontvanger van het contactformulier; zolang die TBD is, geeft het
+ * formulier een foutmelding in plaats van een succes.
  *
  * Social: alleen accounts die echt bestaan. Staat er geen, dan rendert er ook
  * geen social-rij. Ondersteund zijn LinkedIn en Instagram.
@@ -23,6 +25,8 @@ export const contact = {
   /** Zoals hij op de site staat, bijvoorbeeld "06 12 34 56 78". */
   phone: TBD as Fillable,
   calendly: "https://calendly.com/juleskorstanje/30min",
+  /** Afzender van formuliermails. Het domein is geverifieerd in Resend. */
+  formSender: "Juno Media contactformulier <formulier@juno-media.nl>",
   legalName: "JUNO B.V.",
   kvk: "92813089",
   socialLinks: [] as readonly SocialLink[],

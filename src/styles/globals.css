@@ -563,11 +563,37 @@ h1 {
   color: var(--color-bg);
 }
 
-.contact-success {
+.contact-submit:disabled {
+  cursor: progress;
+  opacity: .6;
+}
+
+.contact-success,
+.contact-failure {
   max-width: 26rem;
   color: var(--color-ink);
   font-size: var(--fs-caption);
   line-height: var(--lh-normal);
+}
+
+.contact-failure {
+  color: #ff613e;
+}
+
+.contact-failure__link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Honeypot: wel in de DOM en invulbaar voor bots, weg voor mensen. */
+.contact-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .nav-link-underline {
