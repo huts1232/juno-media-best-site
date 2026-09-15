@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap } from "@/lib/gsap";
 import { scrollTriggerDefault, splitTextReveal } from "@/lib/motion-tokens";
@@ -123,12 +123,15 @@ export function SplitText({ text, className }: SplitTextProps) {
           <span key={`line-${lineIndex}-${line.join("-")}`} className="split-text__line">
             <span className="split-text__line-inner">
               {line.map((word, wordIndex) => (
-                <span key={`${lineIndex}-${word}-${wordIndex}`} className="split-text__word">
-                  <span data-split-word-inner className="split-text__word-inner">
-                    {word}
+                <Fragment key={`${lineIndex}-${word}-${wordIndex}`}>
+                  <span className="split-text__word">
+                    <span data-split-word-inner className="split-text__word-inner">
+                      {word}
+                    </span>
                   </span>
+                  {/* Buiten het inline-block: een spatie aan het eind ervan valt weg. */}
                   {wordIndex < line.length - 1 ? " " : null}
-                </span>
+                </Fragment>
               ))}
             </span>
           </span>

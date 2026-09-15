@@ -10,7 +10,8 @@ export const parallax = {
 } as const;
 
 export const splitTextReveal = {
-  yPercent: 110,
+  /** 140: het woordmasker loopt .3em onder de regel door (zie .split-text__word). */
+  yPercent: 140,
   duration: 1,
   ease: "expo.out",
   stagger: 0.06,

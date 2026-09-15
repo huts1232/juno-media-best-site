@@ -193,10 +193,15 @@ h1 {
   margin-top: .45rem;
 }
 
+/* Line-height 1.08 en padding-bottom om dezelfde reden als .heading-hero: bij
+   1.0 vielen de staarten van g, j en p buiten de regel en knipte het
+   woordmasker ze af. */
 .page-hero__title {
   grid-column: 4 / span 8;
   max-width: 10ch;
   min-height: 4em;
+  padding-bottom: .12em;
+  line-height: 1.08;
   letter-spacing: 0;
 }
 
@@ -1703,13 +1708,20 @@ h1 {
   width: 100%;
 }
 
+/* Geen overflow: hidden op de regel; het masker zit alleen op het woord. */
 .split-text__line {
   display: block;
-  overflow: hidden;
+  overflow: visible;
 }
 
+/* Woordmasker van de reveal, zelfde aanpak als .hero-heading-word: padding maakt
+   het maskervak ruimer dan de regel (puntjes, staarten, de haak van de j) en de
+   even grote negatieve marge heft dat in de layout op. De spatie staat buiten
+   dit inline-block (SplitText.tsx), anders valt hij weg. */
 .split-text__word {
   overflow: hidden;
+  padding: .24em .1em .3em;
+  margin: -.24em -.1em -.3em;
   vertical-align: top;
 }
 
