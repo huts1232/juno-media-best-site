@@ -8,7 +8,6 @@ import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { ServicesBento } from "@/components/sections/ServicesBento";
 import { Stages } from "@/components/sections/Stages";
-import { StatsCards } from "@/components/sections/StatsCards";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { cases, casesSection } from "@/content/cases";
 import { faq } from "@/content/faq";
@@ -24,7 +23,6 @@ export default function Home() {
       <ClientLogos />
       <ServicesBento content={servicesBento} />
       <CertificationBar />
-      <StatsCards content={site.pages.home.stats} />
       <BeforeAfter />
       <Stages />
       <CaseAccordion content={casesSection} items={cases} />

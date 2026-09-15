@@ -1,18 +1,12 @@
 "use client";
 
 import { type MouseEvent } from "react";
-import { CountUp } from "@/components/ui/CountUp";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { getActiveLenis } from "@/lib/lenis";
 
 type AboutAnchor = {
   label: string;
   href: string;
-};
-
-type AboutNumber = {
-  value: string;
-  label: string;
 };
 
 type AboutValue = {
@@ -24,11 +18,6 @@ type AboutSectionsProps = {
   content: {
     anchorsLabel: string;
     anchors: readonly AboutAnchor[];
-    numbers: {
-      eyebrow: string;
-      heading: string;
-      items: readonly AboutNumber[];
-    };
     mission: {
       eyebrow: string;
       heading: string;
@@ -85,27 +74,6 @@ export function AboutSections({ content }: AboutSectionsProps) {
           ))}
         </nav>
       </div>
-
-      <section id="cijfers" className="about-section about-section--numbers" aria-labelledby="about-numbers-title">
-        <div className="site-container about-section__grid">
-          <div className="about-section__intro">
-            <p className="eyebrow">{content.numbers.eyebrow}</p>
-            <h2 id="about-numbers-title" className="about-section__heading">
-              {content.numbers.heading}
-            </h2>
-          </div>
-          <dl className="about-numbers">
-            {content.numbers.items.map((item) => (
-              <div key={`${item.value}-${item.label}`} className="about-number">
-                <dt className="about-number__label">{item.label}</dt>
-                <dd className="about-number__value">
-                  <CountUp value={item.value} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
 
       <section id="missie" className="about-section" aria-labelledby="about-mission-title">
         <div className="site-container about-section__grid">

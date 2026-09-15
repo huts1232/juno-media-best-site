@@ -49,9 +49,7 @@ export function CertificationBar() {
       <div className="site-container certification-bar__inner">
         <p className="certification-bar__claim" data-certification-item>
           <AgencyIcon name={certificationBar.claim.icon} className="certification-bar__icon" />
-          <span>
-            <strong>{certificationBar.claim.count}</strong> {certificationBar.claim.label}
-          </span>
+          <span>{certificationBar.claim.label}</span>
         </p>
         <ul className="certification-bar__badges" aria-label={certificationBar.badgesLabel}>
           {certificationBar.badges.map((badge) => (

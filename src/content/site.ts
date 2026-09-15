@@ -54,31 +54,6 @@ export const site = {
         },
         scrollLabel: "Scrol",
       },
-      stats: {
-        heading: "Cijfers",
-        items: [
-          {
-            value: "48+",
-            label: "Opgeleverde lanceringen",
-            badge: { kind: "pill", label: "Sinds 2019" },
-          },
-          {
-            value: "96%",
-            label: "Klantbehoud bij actieve partners",
-            badge: { kind: "avatars", label: "4 partnerteams", initials: ["AB", "MK", "JD", "RS"] },
-          },
-          {
-            value: "$12 mln",
-            label: "Pijplijn beïnvloed door lanceringen",
-            badge: { kind: "trend", label: "+34% op jaarbasis" },
-          },
-          {
-            value: "7+",
-            label: "Vaste lanceerteams",
-            badge: { kind: "pill", label: "3 tijdzones" },
-          },
-        ],
-      },
       ctaBanner: {
         statement: "Klaar voor een scherper digitaal systeem?",
         support: "Kom met een product, campagne of herpositionering, dan bepalen we samen de volgende gerichte stap.",
@@ -131,20 +106,10 @@ export const site = {
       intro: "Tijdelijke tekst voor de over-ons-pagina.",
       anchorsLabel: "Secties op deze pagina",
       anchors: [
-        { label: "Cijfers", href: "#cijfers" },
         { label: "Missie", href: "#missie" },
         { label: "Waarden", href: "#waarden" },
         { label: "Klanten", href: "#klanten" },
       ],
-      numbers: {
-        eyebrow: "Cijfers",
-        heading: "Compact team, meetbaar resultaat",
-        items: [
-          { value: "12+", label: "Gerichte sprints per kwartaal" },
-          { value: "4", label: "Kerndisciplines in elk project" },
-          { value: "96%", label: "Klantbehoud over lopende projecten" },
-        ],
-      },
       mission: {
         eyebrow: "Missie",
         heading: "Complexe lanceringen helder maken voordat ze snel gaan.",

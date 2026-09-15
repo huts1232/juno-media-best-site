@@ -37,7 +37,6 @@ export const intro = {
 
 export const certificationBar = {
   claim: {
-    count: "6×",
     label: "Anthropic-gecertificeerd",
     icon: "certificate" as AgencyIcon,
   },
@@ -56,9 +55,9 @@ export const certificationBar = {
  * ------------------------------------------------------------------ */
 
 /**
- * Twee tracks door dezelfde zes stappen. `seconds[i]` hoort bij `steps[i]`;
- * totalen en tussenstanden rekent de component uit, zodat er geen tweede
- * bron voor hetzelfde getal is.
+ * Twee tracks door dezelfde zes stappen. Bewust zonder tijden: er is geen
+ * gemeten proces, dus de sectie toont alleen de stappen en welke track
+ * eerder klaar is. Komt er een meting met bron, dan kunnen de tijden terug.
  */
 export const beforeAfter = {
   heading: "Hetzelfde proces, twee snelheden",
@@ -75,12 +74,10 @@ export const beforeAfter = {
     {
       id: "manual",
       label: "Handmatig",
-      seconds: [1_200, 2_700, 2_100, 3_600, 3_000, 3_000],
     },
     {
       id: "agent",
       label: "Met agent",
-      seconds: [8, 22, 15, 45, 62, 40],
     },
   ],
 } as const;

@@ -121,19 +121,6 @@ export const heroMouse = {
   ease: "power2.out",
 } as const;
 
-export const statsMotion = {
-  triggerStart: "top 75%",
-  count: {
-    duration: 1.6,
-    ease: "power2.out",
-  },
-  divider: {
-    duration: 0.8,
-    ease: "power2.out",
-    stagger: 0.1,
-  },
-} as const;
-
 export const serviceMotion = {
   desktopQuery: "(min-width: 1024px)",
   mobileQuery: "(max-width: 1023px)",
@@ -253,26 +240,6 @@ export const footerMotion = {
   columnDuration: 0.8,
   columnEase: "power2.out",
   columnStagger: 0.06,
-} as const;
-
-export const statsCardsMotion = {
-  desktopQuery: "(min-width: 768px)",
-  mobileQuery: "(max-width: 767px)",
-  triggerStart: "top 88%",
-  /** Ruststand per kaart, ook als --rest-rotate op het element gezet. */
-  restRotate: [-1.5, 1, -2, 2.5],
-  desktop: {
-    x: 180,
-    y: 60,
-    rotate: 10,
-    duration: 1.2,
-    ease: "expo.out",
-  },
-  mobile: {
-    y: 40,
-    duration: 0.9,
-    ease: "expo.out",
-  },
 } as const;
 
 export const servicesBentoMotion = {
