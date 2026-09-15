@@ -249,17 +249,11 @@ export const caseStackMotion = {
 } as const;
 
 export const testimonialMotion = {
-  cardWidthDesktop: 380,
-  cardWidthMobile: "85vw",
-  snapDuration: 0.65,
-  snapEase: "power2.out",
-  dragInertia: 420,
-  dragThreshold: 3,
-  revealY: 34,
-  revealDuration: 0.9,
-  revealEase: "power2.out",
-  revealStagger: 0.08,
-  triggerStart: "top 82%",
+  triggerStart: "top 80%",
+  y: 28,
+  duration: 0.9,
+  ease: "power2.out",
+  stagger: 0.08,
 } as const;
 
 export const ctaMotion = {
