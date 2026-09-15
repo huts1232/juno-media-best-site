@@ -1,139 +1,142 @@
 "use client";
 
-import Link from "next/link";
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, LazyMotion } from "framer-motion";
+import * as m from "framer-motion/m";
+import { type KeyboardEvent, useRef, useState } from "react";
+import { type PhaseVariant, phases, phasesSection } from "@/content/phases";
+import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { gsap } from "@/lib/gsap";
+import { phasesMotion } from "@/lib/motion-tokens";
 
-type StageItem = {
-  title: string;
-  body: string;
-  result: string;
-  link: {
-    label: string;
-    href: string;
+const loadFramerFeatures = () => import("@/lib/framer-features").then((mod) => mod.default);
+
+/**
+ * Projectfases als lineaire flow van acht stappen, met een toggle tussen het
+ * websitetraject en het agenttraject. De stappen zelf blijven staan; bij het
+ * wisselen fadet alleen tekst die echt anders is, zodat gelijke titels niet
+ * knipperen.
+ *
+ * GSAP doet de eenmalige scroll-reveal (lijn tekent, stappen komen op), Framer
+ * Motion de tekstwissel. Ze raken verschillende elementen.
+ */
+export function Stages() {
+  const rootRef = useRef<HTMLElement | null>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [variant, setVariant] = useState<PhaseVariant>(phasesSection.variants[0].id);
+  const reducedMotion = useReducedMotion();
+  const items = phases[variant];
+
+  useIsomorphicLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const scrollTrigger = { trigger: root, start: phasesMotion.triggerStart, once: true };
+
+      gsap.from("[data-phase-line]", {
+        scale: 0,
+        duration: phasesMotion.line.duration,
+        ease: phasesMotion.line.ease,
+        scrollTrigger,
+      });
+
+      gsap.from("[data-phase]", {
+        y: phasesMotion.step.y,
+        autoAlpha: 0,
+        duration: phasesMotion.step.duration,
+        ease: phasesMotion.step.ease,
+        stagger: phasesMotion.step.stagger,
+        scrollTrigger,
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = phasesSection.variants.length;
+    const next =
+      event.key === "ArrowRight" ? (index + 1) % count : event.key === "ArrowLeft" ? (index - 1 + count) % count : -1;
+    if (next === -1) return;
+
+    event.preventDefault();
+    setVariant(phasesSection.variants[next].id);
+    tabRefs.current[next]?.focus();
   };
-};
 
-type StagesProps = {
-  content: {
-    heading: string;
-    items: readonly StageItem[];
-  };
-};
-
-export function Stages({ content }: StagesProps) {
-  const listRef = useRef<HTMLDivElement | null>(null);
-  const [progress, setProgress] = useState(0);
-
-  const updateProgress = useCallback(() => {
-    const list = listRef.current;
-    if (!list) return;
-
-    const maxScroll = list.scrollWidth - list.clientWidth;
-    setProgress(maxScroll > 0 ? list.scrollLeft / maxScroll : 0);
-  }, []);
-
-  useEffect(() => {
-    updateProgress();
-
-    const list = listRef.current;
-    if (!list) return;
-
-    let frame = 0;
-    const onScroll = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(updateProgress);
-    };
-
-    const onResize = () => updateProgress();
-
-    list.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      list.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [updateProgress]);
+  const swap = reducedMotion
+    ? { initial: false as const, animate: { opacity: 1 }, exit: { opacity: 1 } }
+    : {
+        initial: { opacity: 0, y: phasesMotion.swap.y },
+        animate: { opacity: 1, y: 0, transition: { duration: phasesMotion.swap.duration, ease: phasesMotion.swap.ease } },
+        exit: { opacity: 0, y: -phasesMotion.swap.y, transition: { duration: phasesMotion.swap.exitDuration } },
+      };
 
   return (
-    <section className="stages-section" aria-labelledby="home-stages-title">
-      <div className="site-container" style={{ "--stages-progress": progress } as CSSProperties}>
-        <div className="stages-header">
-          <h2 id="home-stages-title" className="sr-only">
-            {content.heading}
-          </h2>
-          <p className="eyebrow">{content.heading}</p>
+    <section ref={rootRef} className="phases" aria-labelledby="phases-title">
+      <div className="site-container">
+        <div className="phases__header">
+          <div>
+            <p className="eyebrow">{phasesSection.eyebrow}</p>
+            <h2 id="phases-title" className="phases__heading">
+              {phasesSection.heading}
+            </h2>
+          </div>
+
+          <div className="phases__toggle" role="tablist" aria-label={phasesSection.toggleLabel}>
+            {phasesSection.variants.map((option, index) => {
+              const selected = option.id === variant;
+              return (
+                <button
+                  key={option.id}
+                  ref={(node) => {
+                    tabRefs.current[index] = node;
+                  }}
+                  id={`phases-tab-${option.id}`}
+                  type="button"
+                  role="tab"
+                  className="phases__toggle-option"
+                  aria-selected={selected}
+                  aria-controls="phases-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setVariant(option.id)}
+                  onKeyDown={(event) => onTabKeyDown(event, index)}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <div ref={listRef} className="stages-list">
-          {content.items.map((item, index) => (
-            <article key={item.title} className="stage-card">
-              <div className="stage-card__media" aria-hidden="true">
-                <StageVisual index={index} />
-              </div>
-              <div className="stage-card__content">
-                <h3 className="stage-card__title">{item.title}</h3>
-                <p className="stage-card__body">{item.body}</p>
-                <p className="stage-card__result">{item.result}</p>
-                <Link href={item.link.href} className="stage-card__link">
-                  <span>{item.link.label}</span>
-                  <svg aria-hidden="true" viewBox="0 0 16 16" focusable="false">
-                    <path
-                      d="M3 8h9M8.5 3.5 13 8l-4.5 4.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="1.8"
-                    />
-                  </svg>
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="stages-progress" aria-hidden="true">
-          <span />
-        </div>
+
+        <LazyMotion features={loadFramerFeatures} strict>
+          <div id="phases-panel" role="tabpanel" aria-labelledby={`phases-tab-${variant}`} className="phases__panel">
+            <span className="phases__line" data-phase-line aria-hidden="true" />
+            <ol className="phases__list">
+              {items.map((phase, index) => (
+                <li key={index} className="phase" data-phase>
+                  <span className="phase__marker" aria-hidden="true">
+                    <span className="phase__index tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                  </span>
+                  <div className="phase__copy">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <m.h3 key={phase.title} className="phase__title" {...swap}>
+                        {phase.title}
+                      </m.h3>
+                    </AnimatePresence>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <m.p key={phase.body} className="phase__body" {...swap}>
+                        {phase.body}
+                      </m.p>
+                    </AnimatePresence>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </LazyMotion>
       </div>
     </section>
-  );
-}
-
-function StageVisual({ index }: { index: number }) {
-  const variants = [
-    {
-      circle: "var(--brand-light)",
-      accent: "#1f7fb8",
-      path: "M58 166C90 82 140 61 190 104s91 44 130-26",
-    },
-    {
-      circle: "#1f7fb8",
-      accent: "var(--brand-light)",
-      path: "M54 104h254M54 158h172M54 212h224",
-    },
-    {
-      circle: "#fff",
-      accent: "var(--brand-light)",
-      path: "M76 210 156 110l62 70 70-102",
-    },
-  ];
-  const visual = variants[index % variants.length];
-
-  return (
-    <svg viewBox="0 0 380 280" aria-hidden="true" focusable="false">
-      <rect width="380" height="280" rx="8" fill="#101010" />
-      <circle cx="276" cy="86" r="84" fill={visual.circle} opacity=".22" />
-      <circle cx="136" cy="198" r="66" fill={visual.accent} opacity=".22" />
-      <path
-        d={visual.path}
-        fill="none"
-        stroke={visual.accent}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="14"
-      />
-      <path d="M52 238h276" stroke="#fff" strokeLinecap="round" strokeOpacity=".35" strokeWidth="2" />
-    </svg>
   );
 }

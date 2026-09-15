@@ -28,7 +28,7 @@ export default function Home() {
       <CertificationBar />
       <StatsCards content={site.pages.home.stats} />
       <BeforeAfter />
-      <Stages content={site.pages.home.stages} />
+      <Stages />
       <ServicesBento content={servicesBento} />
       <CasesGrid content={casesSection} items={cases} />
       <Testimonials content={testimonials} />

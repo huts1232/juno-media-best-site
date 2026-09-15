@@ -368,6 +368,27 @@ export const speedTracksMotion = {
   agentLead: 3.2,
 } as const;
 
+/** Projectfases: eenmalige reveal bij scrollen en de tekstwissel van de toggle. */
+export const phasesMotion = {
+  triggerStart: "top 70%",
+  line: {
+    duration: 1.4,
+    ease: "expo.out",
+  },
+  step: {
+    y: 24,
+    duration: 0.8,
+    ease: "expo.out",
+    stagger: 0.07,
+  },
+  swap: {
+    y: 8,
+    duration: 0.35,
+    exitDuration: 0.18,
+    ease: [0.16, 1, 0.3, 1],
+  },
+} as const;
+
 export const stickyCtaMotion = {
   desktopQuery: "(min-width: 768px)",
   y: 60,
