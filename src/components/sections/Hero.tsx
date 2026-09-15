@@ -12,7 +12,12 @@ type HeroContent = {
   titleLines: readonly string[];
   /** Index in titleLines dat in het lichte merkblauw wordt gezet. */
   accentLineIndex: number;
-  video: {
+  /**
+   * Optioneel. Zonder video toont het frame de SVG-placeholder hieronder; dat
+   * is de standaard zolang er geen echte hero-video is. Voeg hem pas toe als
+   * het bestand onder /public staat, anders geeft de hero 404's.
+   */
+  video?: {
     ariaLabel: string;
     poster: string;
     src: string;
@@ -53,12 +58,13 @@ export function Hero({ content }: HeroProps) {
     [content.titleLines],
   );
   const titleLabel = content.titleLines.join(" ");
+  const videoSrc = content.video?.src;
 
   useEffect(() => {
     const target = videoFrameRef.current;
     if (!target) return;
 
-    if (!content.video.src) {
+    if (!videoSrc) {
       setShouldLoadVideo(false);
       return;
     }
@@ -75,10 +81,10 @@ export function Hero({ content }: HeroProps) {
     observer.observe(target);
 
     return () => observer.disconnect();
-  }, [content.video.src]);
+  }, [videoSrc]);
 
   useEffect(() => {
-    if (!shouldLoadVideo || !content.video.src) return;
+    if (!shouldLoadVideo || !videoSrc) return;
 
     const video = videoRef.current;
     if (!video) return;
@@ -87,7 +93,7 @@ export function Hero({ content }: HeroProps) {
     // Ontbreekt het bestand nog, dan blijft de poster staan; de afwijzing hoeft
     // niet als unhandled rejection in de console te landen.
     void video.play().catch(() => {});
-  }, [content.video.src, shouldLoadVideo]);
+  }, [videoSrc, shouldLoadVideo]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -398,20 +404,21 @@ export function Hero({ content }: HeroProps) {
             <div className="show-wrap">
               <div className="showreal-home">
                 <div ref={videoFrameRef} className="show-real-video">
+                  {/* Abstracte placeholder, dus decoratief: geen alt-tekst. */}
                   <Image
                     className="hero-video-poster"
                     src={heroPosterDataUri}
-                    alt={content.video.src ? "" : content.video.ariaLabel}
+                    alt=""
                     width={1280}
                     height={720}
                     priority
                     unoptimized
                     fetchPriority="high"
                     sizes="(max-width: 767px) 100vw, 48vw"
-                    aria-hidden={content.video.src ? "true" : undefined}
+                    aria-hidden="true"
                     draggable={false}
                   />
-                  {content.video.src ? (
+                  {content.video ? (
                     <div className="w-background-video w-background-video-atom hero-video-atom">
                       <video
                         ref={videoRef}

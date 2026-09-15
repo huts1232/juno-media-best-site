@@ -50,11 +50,7 @@ export const site = {
       hero: {
         titleLines: ["In 2030 draait elk bedrijf op", "AI-werknemers."],
         accentLineIndex: 1,
-        video: {
-          ariaLabel: "Juno Media in actie",
-          poster: "/media/hero-poster.jpg",
-          src: "/media/hero.mp4",
-        },
+        // Geen video: de hero toont de SVG-placeholder (zie Hero.tsx).
         scrollLabel: "Scrol",
       },
       ctaBanner: {
