@@ -30,6 +30,7 @@ type NavProps = {
     openMenu: string;
     closeMenu: string;
     social: string;
+    home: string;
   };
   socialLinks: readonly NavLink[];
 };
@@ -322,7 +323,7 @@ export function Nav({ brand, links, cta, email, labels, socialLinks }: NavProps)
         >
           <Link
             href={brand.href}
-            aria-label={`${brand.name}, naar home`}
+            aria-label={`${brand.name}, ${labels.home}`}
             className="site-nav-brand flex h-full min-h-6 min-w-[7.25rem] items-center px-4 font-[var(--font-display)] text-[.97222rem] uppercase leading-none text-copy"
             onClick={closeMenu}
           >

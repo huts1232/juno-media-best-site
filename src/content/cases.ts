@@ -91,14 +91,14 @@ export const cases: readonly CaseItem[] = caseSource.map((item) => ({
 export const casesSection = {
   eyebrow: "Cases",
   heading: "Selected launches in motion",
-  linkLabel: "Case study",
+  linkLabel: "Bekijk case",
   ariaLabel: "Selected case studies",
 } as const;
 
 export const casesPage = {
-  listLabel: "Case overzicht",
+  listLabel: "Case-overzicht",
   ctaLabel: "Bekijk case",
-  servicesLabel: "Services",
+  servicesLabel: "Diensten",
   challengeLabel: "De opgave",
   approachLabel: "De aanpak",
   resultLabel: "Het resultaat",

@@ -27,7 +27,7 @@ type PageHeroProps = {
   scrollLabel?: string;
 };
 
-export function PageHero({ content, id, variant = "default", scrollLabel = "Scroll" }: PageHeroProps) {
+export function PageHero({ content, id, variant = "default", scrollLabel = "Scrol" }: PageHeroProps) {
   const isFull = variant === "full";
   const sectionRef = useRef<HTMLElement | null>(null);
   const introRef = useRef<HTMLParagraphElement | null>(null);

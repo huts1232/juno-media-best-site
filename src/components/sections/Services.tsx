@@ -8,7 +8,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { serviceMotion } from "@/lib/motion-tokens";
 
 type ServiceItem = {
-  /** Anker-id van het paneel: /services#<id>. */
+  /** Anker-id van het paneel: /diensten#<id>. */
   id: string;
   name: string;
   heading: string;

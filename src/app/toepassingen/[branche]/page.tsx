@@ -23,12 +23,12 @@ export async function generateMetadata({ params }: UseCasePageProps): Promise<Me
   return {
     title,
     description: item.metaDescription,
-    alternates: { canonical: `/use-cases/${item.slug}` },
+    alternates: { canonical: `/toepassingen/${item.slug}` },
     openGraph: {
       type: "article",
       title,
       description: item.metaDescription,
-      url: `/use-cases/${item.slug}`,
+      url: `/toepassingen/${item.slug}`,
     },
   };
 }

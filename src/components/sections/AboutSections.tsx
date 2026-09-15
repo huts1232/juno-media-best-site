@@ -86,7 +86,7 @@ export function AboutSections({ content }: AboutSectionsProps) {
         </nav>
       </div>
 
-      <section id="numbers" className="about-section about-section--numbers" aria-labelledby="about-numbers-title">
+      <section id="cijfers" className="about-section about-section--numbers" aria-labelledby="about-numbers-title">
         <div className="site-container about-section__grid">
           <div className="about-section__intro">
             <p className="eyebrow">{content.numbers.eyebrow}</p>
@@ -107,7 +107,7 @@ export function AboutSections({ content }: AboutSectionsProps) {
         </div>
       </section>
 
-      <section id="mission" className="about-section" aria-labelledby="about-mission-title">
+      <section id="missie" className="about-section" aria-labelledby="about-mission-title">
         <div className="site-container about-section__grid">
           <p className="eyebrow about-section__eyebrow">{content.mission.eyebrow}</p>
           <div className="about-section__content">
@@ -119,7 +119,7 @@ export function AboutSections({ content }: AboutSectionsProps) {
         </div>
       </section>
 
-      <section id="values" className="about-section" aria-labelledby="about-values-title">
+      <section id="waarden" className="about-section" aria-labelledby="about-values-title">
         <div className="site-container">
           <div className="about-values-header">
             <p className="eyebrow">{content.values.eyebrow}</p>
@@ -141,7 +141,7 @@ export function AboutSections({ content }: AboutSectionsProps) {
         </div>
       </section>
 
-      <section id="clients" className="about-section about-section--clients" aria-labelledby="about-clients-title">
+      <section id="klanten" className="about-section about-section--clients" aria-labelledby="about-clients-title">
         <div className="site-container about-section__grid">
           <div className="about-section__intro">
             <p className="eyebrow">{content.clients.eyebrow}</p>

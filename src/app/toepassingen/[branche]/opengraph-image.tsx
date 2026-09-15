@@ -41,7 +41,7 @@ export default async function OpengraphImage({
           <div style={{ display: "flex", lineHeight: 1.1 }}>{name}</div>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#a3a3a3" }}>
-          6x Anthropic Certified
+          6× Anthropic-gecertificeerd
         </div>
       </div>
     ),

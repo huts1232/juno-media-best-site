@@ -42,7 +42,7 @@ export const aiAutomatisering = {
         regel: "Je team leert ermee werken, met jullie eigen werk als lesmateriaal.",
       },
       {
-        titel: "Maandelijkse check",
+        titel: "Maandelijkse controle",
         regel: "Elke maand kijken we wat er draait en ontwikkelen we door.",
       },
     ],
@@ -78,7 +78,7 @@ export const aiAutomatisering = {
         regel: "We lopen mee met je team en zien per rol waar de uren blijven.",
       },
       {
-        titel: "Vaste scope",
+        titel: "Vaste afbakening",
         regel: "Je weet vooraf wat we automatiseren, op welke software en wat het kost.",
       },
       {
@@ -87,7 +87,7 @@ export const aiAutomatisering = {
       },
       {
         titel: "Trainen en doorontwikkelen",
-        regel: "Je team wordt op locatie getraind, daarna checken we elke maand.",
+        regel: "Je team wordt op locatie getraind, daarna kijken we elke maand wat er beter kan.",
       },
     ],
   },
@@ -115,7 +115,7 @@ export const aiAutomatisering = {
       eenheid: "per implementatie",
     },
     doorlooptijd: "Eerste automatisering live binnen 7 werkdagen.",
-    scope: "Vaste scope: je weet vooraf wat er gebouwd wordt en wat het kost.",
+    scope: "Vaste afbakening: je weet vooraf wat er gebouwd wordt en wat het kost.",
     cta: { label: "Plan een processcan", href: "/contact" },
   },
   faq: {
@@ -125,7 +125,7 @@ export const aiAutomatisering = {
       {
         vraag: "Wat kost een automatisering?",
         antwoord:
-          "Vanaf €950 per implementatie, met een vaste scope. Je weet vooraf wat er gebouwd wordt en wat het kost.",
+          "Vanaf €950 per implementatie, vooraf afgebakend. Je weet vooraf wat er gebouwd wordt en wat het kost.",
       },
       {
         vraag: "Hoe snel staat de eerste automatisering live?",

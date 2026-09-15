@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { AboutSections } from "@/components/sections/AboutSections";
 import { PageHero } from "@/components/sections/PageHero";
-import { site } from "@/content/site";
+import { metaTitle, site } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: metaTitle(site.pages.about.eyebrow),
+  alternates: { canonical: "/over-ons" },
+};
 
 export default function AboutPage() {
   const page = site.pages.about;

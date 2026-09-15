@@ -6,21 +6,21 @@ export type DienstSlug = "ai-oplossingen" | "ai-automatisering" | "dashboards" |
 
 export type Dienst = {
   slug: DienstSlug;
-  /** Afgeleid: de landingspagina als die er is, anders het anker op /services. */
+  /** Afgeleid: de landingspagina als die er is, anders het anker op /diensten. */
   href: `/${string}`;
   /** Klein label boven de kop op de kaart. */
   label: string;
-  /** Dienstnaam: kaartkop op de homepage en paneelkop op /services. */
+  /** Dienstnaam: kaartkop op de homepage en paneelkop op /diensten. */
   name: string;
-  /** Twee regels op de kaart en op /services. */
+  /** Twee regels op de kaart en op /diensten. */
   body: string;
-  /** Lijnvisual van het paneel op /services. */
+  /** Lijnvisual van het paneel op /diensten. */
   visual: ServiceVisual;
 };
 
 /**
  * De vijf diensten. Enige bron voor de bento op de homepage en de panelen op
- * /services. Volgorde = volgorde op de site: de eerste twee zijn de grote
+ * /diensten. Volgorde = volgorde op de site: de eerste twee zijn de grote
  * kaarten in de bento.
  */
 const dienstenBron: readonly Omit<Dienst, "href">[] = [
@@ -35,7 +35,7 @@ const dienstenBron: readonly Omit<Dienst, "href">[] = [
     slug: "ai-automatisering",
     label: "Automatisering",
     name: "AI-automatisering",
-    body: "Koppelingen en workflows over je bestaande software. Offertes, facturen, klantvragen: zonder handwerk.",
+    body: "Koppelingen en geautomatiseerde processen over je bestaande software. Offertes, facturen, klantvragen: zonder handwerk.",
     visual: "platforms",
   },
   {
@@ -49,31 +49,31 @@ const dienstenBron: readonly Omit<Dienst, "href">[] = [
     slug: "shopify",
     label: "Webshops",
     name: "Shopify",
-    body: "Themes, migraties en CRO voor webshops die meer uit hun verkeer moeten halen.",
+    body: "Thema's, migraties en conversie-optimalisatie voor webshops die meer uit hun verkeer moeten halen.",
     visual: "website",
   },
   {
     slug: "apps",
     label: "Bouwen",
-    name: "Apps & websites",
-    body: "Snelle, meetbare sites en interne tools. Vaste scope, vaste prijs.",
+    name: "Apps en websites",
+    body: "Snelle, meetbare sites en interne tools. Vooraf afgebakend, vaste prijs.",
     visual: "development",
   },
 ];
 
-/** De services-pagina; elk paneel daar heeft de slug als id. */
-const SERVICES_PATH = "/services";
+/** De dienstenpagina; elk paneel daar heeft de slug als id. */
+const DIENSTEN_PATH = "/diensten";
 
 export const diensten: readonly Dienst[] = dienstenBron.map((dienst) => ({
   ...dienst,
-  href: landingHref(dienst.slug) ?? `${SERVICES_PATH}#${dienst.slug}`,
+  href: landingHref(dienst.slug) ?? `${DIENSTEN_PATH}#${dienst.slug}`,
 }));
 
 export function getDienst(slug: string) {
   return diensten.find((dienst) => dienst.slug === slug);
 }
 
-/** Label boven de diensten op /services. */
+/** Label boven de diensten op /diensten. */
 const DIENSTEN_LABEL = "Diensten";
 
 /** Homepage-bento. Bewust zonder eyebrow: de kop zegt het al. */
@@ -85,7 +85,7 @@ export const servicesBento = {
 } as const;
 
 /**
- * /services: dezelfde vijf diensten als panelen, elk met de slug als id zodat
+ * /diensten: dezelfde vijf diensten als panelen, elk met de slug als id zodat
  * de bento erheen kan ankeren. Een link alleen als er een landingspagina is.
  */
 export const services = {

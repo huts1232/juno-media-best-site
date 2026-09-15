@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
-import { site } from "@/content/site";
+import { metaTitle, site } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: metaTitle(site.pages.contact.eyebrow),
+  description: site.pages.contact.intro,
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   const page = site.pages.contact;

@@ -33,6 +33,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.metadata.title,
   description: site.metadata.description,
+  openGraph: {
+    title: site.metadata.title,
+    description: site.metadata.description,
+    siteName: site.brand.name,
+    locale: "nl_NL",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

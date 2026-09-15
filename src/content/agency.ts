@@ -38,10 +38,10 @@ export const intro = {
 export const certificationBar = {
   claim: {
     count: "6×",
-    label: "Anthropic Certified",
+    label: "Anthropic-gecertificeerd",
     icon: "certificate" as AgencyIcon,
   },
-  badgesLabel: "Partners en tooling",
+  badgesLabel: "Partners en tools",
   badges: [
     { id: "anthropic", name: "Anthropic" },
     { id: "supabase", name: "Supabase" },
@@ -86,7 +86,7 @@ export const beforeAfter = {
 } as const;
 
 /* ------------------------------------------------------------------ *
- * Branches — gedeeld door /use-cases en /use-cases/[branche]
+ * Branches — gedeeld door /toepassingen en /toepassingen/[branche]
  * ------------------------------------------------------------------ */
 
 export type Branche = {
@@ -186,9 +186,9 @@ export const stickyCta = {
   ariaLabel: "Contact opnemen",
   /** Wordt zichtbaar zodra de bezoeker voorbij deze hoogte is. */
   showAfterVh: 0.9,
-  default: "Plan een call",
+  default: "Plan een gesprek",
   sections: [
-    { selector: "[data-cta-zone='hero']", label: "Plan een call" },
+    { selector: "[data-cta-zone='hero']", label: "Plan een gesprek" },
     { selector: "[data-cta-zone='before-after']", label: "Bespreek jouw proces" },
     { selector: "[data-cta-zone='cases']", label: "Bespreek jouw case" },
   ],

@@ -2,7 +2,7 @@ import type { DienstSlug } from "@/content/services";
 
 /**
  * Diensten met een uitgewerkte landingspagina onder /<slug>. Enige bron voor
- * de bento-links, de links op /services en de sitemap. Een nieuwe
+ * de bento-links, de links op /diensten en de sitemap. Een nieuwe
  * landingspagina: route toevoegen en de slug hier registreren.
  */
 export const LANDING_SLUGS: readonly DienstSlug[] = ["ai-automatisering"];

@@ -94,7 +94,7 @@ function parseValue(value: string): ParsedValue | null {
 }
 
 function formatNumber(value: number, decimals: number) {
-  return value.toLocaleString("en-US", {
+  return value.toLocaleString("nl-NL", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });

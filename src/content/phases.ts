@@ -15,15 +15,15 @@ export type Phase = {
 export const phases = {
   site: [
     {
-      title: "Call",
+      title: "Kennismaking",
       body: "We bespreken je doel, je doelgroep en wat de site moet opleveren.",
     },
     {
       title: "Plan",
-      body: "Scope, planning en paginastructuur op papier, zodat helder is wat we bouwen.",
+      body: "Afbakening, planning en paginastructuur op papier, zodat helder is wat we bouwen.",
     },
     {
-      title: "Design",
+      title: "Ontwerp",
       body: "Uitstraling en de belangrijkste pagina's uitgewerkt, klaar voor jouw akkoord.",
     },
     {
@@ -32,10 +32,10 @@ export const phases = {
     },
     {
       title: "Bouwen",
-      body: "We bouwen de site responsive en snel, met motion waar het iets toevoegt.",
+      body: "We bouwen de site snel en geschikt voor elk scherm, met animatie waar het iets toevoegt.",
     },
     {
-      title: "Review call",
+      title: "Reviewgesprek",
       body: "We lopen de site samen door op een testomgeving.",
     },
     {
@@ -49,12 +49,12 @@ export const phases = {
   ],
   agents: [
     {
-      title: "Call",
+      title: "Kennismaking",
       body: "We bespreken welk proces de meeste tijd kost en wat een agent daarvan kan overnemen.",
     },
     {
       title: "Plan",
-      body: "Scope, randvoorwaarden en wanneer het werkt, vastgelegd voordat er iets gebouwd wordt.",
+      body: "Afbakening, randvoorwaarden en wanneer het werkt, vastgelegd voordat er iets gebouwd wordt.",
     },
     {
       title: "Uitwerking",
@@ -69,7 +69,7 @@ export const phases = {
       body: "We bouwen de agent en testen hem op jouw eigen data.",
     },
     {
-      title: "Review call",
+      title: "Reviewgesprek",
       body: "We laten de agent samen draaien op echte voorbeelden uit je proces.",
     },
     {
@@ -78,7 +78,7 @@ export const phases = {
     },
     {
       title: "Oplevering",
-      body: "De agent draait in je eigen processen, met overdracht en monitoring.",
+      body: "De agent draait in je eigen processen, met overdracht en bewaking.",
     },
   ],
 } as const satisfies Record<PhaseVariant, readonly Phase[]>;

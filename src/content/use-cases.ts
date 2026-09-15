@@ -1,7 +1,7 @@
 import { branches, type AgencyIcon, type BrancheSlug } from "./agency";
 
 /**
- * Inhoud van /use-cases en /use-cases/[branche]. Naam, icoon en resultaatzin
+ * Inhoud van /toepassingen en /toepassingen/[branche]. Naam, icoon en resultaatzin
  * komen uit agency.ts, zodat de indexkaart en de detailpagina niet uit elkaar
  * kunnen lopen.
  */
@@ -23,11 +23,11 @@ export type UseCase = {
 };
 
 export const useCasesIndex = {
-  eyebrow: "Use cases",
+  eyebrow: "Toepassingen",
   title: "AI-agents per branche",
   intro:
     "Zes branches, zes processen die we vaker hebben gebouwd. Elke pagina laat zien wat er misgaat, wat de agent overneemt en wat dat oplevert.",
-  cta: "Bekijk de use case",
+  cta: "Bekijk de toepassing",
   sections: {
     problems: "Waar het vastloopt",
     solutions: "Wat de agent overneemt",
@@ -96,7 +96,7 @@ export const useCases: readonly UseCase[] = [
           "Contract en historie ophalen",
           "Urgentie en categorie bepalen",
           "Werkbon naar monteur",
-          "Huurder geinformeerd",
+          "Huurder geïnformeerd",
         ],
       },
       {
@@ -175,7 +175,7 @@ export const useCases: readonly UseCase[] = [
       },
       {
         title: "Productteksten die af zijn",
-        body: "Specs erin, tekst en vertaling eruit, klaar voor controle in plaats van klaar om te schrijven.",
+        body: "Specificaties erin, tekst en vertaling eruit, klaar voor controle in plaats van klaar om te schrijven.",
       },
       {
         title: "Campagnes bijsturen op marge",
@@ -242,7 +242,7 @@ export const useCases: readonly UseCase[] = [
     slug: "zorg",
     title: "AI-agents voor de zorg",
     intro:
-      "Administratie is het deel van de zorg dat niemand koos. Een agent maakt verslagen, triage en declaraties klaar, de zorgverlener houdt het oordeel.",
+      "Administratie is het deel van de zorg dat niemand koos. Een agent maakt verslagen, urgentiebepaling en declaraties klaar, de zorgverlener houdt het oordeel.",
     metaDescription:
       "Verslaglegging, intake, planning en declaraties ondersteunen met AI-agents in de zorg. Proces, cijfers en randvoorwaarden.",
     problems: [
@@ -298,13 +298,13 @@ export const useCases: readonly UseCase[] = [
         ],
       },
       {
-        title: "Intake en triage",
+        title: "Intake en urgentiebepaling",
         steps: [
           "Aanmelding binnen",
           "Gegevens en verwijzing ophalen",
-          "Triage voorstel",
+          "Voorstel voor urgentie",
           "Afspraak ingepland",
-          "Behandelaar geinformeerd",
+          "Behandelaar geïnformeerd",
         ],
       },
     ],
@@ -355,7 +355,7 @@ export const useCases: readonly UseCase[] = [
       },
       {
         title: "Planning houdt geen rekening met de route",
-        body: "Monteurs rijden langs elkaar heen omdat skills en route niet samen bekeken worden.",
+        body: "Monteurs rijden langs elkaar heen omdat vaardigheden en route niet samen bekeken worden.",
       },
       {
         title: "Onderdelen worden te laat besteld",
@@ -372,7 +372,7 @@ export const useCases: readonly UseCase[] = [
         body: "Uren, materiaal en toelichting komen gestructureerd bij facturatie binnen.",
       },
       {
-        title: "Planning op route, skill en voorraad",
+        title: "Planning op route, vaardigheid en voorraad",
         body: "De agent kiest de monteur die het snelst en met de juiste kennis ter plaatse is.",
       },
       {
@@ -403,7 +403,7 @@ export const useCases: readonly UseCase[] = [
           "Uren en materiaal ophalen",
           "Bon opgesteld",
           "Naar facturatie",
-          "Klant geinformeerd",
+          "Klant geïnformeerd",
         ],
       },
     ],
@@ -431,7 +431,7 @@ export const useCases: readonly UseCase[] = [
       {
         question: "Wanneer verdient dit zich terug?",
         answer:
-          "Bij tien offertes per week meestal binnen drie maanden. Reken het door in de calculator op de homepage.",
+          "Bij tien offertes per week meestal binnen drie maanden. In een kort gesprek rekenen we het voor jouw situatie door.",
       },
     ],
     relatedCases: [],
@@ -442,7 +442,7 @@ export const useCases: readonly UseCase[] = [
     intro:
       "Dossiers lezen, rapportages vullen en voorstellen schrijven is werk dat voorbereid kan worden. Het oordeel blijft van jou.",
     metaDescription:
-      "Dossiervoorbereiding, rapportages, offertetrajecten en inboxtriage automatiseren met AI-agents voor advies- en dienstverlening.",
+      "Dossiervoorbereiding, rapportages, offertetrajecten en het sorteren van de inbox automatiseren met AI-agents voor advies- en dienstverlening.",
     problems: [
       {
         title: "Adviseurs lezen wat een stagiair kon samenvatten",
@@ -581,7 +581,7 @@ export const useCases: readonly UseCase[] = [
     numbers: [
       { value: "5", label: "Stappen in elke flow die we bouwen" },
       { value: "4-6", label: "Weken tot een eerste werkende agent" },
-      { value: "6x", label: "Anthropic Certified in het team" },
+      { value: "6x", label: "Anthropic-gecertificeerden in het team" },
     ],
     flows: [
       {

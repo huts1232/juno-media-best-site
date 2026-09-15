@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { type CSSProperties } from "react";
 import { PageHero } from "@/components/sections/PageHero";
-import { site } from "@/content/site";
+import { metaTitle, site } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: metaTitle(site.pages.blog.eyebrow),
+  alternates: { canonical: "/blog" },
+};
 
 type BlogCardStyle = CSSProperties & {
   "--blog-accent": string;
@@ -28,7 +34,7 @@ export default function BlogPage() {
                 <div className="blog-card__meta">
                   <div className="blog-card__kicker">
                     <span>{article.category}</span>
-                    <time>{article.date}</time>
+                    <time dateTime={article.dateTime}>{article.date}</time>
                   </div>
                   <h2 className="blog-card__title">{article.title}</h2>
                   <span className="blog-card__read">

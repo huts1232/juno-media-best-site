@@ -8,7 +8,7 @@ import { metaTitle } from "@/content/site";
 export const metadata: Metadata = {
   title: metaTitle(useCasesIndex.title),
   description: useCasesIndex.intro,
-  alternates: { canonical: "/use-cases" },
+  alternates: { canonical: "/toepassingen" },
 };
 
 export default function UseCasesPage() {
@@ -20,7 +20,7 @@ export default function UseCasesPage() {
           title: useCasesIndex.title,
           intro: useCasesIndex.intro,
         }}
-        id="use-cases-title"
+        id="toepassingen-title"
       />
 
       <section className="use-case-index" aria-label={useCasesIndex.title}>
@@ -31,7 +31,7 @@ export default function UseCasesPage() {
 
               return (
                 <li key={item.slug}>
-                  <Link className="use-case-card" href={`/use-cases/${item.slug}`}>
+                  <Link className="use-case-card" href={`/toepassingen/${item.slug}`}>
                     <AgencyIcon name={branche.icon} className="use-case-card__icon" />
                     <span className="use-case-card__name">{branche.name}</span>
                     <span className="use-case-card__result">{branche.result}</span>

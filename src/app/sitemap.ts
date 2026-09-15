@@ -4,7 +4,7 @@ import { useCases } from "@/content/use-cases";
 import { site } from "@/content/site";
 import { LANDING_SLUGS } from "@/content/landings";
 
-const STATIC_ROUTES = ["", "/cases", "/services", "/blog", "/over-ons", "/contact", "/use-cases"];
+const STATIC_ROUTES = ["", "/cases", "/diensten", "/blog", "/over-ons", "/contact", "/toepassingen"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     ...useCases.map((item) => ({
-      url: `${base}/use-cases/${item.slug}`,
+      url: `${base}/toepassingen/${item.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

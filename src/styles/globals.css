@@ -135,6 +135,14 @@ canvas {
   padding: calc(var(--space-12) + var(--space-6)) var(--gutter) var(--space-10);
 }
 
+/* Knoppen onder de tekst van een eenvoudige pagina (404, foutmelding). */
+.page-shell__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
 .eyebrow {
   margin: 0 0 var(--space-4);
   color: var(--color-ink-muted);
